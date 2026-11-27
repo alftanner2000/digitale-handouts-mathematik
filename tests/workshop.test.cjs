@@ -6,6 +6,12 @@ const vm = require('node:vm');
 const root=resolve(__dirname,'..');
 const read=p=>readFileSync(resolve(root,p),'utf8');
 const landing=read('index.html').match(/<script>([\s\S]*?)<\/script>/)[1];
+test('Der gemeinsame Start führt nicht ins Altarchiv; eigene Sitzungsfälle sind zunächst verborgen',()=>{
+  const entry=read('workshop/index.html');
+  assert.doesNotMatch(entry,/Meine früheren Fälle|href="\.\.\/index\.html#hypothesen"/);
+  assert.match(entry,/<details id="sitzung" hidden>/);
+  assert.match(read('workshop/ausblick.html'),/href="\.\.\/index\.html#hypothesen"/);
+});
 test('Bestehende QR-Ziele öffnen genau die jeweilige neue Praxisphase',()=>{
   for(const [hash,dest] of [['','workshop/'],['#hypothesen','workshop/'],['#foerderbaustein','workshop/material.html'],['#bibliothek','workshop/ausblick.html']]){
     let actual;
