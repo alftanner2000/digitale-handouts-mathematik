@@ -3,13 +3,22 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Digitale Mathematik-Handouts: Hypothesenbildung, Förderbaustein und Tool- und Promptbibliothek.">
 <title>Digitale Handouts | Mathematik & KI</title>
+<script>
+// Bestehende QR-Codes nutzen die Verzeichnisadresse. Der explizite Dateiname
+// sowie die historischen Stationsanker bleiben Einstiege ins bisherige Handout.
+if (location.pathname.endsWith('/') && !location.search) {
+  const entry = new Map([['','workshop/'], ['#hypothesen','workshop/'], ['#foerderbaustein','workshop/material.html'], ['#bibliothek','workshop/ausblick.html']]).get(location.hash);
+  if (entry) location.replace(entry);
+}
+</script>
 <link rel="stylesheet" href="handouts.css">
 <script defer src="handouts-core.js"></script><script defer src="library-data.js"></script><script defer src="handouts.js"></script>
 </head><body>
 <a class="skip-link" href="#handout-navigation">Zu den Handouts</a>
 <header class="topbar"><div class="wrap"><div class="brand"><span class="brand-mark" aria-hidden="true">∑</span><b>DIGITALE HANDOUTS · MATHEMATIK & KI</b></div><a class="top-link" href="tools.html">Tool-Übersicht</a></div></header>
 <main>
-<section class="hero"><div class="wrap"><div class="hero-copy"><p class="eyebrow">DEEPDIVEKI · LEHRKRÄFTEFORTBILDUNG</p><h1>Mathematik & KI<br><em>Digitale Handouts</em></h1><p>Begleitmaterial für die gemeinsamen Praxisphasen und die anschließende Vertiefung.</p></div><aside class="hero-side"><strong>Ein Fall. Ein überprüfbares Ziel. Ein passender nächster Schritt.</strong><p>Die KI liefert Vorschläge. Fachliche Prüfung und pädagogische Entscheidung bleiben bei der Lehrkraft.</p><div class="privacy">Nur fiktive oder vollständig anonymisierte Angaben verwenden. Diese Seite sendet Eingaben nicht automatisch an KI-Anbieter.</div></aside></div></section>
+<p class="wrap"><a class="top-link" href="workshop/index.html">Zum Workshop mit drei Praxisphasen</a></p>
+<section class="hero"><div class="wrap"><div class="hero-copy"><p class="eyebrow">LEHRKRÄFTEFORTBILDUNG</p><h1>Mathematik & KI<br><em>Digitale Handouts</em></h1><p>Begleitmaterial für die gemeinsamen Praxisphasen und die anschließende Vertiefung.</p></div><aside class="hero-side"><strong>Ein Fall. Ein überprüfbares Ziel. Ein passender nächster Schritt.</strong><p>Die KI liefert Vorschläge. Fachliche Prüfung und pädagogische Entscheidung bleiben bei der Lehrkraft.</p><div class="privacy">Nur fiktive oder vollständig anonymisierte Angaben verwenden. Diese Seite sendet Eingaben nicht automatisch an KI-Anbieter.</div></aside></div></section>
 <section class="station-picker"><div class="wrap">
 <h2 id="handout-navigation" tabindex="-1">Handout auswählen</h2>
 <nav class="station-tabs" aria-label="Handouts nach Praxisphase">

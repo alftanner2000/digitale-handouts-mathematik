@@ -12,6 +12,10 @@
 !library-data.js
 !tests/
 !tests/**
+!workshop/
+!workshop/*.html
+!workshop/*.css
+!workshop/*.js
 !scripts/
 !scripts/**
 !docs/

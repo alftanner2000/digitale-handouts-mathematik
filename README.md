@@ -1,5 +1,11 @@
 # Digitale Handouts Mathematik und KI
 
+## Praxisphasen ab 27.11.2026
+
+[Gemeinsamer Diagnosefall](https://alftanner2000.github.io/digitale-handouts-mathematik/workshop/) · [Unterrichtsmaterial](https://alftanner2000.github.io/digitale-handouts-mathematik/workshop/material.html) · [Freiwillige Vertiefung](https://alftanner2000.github.io/digitale-handouts-mathematik/workshop/ausblick.html)
+
+Der QR-Einstieg über die Verzeichnisadresse führt zum Workshop; die drei bisherigen Folienlinks mit `#hypothesen`, `#foerderbaustein` und `#bibliothek` führen zur passenden Praxisphase. Das [ausführliche bisherige Handout](https://alftanner2000.github.io/digitale-handouts-mathematik/index.html) samt bisherigen browserlokalen Einträgen bleibt erreichbar. Für die neue, freiwillige Fallübernahme zwischen Praxis 1 und 2 im selben Tab bleiben. Es gibt keine automatische Anfrage an einen KI-Anbieter.
+
 Begleitmaterial für die Praxisphasen einer Lehrkräftefortbildung. Die am 2026-11-04 ausdrücklich freigegebene Überarbeitung ist veröffentlicht: [Digitale Handouts öffnen](https://alftanner2000.github.io/digitale-handouts-mathematik/). Technischer Prüfstand: [Testbericht](docs/TESTBERICHT.md).
 
 1. **Handout 1 – Hypothesenbildung · Praxisphase 1:** mit Aufgabe und vorliegender oder ausdrücklich fiktiver Schülerlösung beginnen. Das Aufgabenziel darf zunächst offenbleiben; der Prompt bittet dann um einen Zielvorschlag. Beobachtung von Deutung trennen, höchstens zwei vorläufige Hypothesen und einen Prüfschritt sichern. Keine Förderübungen in dieser Phase.

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Praxis 1 · Eine Schülerlösung verstehen</title>
+  <link rel="stylesheet" href="workshop.css">
+  <script src="common.js" defer></script>
+  <script src="diagnose.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header class="bar">
+    <a class="brand" href="index.html">Mathematische Basiskompetenzen</a>
+    <nav aria-label="Workshopphasen">
+      <a href="index.html" aria-current="page">Praxis 1 · Diagnose</a>
+      <a href="material.html">Praxis 2 · Material</a>
+      <a href="ausblick.html">Praxis 3 · Ausblick</a>
+    </nav>
+  </header>
+  <main class="shell" id="inhalt">
+    <section class="intro" aria-labelledby="titel">
+      <p class="eyebrow">Praxis 1 · Diagnose</p>
+      <h1 id="titel">Eine Schülerlösung verstehen</h1>
+      <p>Sie wählen eine Rückfrage und klären, worauf Sie in der Antwort des Kindes achten würden.</p>
+    </section>
+    <div class="split">
+      <article class="panel stack" aria-labelledby="falltitel">
+        <p class="eyebrow" id="fallart">Fiktive Schülerlösung · Klasse 6</p>
+        <h2 id="falltitel" tabindex="-1">Unser gemeinsames Beispiel</h2>
+        <p class="case-math" id="beobachtung">½ + ⅓ = ⅖</p>
+        <h3>Was würden Sie das Kind fragen?</h3>
+        <p>Überlegen Sie zuerst selbst. Welche Frage lädt das Kind ein, seinen Weg zu zeigen, ohne ihm die Lösung zu verraten?</p>
+        <div class="actions"><button type="button" class="primary" id="zeige-prompt" aria-expanded="false" aria-controls="prompt-bereich">Prompt zum Beispiel anzeigen</button></div>
+        <section id="prompt-bereich" hidden class="stack" aria-labelledby="prompt-titel">
+          <h3 id="prompt-titel" tabindex="-1">Mit einem KI-Vorschlag vergleichen</h3>
+          <p>Lesen oder ändern Sie den Prompt. Kopieren Sie ihn in einen schulisch freigegebenen KI-Chat und senden Sie ihn dort selbst ab.</p>
+          <label for="prompt"><strong>Ihr bearbeitbarer Prompt</strong></label>
+          <textarea id="prompt" rows="12" spellcheck="true"></textarea>
+          <div class="actions"><button type="button" class="primary" id="kopieren">Prompt kopieren</button></div>
+          <p role="status" id="kopierstatus" class="status"></p>
+          <p class="note"><strong>Ihr Ergebnis:</strong> Wählen Sie eine Prüffrage und einen konkreten Beobachtungshinweis. Die vollständige KI-Antwort müssen Sie nirgends eintragen.</p>
+        </section>
+        <noscript>Die Beispiele lassen sich mit JavaScript auswählen. Ohne JavaScript können Sie im KI-Chat selbst fragen: „Ein Kind schreibt ½ + ⅓ = ⅖. Welche Vermutung könnte ich mit einer Rückfrage prüfen? Was könnte das Kind dabei sagen oder zeigen, was spricht dafür oder dagegen und wie könnte ich reagieren?“</noscript>
+      </article>
+      <aside class="side stack" aria-labelledby="alternativen">
+        <p class="eyebrow">Für später</p>
+        <h2 id="alternativen">Andere Fälle</h2>
+        <details id="beispielauswahl">
+          <summary>Häufiges Fehlerbeispiel wählen</summary>
+          <div class="stack">
+            <label for="fall-auswahl">Vorbereitete Fälle</label>
+            <select id="fall-auswahl" name="fall">
+              <option value="brueche">Klasse 6 · Bruchaddition</option>
+              <option value="zehner">Klasse 1/2 · Zehnerübergang</option>
+              <option value="buendeln">Klasse 3 · Entbündeln</option>
+              <option value="gleich">Klasse 3/4 · Gleichheitszeichen</option>
+              <option value="gruppen">Klasse 3/4 · Malaufgaben</option>
+              <option value="dezimal">Klasse 5/6 · Dezimalzahlen</option>
+            </select>
+            <div class="actions"><button type="button" class="secondary" id="beispiel-oeffnen">Beispiel öffnen</button></div>
+          </div>
+        </details>
+        <details id="eigener-fall">
+          <summary>Eigenes Beispiel eingeben</summary>
+          <form id="fall-formular" class="stack">
+            <p>Eine Aufgabe und die notierte Lösung genügen. Verwenden Sie nur fiktive oder vollständig anonymisierte Angaben, ohne Namen, Bilder oder Dokumente.</p>
+            <label for="eigen-beobachtung">Aufgabe und beobachtete Lösung</label>
+            <textarea id="eigen-beobachtung" rows="3" maxlength="4000" placeholder="Aufgabe: … / Notiert wurde: …"></textarea>
+            <details>
+              <summary>Klasse oder Lernziel ergänzen (freiwillig)</summary>
+              <div class="stack">
+                <label for="eigen-stufe">Klasse / Stufe</label><input id="eigen-stufe" maxlength="80">
+                <label for="eigen-ziel">Was soll das Kind können?</label><textarea id="eigen-ziel" rows="2" maxlength="800"></textarea>
+              </div>
+            </details>
+            <div class="actions"><button class="secondary" type="submit">Mit diesem Beispiel arbeiten</button></div>
+            <p class="status" role="status" id="eigen-status"></p>
+          </form>
+        </details>
+        <details id="sitzung" hidden>
+          <summary>Meine Beispiele in diesem Tab</summary>
+          <ul id="eigene-liste"></ul>
+        </details>
+        <p><a href="../index.html#hypothesen">Meine früheren Fälle auf diesem Gerät</a></p>
+      </aside>
+    </div>
+    <section class="panel stack" aria-labelledby="auswertung">
+      <p class="eyebrow">Gemeinsame Auswertung</p>
+      <h2 id="auswertung">Woran würden Sie es erkennen?</h2>
+      <p>Teilen Sie mündlich oder im Chat einen Satz:</p>
+      <blockquote>„Meine KI schlug … vor. Ich würde das Kind … fragen und dabei auf … achten.“</blockquote>
+      <p>Vergleichen Sie zwei Vorschläge zum selben Fall: Welche Frage hilft, die Vermutung zu prüfen, ohne die Lösung zu verraten?</p>
+      <details id="ohne-ki">
+        <summary>Ohne KI? Zwei mögliche Rückfragen zum Bruchbeispiel</summary>
+        <p>„Wie bist du auf die Fünf gekommen?“ oder „Zeig mir mit zwei gleich langen Papierstreifen, was ein Halb und ein Drittel bedeuten. Wie kannst du die Summe auf einem dritten Streifen zeigen?“</p>
+        <p>Zählt das Kind fünf unterschiedlich große Teile und nennt sie „Fünftel“, spricht das für eine Verwechslung der Teilgrößen. Unterteilt es beide Streifen in Sechstel und begründet, warum die Teile jetzt gleich groß sind, spricht das dagegen. Ein richtig markierter Streifen allein lässt den Denkweg offen. Fragen Sie dann: „Wo sind in deiner Zeichnung die Hälfte und das Drittel?“</p>
+      </details>
+    </section>
+  </main>
+  <footer class="shell"><p>Die Seite sendet keine Eingaben an eine KI. Entwürfe bleiben im Browser-Tab. Was Sie behalten möchten, kopieren Sie in Ihr eigenes Dokument.</p></footer>
+</body>
+</html>
