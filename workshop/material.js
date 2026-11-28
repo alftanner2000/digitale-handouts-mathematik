@@ -7,6 +7,7 @@
     karte: ['Förderkarte', 'Das Kind arbeitet selbstständig. Formuliere direkt für das Kind und trenne die aufdeckbare Hilfe vom Auftrag.'],
     tafel: ['Mündlicher Tafelimpuls', 'Plane ein Unterrichtsgespräch: Was steht an der Tafel, was zeigen die Kinder, was fragt die Lehrkraft als Nächstes?'],
     paeckchen: ['Aufgabenpäckchen', 'Die Kinder vergleichen verwandte Aufgaben. Variiere gezielt eine Größe und frage, was gleich bleibt oder sich verändert.'],
+    diagnose: ['Kurzer Diagnosebogen', 'Ein Kind bearbeitet eine Aufgabe. Die Lehrkraft wählt erst nach der tatsächlichen Antwort eine passende Nachfrage.'],
     eigen: ['Eigenes Format', 'Beschreiben Sie Ihr Format. Sie können im Editor selbst beginnen oder einen KI-Entwurf anfordern.'],
     vorschlag: ['Formatvorschlag', 'Die KI soll ein zur Lerngruppe passendes Format begründet vorschlagen und darin ein Übungsset entwerfen.']
   };
@@ -14,6 +15,7 @@
     karte:'Für Einzelarbeit: Das Kind bearbeitet die Karte und deckt die Hilfe bei Bedarf auf.',
     tafel:'Für die gemeinsame Arbeit: ein sichtbarer Tafelauftrag und Gesprächsimpulse für die Lehrkraft.',
     paeckchen:'Zum entdeckenden Üben: Die Kinder vergleichen Aufgaben und beschreiben, was sich verändert.',
+    diagnose:'Wenn der Denkweg noch offen ist: eine Aufgabe fürs Kind und ein getrennter Gesprächsleitfaden. Wählen Sie später nur die Nachfrage, die zur Antwort passt.',
     eigen:formats.eigen[1], vorschlag:formats.vorschlag[1]
   };
   const plans=new Map(), drafts=new Map(), planFields=['observation','goal','stage','resources','duration','customFormat'];
@@ -33,9 +35,11 @@
     if(reset){plans.delete(next);for(const f of Object.keys(formats))drafts.delete(next+':'+f);}
     key=next;
     const item=example(), plan=plans.get(key);
-    mode=nextMode || plan?.mode || 'karte';
+    // Thema wechseln, ohne den gewählten Arbeitsauftrag (z. B. Diagnose) zu verlieren.
+    mode=nextMode || plan?.mode || mode;
     const draft=drafts.get(currentId());
-    const base=Object.hasOwn(examples,key) ? build(key,mode) : null;
+    const isDiagnosis=mode==='diagnose';
+    const base=Object.hasOwn(examples,key) ? (isDiagnosis ? window.DiagnoseVorlagen.build(key) : build(key,mode)) : null;
     for(const f of planFields)$(f).value=plan?.[f] ?? item[f] ?? '';
     $('student').value=draft?.student ?? base?.student ?? '';
     $('teacher').value=draft?.teacher ?? base?.teacher ?? '';
@@ -44,9 +48,16 @@
     previousSpec=draft?.previousSpec ?? null;
     $('topic').value=key; $('format').value=mode; $('customFormatBox').hidden=mode!=='eigen';
     $('formatHint').textContent=formatTips[mode];
+    $('practiceTask').hidden=isDiagnosis; $('diagnosisTask').hidden=!isDiagnosis;
+    $('productHeading').textContent=isDiagnosis ? '2. Den Diagnosebogen im Gespräch erproben' : '2. Das Übungsset erproben und überarbeiten';
+    $('student').placeholder=isDiagnosis ? 'Eine Aufgabe mit Platz für den Denkweg. Noch keine Musterantworten oder Hinweise.' : 'Einstiegsaufgabe, zwei passende Übungen, ein abdeckbarer Hinweis und eine neue Aufgabe ohne Hilfe';
+    $('teacher').placeholder=isDiagnosis ? 'Ziel und Lösung. Zwei mögliche Kinderantworten: Was beobachten Sie? Welche Nachfrage passt? Was bleibt offen?' : 'Lösungen, Beobachtungshinweis und mögliche Anschlussfrage';
     $('summary').textContent=[item.stage,item.observation].filter(Boolean).join(' · ') || 'Nennen Sie unten einen Förderbedarf oder ein Ziel. Ein Satz ohne Schülerdaten genügt.';
     $('observationBlock').hidden=!!examples[key];
-    $('draftHint').textContent=base
+    $('draftHint').textContent=isDiagnosis
+      ? (base ? 'Der Standardbogen ist fertig. Geben Sie zunächst nur den Schülerteil aus. Öffnen Sie den Lehrkraftteil erst für das Gespräch: Die Kinderantworten sind Beispiele, keine Schubladen.'
+              : 'Für Ihren eigenen Fall: Schreiben Sie hier eine einzelne Aufgabe für das Kind oder nutzen Sie „Optional: KI-Prompt anzeigen“. Eine fiktive oder anonymisierte Beobachtung genügt. Der KI-Auftrag erstellt aus Ihrem Fall den Schülerteil und eine separate Gesprächshilfe.')
+      : base
       ? 'Hier steht ein vorbereiteter Entwurf für das gewählte Format. Bearbeiten Sie den Schülerteil direkt im Feld oder setzen Sie hier den Schülerteil Ihrer KI-Antwort ein. Die Lehrkraftlösung finden Sie darunter.'
       : 'Für diese Auswahl ist kein Übungsset vorgegeben. Schreiben Sie im ersten Feld Ihren Schülerteil oder fügen Sie ihn aus dem KI-Chat ein. In das aufklappbare Feld darunter kommen nur die geprüften Lösungen und Ihre Beobachtungshinweise.';
     if(!stay) $('settings').open=!examples[key];
@@ -59,15 +70,19 @@
   function makePrompt() {
     let format=mode==='eigen' ? 'Gewünschtes eigenes Format: '+(text('customFormat') || 'noch offen; schlage ein geeignetes Format mit kurzer Begründung vor.')
       : mode==='vorschlag' ? formats.vorschlag[1] : 'Format: '+formats[mode][0]+'. '+formats[mode][1];
-    return ['Entwirf ein kurzes Übungsset zu einer mathematischen Basiskompetenz für meinen Unterricht. Nur Text.',
+    const diagnosis=mode==='diagnose';
+    return [diagnosis ? 'Erstelle einen kurzen Diagnosebogen zu einer mathematischen Basiskompetenz für ein Unterrichtsgespräch. Ziel ist ein Einblick in den Denkweg, keine Bewertung.' : 'Erstelle ein kurzes Übungsset zu einer mathematischen Basiskompetenz für meinen Unterricht.',
       text('stage') && 'Lerngruppe: '+text('stage'),
       text('observation') && 'Ausgangspunkt, keine gesicherte Fehlerursache: '+text('observation'),
       text('goal') ? 'Lernziel: '+text('goal') : 'Schlage ein beobachtbares Lernziel in Alltagssprache vor und kennzeichne es als Vorschlag.',
       text('duration') && 'Einsatz im Unterricht: '+text('duration'),
       text('resources') && 'Verfügbares Material: '+text('resources'),format,
-      'A. Für die Lernenden: Eine kurze Einstiegsaufgabe, an der der Denkweg sichtbar wird. Danach zwei passende Übungsaufgaben zum selben Ziel: In der ersten wird die Idee erarbeitet, in der zweiten gezielt eine Anforderung variiert. Ergänze einen separat abdeckbaren Hinweis und eine neue Transferaufgabe ohne Hilfe. Verwende kindgerechte Arbeitsaufträge; verrate die Lösungen nicht.',
-      'B. Für die Lehrkraft, getrennt: Gib zu jeder Aufgabe die Lösung und eine mögliche Begründung. Erläutere knapp, was sich von der ersten zur zweiten Übung verändert, woran sich Verständnis zeigen könnte und welche Rückfrage bei einer Schwierigkeit passt.',
-      'Halte es mit den genannten Mitteln durchführbar. Gib keine minutengenaue Taktung vor.'].filter(Boolean).join('\n');
+      diagnosis ? 'A. Für die Lernenden: Formuliere zum angegebenen Fall eine einzige kindgerechte Einstiegsaufgabe, die den Denkweg sichtbar macht. Lass Platz zum Rechnen, Zeichnen oder Erklären. Keine Lösung, Deutung oder vorweggenommene Hilfe auf dem Schülerblatt.'
+                : 'A. Für die Lernenden: Eine kurze Einstiegsaufgabe, an der der Denkweg sichtbar wird. Danach zwei passende Übungsaufgaben zum selben Ziel: In der ersten wird die Idee erarbeitet, in der zweiten gezielt eine Anforderung variiert. Ergänze einen separat abdeckbaren Hinweis und eine neue Transferaufgabe ohne Hilfe. Verwende kindgerechte Arbeitsaufträge; verrate die Lösungen nicht.',
+      diagnosis ? 'B. Für die Lehrkraft, getrennt: Nenne Ziel und begründete Lösung. Gib genau zwei plausible, ausdrücklich fiktive Kinderantworten auf diese Aufgabe. Zu jeder: Was ist zu beobachten? Welche Vermutung ist möglich? Welche eine Rückfrage oder Kontrastaufgabe passt? Was an der nächsten Antwort spräche für die Vermutung, was dagegen? Wenn keine Antwort passt, lass die Deutung offen und bitte das Kind, seinen ersten Schritt zu zeigen. Ein optionaler nächster Förderimpuls genügt. Keine feste Diagnose, keine weiteren Verzweigungen.'
+                : 'B. Für die Lehrkraft, getrennt: Gib zu jeder Aufgabe die Lösung und eine mögliche Begründung. Erläutere knapp, was sich von der ersten zur zweiten Übung verändert, woran sich Verständnis zeigen könnte und welche Rückfrage bei einer Schwierigkeit passt.',
+      'Halte es mit den genannten Mitteln durchführbar. Gib keine minutengenaue Taktung vor.',
+      'Erstelle daraus ein fertiges, bearbeitbares Arbeitsblatt. Wenn du hier eine echte Datei erstellen und anhängen kannst, liefere sie als Word-Datei (.docx), alternativ als OpenDocument-Text (.odt). Beginne den Lehrkraftteil auf einer neuen Seite; lass im Schülerteil Platz für Antworten. Ist keine Datei möglich, gib das vollständige Arbeitsblatt direkt hier im Chat aus: zuerst „Für die Lernenden“, danach „Für die Lehrkraft“, jeweils fertig zum Kopieren. Kein Upgrade vorschlagen und keinen Downloadlink erfinden.'].filter(Boolean).join('\n');
   }
   function reveal(section, heading) {
     $(section).hidden = false;
@@ -121,10 +136,20 @@
   function save() {
     const sections = parts();
     if (!sections.length) return;
-    const output = sections.map(([name, value]) => name + '\n' + example().title + '\n\n' + value).join('\n\n══════════════════\n\n');
-    const url = URL.createObjectURL(new Blob(['\ufeff' + output], {type: 'text/plain;charset=utf-8'}));
+    const fileFormat=$('saveFormat').value;
+    const fileTitle = ['eigen','transfer'].includes(key) ? (mode==='diagnose'?'Diagnosebogen':'Unterrichtsmaterial') : example().title;
+    let blob;
+    if(fileFormat==='txt'){
+      const output = sections.map(([name, value]) => name + '\n' + fileTitle + '\n\n' + value).join('\n\n══════════════════\n\n');
+      blob=new Blob(['\ufeff' + output], {type:'text/plain;charset=utf-8'});
+    }else{
+      try {blob=window.MaterialDatei.build(fileFormat,fileTitle,sections);}
+      catch { $('productStatus').textContent='Die bearbeitbare Datei konnte nicht erstellt werden. Wählen Sie „Textdatei“ oder „Drucken / als PDF sichern“.'; return; }
+    }
+    const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url; a.download = 'Unterrichtsmaterial-' + $('scope').value + '.txt';
+    const audience={student:'Schuelerblatt',teacher:'Lehrkraft',both:'beide-Teile'};
+    a.href = url; a.download = (mode==='diagnose'?'Diagnosebogen':'Unterrichtsmaterial')+'-'+key+'-'+audience[$('scope').value]+'.'+fileFormat;
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 15000);
     $('productStatus').textContent = 'Die gewählte Fassung wurde zum Herunterladen bereitgestellt.';
@@ -152,5 +177,6 @@
   $('save').addEventListener('click', save);
   $('print').addEventListener('click', () => {const selected = parts(); if (selected.length) { fillPaper(selected); window.print(); }});
   window.addEventListener('beforeprint',()=> fillPaper(parts()));
-  switchCase('buendeln', true);
+  const initialFormat=window.location && new URLSearchParams(window.location.search).get('format');
+  switchCase('buendeln', true, initialFormat==='diagnose' ? 'diagnose' : null);
 })();

@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="workshop.css">
   <script src="common.js" defer></script>
   <script src="material-vorlagen.js" defer></script>
+  <script src="diagnose-vorlagen.js" defer></script>
+  <script src="material-datei.js" defer></script>
   <script src="material.js" defer></script>
   <style>
     #paper{display:none}
@@ -32,13 +34,13 @@
     <section class="intro">
       <p class="eyebrow">Praxis 2 · Material für den Unterricht</p>
       <h1>Ein Material für die nächste Stunde</h1>
-      <p>Erstellen Sie ein <strong>Übungsset für Ihre nächste Stunde</strong>: eine kurze Einstiegsaufgabe, zwei zusammenhängende Übungen und eine neue Aufgabe ohne Hilfe. Dazu gehören getrennte Lösungen und ein Hinweis, woran Sie Verständnis erkennen.</p>
+      <p>Nehmen Sie ein <strong>fertiges Arbeitsblatt für Ihre nächste Stunde</strong> mit. Ist der Förderbedarf schon klar? Erstellen Sie ein Übungsset. Möchten Sie erst verstehen, wie ein Kind denkt? Wählen Sie den <strong>kurzen Diagnosebogen</strong>. Sie brauchen nur eines der beiden Produkte.</p>
     </section>
     <noscript><p class="note">Für den Editor bitte JavaScript aktivieren. Beispiel für Papier: Zeige 52 auf zwei Arten mit Zehnern und Einern. Rechne 52 − 21 und 52 − 28. Bei welcher Aufgabe musst du beim Wegnehmen tauschen? Begründe. Probiere anschließend 64 − 27 ohne Hilfe. Für die Lehrkraft: 52 = 5 Zehner + 2 Einer = 4 Zehner + 12 Einer; Ergebnisse 31, 24 und 37.</p></noscript>
     <div class="split">
       <section class="panel stack" aria-labelledby="start">
         <h2 id="start">1. Lernziel und Format wählen</h2>
-        <label for="topic">Was soll Ihre Lerngruppe üben?</label>
+        <label for="topic">Um welche mathematische Grundlage geht es?</label>
         <select id="topic">
           <option value="buendeln">Zehner und Einer beim Subtrahieren tauschen</option>
           <option value="zehn">Beim Addieren über die Zehn gehen</option>
@@ -52,6 +54,7 @@
           <option value="karte">Förderkarte für die Einzelarbeit</option>
           <option value="tafel">Tafelimpuls für das Unterrichtsgespräch</option>
           <option value="paeckchen">Aufgabenpäckchen zum Vergleichen</option>
+          <option value="diagnose">Kurzer Diagnosebogen mit passenden Rückfragen</option>
           <option value="eigen">Eigenes Format festlegen</option>
           <option value="vorschlag">Die KI ein Format vorschlagen lassen</option>
         </select>
@@ -80,7 +83,8 @@
       <aside class="side stack">
         <p class="eyebrow">Ihr Arbeitsauftrag</p>
         <h2>Die Probe aus Kindersicht</h2>
-        <ol><li>Lösen Sie die Aufgaben, bevor Sie in die Lehrkraftlösung schauen.</li><li>Wählen Sie eine Stelle, an der Ihre Lerngruppe ins Stocken geraten könnte. Ändern Sie dort eine Zahl, eine Darstellung oder einen Hinweis.</li><li>Probieren Sie die geänderte Fassung aus. Teilen Sie eine Änderung und begründen Sie, warum sie beim Lernen hilft.</li></ol>
+        <ol id="practiceTask"><li>Lösen Sie die Aufgaben, bevor Sie in die Lehrkraftlösung schauen.</li><li>Wählen Sie eine Stelle, an der Ihre Lerngruppe ins Stocken geraten könnte. Ändern Sie dort eine Zahl, eine Darstellung oder einen Hinweis.</li><li>Probieren Sie die geänderte Fassung aus. Teilen Sie eine Änderung und begründen Sie, warum sie beim Lernen hilft.</li></ol>
+        <ol id="diagnosisTask" hidden><li>Eine Person löst die Einstiegsaufgabe und erklärt ihren Weg. Die andere hört zunächst nur zu.</li><li>Wählen Sie im Lehrkraftteil <strong>eine</strong> zur tatsächlichen Antwort passende Nachfrage. Passt keine, lassen Sie sich den ersten Schritt zeigen.</li><li>Probieren Sie die Nachfrage aus: Was haben Sie jetzt erfahren, das die erste Antwort offenließ? Passen Sie den Bogen an Ihre Klasse an.</li></ol>
         <details><summary>Beim Fall aus Praxis 1 bleiben?</summary><p>Nur wenn er zu Ihrem Unterricht passt: Übernehmen Sie Beobachtung und Ziel. Die Fehlerursache bleibt offen; eine neue Diagnose ist hier nicht nötig.</p>
         <button class="secondary" id="take" type="button">Fall aus Praxis 1 übernehmen</button>
         <p class="status" id="takeStatus" role="status"></p></details>
@@ -92,7 +96,15 @@
       <label for="prompt">Vor dem Kopieren können Sie den Text kürzen oder ergänzen.</label>
       <textarea id="prompt" rows="9" spellcheck="true"></textarea>
       <div class="actions"><button type="button" class="primary" id="copyPrompt">Prompt kopieren</button> <button type="button" class="secondary" id="fromChat">Zum bearbeitbaren Material</button></div>
-      <p>In einen schulisch freigegebenen Textchat einfügen und dort absenden. Ein Bezahlabo ist nicht nötig. Übernehmen Sie nur brauchbare Teile: in Ihr eigenes Dokument oder in die beiden Felder unten.</p>
+      <p>In einen schulisch freigegebenen Chat einfügen und dort absenden. Ein kostenloser Textchat reicht: Gibt er nur Text zurück, kopieren Sie Schüler- und Lehrkraftteil getrennt in die Felder unter Schritt 2. Prüfen Sie den Inhalt und laden Sie ihn unter Schritt 3 als Datei herunter.</p>
+      <details><summary>Welche kostenlosen Chats können direkt eine Word-Datei erstellen?</summary>
+        <p>Sie müssen für den Workshop weder ein Abo abschließen noch den Anbieter wechseln. Der Dateiexport hängt vom Chat, seinen Werkzeugen und den Einstellungen Ihres Zugangs ab. Stand: 28. November 2026.</p>
+        <ul>
+          <li><strong>Claude Free:</strong> Kann eine echte .docx-Datei anhängen, wenn die Dateierstellung aktiviert ist und das Nutzungslimit reicht. <a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" target="_blank" rel="noopener noreferrer">Dateierstellung bei Claude</a>.</li>
+          <li><strong>Gemini ohne KI-Abo:</strong> Unterstützt Word-Dateien direkt im Chat. Auch der Export nach Google Drive ist bei unterstützten Formaten möglich. <a href="https://blog.google/innovation-and-ai/products/gemini-app/generate-files-in-gemini/" target="_blank" rel="noopener noreferrer">Dateiformate bei Gemini</a>.</li>
+          <li><strong>ChatGPT Free:</strong> Der Textchat genügt. Ob in Ihrem Zugang ein Dokumentwerkzeug verfügbar ist, hängt unter anderem von Oberfläche und Nutzungslimits ab. Fehlt der Anhang, verwenden Sie direkt den Chattext. <a href="https://help.openai.com/en/articles/20001278-creating-and-editing-documents-spreadsheets-and-presentations-with-chatgpt-work" target="_blank" rel="noopener noreferrer">Dokumentwerkzeuge</a> und <a href="https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq" target="_blank" rel="noopener noreferrer">Gratislimits bei OpenAI</a>.</li>
+        </ul>
+      </details>
       <p class="status" id="promptStatus" role="status"></p>
     </section>
     <section id="product" hidden class="panel stack" aria-labelledby="productHeading">
@@ -106,13 +118,16 @@
         <textarea id="teacher" rows="8" placeholder="Lösungen, Beobachtungshinweis und mögliche Anschlussfrage"></textarea>
         <button class="secondary" type="button" id="copyTeacher">Lehrkraftteil kopieren</button>
       </div></details>
-      <p class="note"><strong>Vor dem Einsatz:</strong> Prüfen Sie Ihre Änderung auch im Lehrkraftteil: Stimmen die Lösungen noch? Was müsste ein Kind an der neuen Aufgabe selbst erklären oder zeigen können?</p>
+      <p class="note"><strong>Vor dem Einsatz:</strong> Prüfen Sie Ihre Änderung auch im Lehrkraftteil: Stimmen die Lösungen noch? Was könnte ein Kind selbst erklären oder zeigen?</p>
       <h2>3. Unterrichtsfassung sichern</h2>
+      <p>Diese Seite speichert den Text aus Ihren bearbeiteten Feldern als Datei auf Ihrem Gerät. Dafür braucht sie weder einen KI-Chat noch ein Konto. Für die Klasse wählen Sie <strong>„Nur Schülerteil“</strong>; für Ihre eigene Gesprächsvorbereitung können Sie beide Teile auf getrennten Seiten ausgeben.</p>
       <label for="decision">Meine Änderung für die Lerngruppe (freiwillig, beim Speichern oder Drucken nur im Lehrkraftteil)</label>
       <textarea id="decision" rows="2" placeholder="Ich habe … geändert, damit … . An der neuen Aufgabe achte ich darauf, ob … ."></textarea>
       <label for="scope">Diese Fassung ausgeben</label>
       <select id="scope"><option value="student">Nur Schülerteil</option><option value="both">Schülerteil und Lehrkraftteil, getrennt</option><option value="teacher">Nur Lehrkraftteil</option></select>
-      <div class="actions"><button class="primary" type="button" id="save">Textdatei speichern</button> <button class="secondary" type="button" id="print">Drucken / als PDF sichern</button></div>
+      <label for="saveFormat">Als bearbeitbare Datei herunterladen</label>
+      <select id="saveFormat"><option value="docx">Word-Dokument (.docx)</option><option value="odt">OpenDocument-Text (.odt)</option><option value="txt">Textdatei (.txt)</option></select>
+      <div class="actions"><button class="primary" type="button" id="save">Datei herunterladen</button> <button class="secondary" type="button" id="print">Drucken / als PDF sichern</button></div>
       <p class="status" id="productStatus" role="status"></p>
       <p><strong>Zum Austausch:</strong> „In meiner Klasse setze ich … ein. Ich habe … geändert, weil …“ Sichern Sie Ihren Text vor dem Verlassen der Seite.</p>
       <a href="ausblick.html">Danach optional: Weitere Möglichkeiten in Praxis 3</a>
