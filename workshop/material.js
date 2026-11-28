@@ -1,85 +1,79 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const examples = {
-    buendeln: {
-      title: 'Zehner und Einer tauschen', stage: 'Klasse 3',
-      observation: '52 − 28: Wie kann ich einen Zehner tauschen, ohne den Wert der Zahl zu verändern?',
-      goal: 'Das Kind zeigt und erklärt, warum 52 vor und nach dem Tausch gleich viel sind.',
-      resources: 'Zehnerstangen und Einerwürfel oder eine eigene Zeichnung.',
-      student: 'Erster Versuch\nLege oder zeichne 52. Nimm 28 weg. Zeige deinen Weg: Was bleibt beim Tauschen gleich?\n\nHilfe – erst bei Bedarf aufdecken\nTausche eine Zehnerstange gegen zehn Einer. Wie viele Zehner und Einer hast du jetzt?\n\nNeuer Versuch ohne Hilfe\nRechne 64 − 27. Erkläre, wie du getauscht hast.',
-      teacher: '52 − 28 = 24. Vor dem Wegnehmen: 5 Zehner und 2 Einer = 4 Zehner und 12 Einer. Nach dem Wegnehmen bleiben 2 Zehner und 4 Einer.\n64 − 27 = 37. 6 Zehner und 4 Einer = 5 Zehner und 14 Einer.\n\nBeobachten: Erklärt das Kind, warum der Tausch den Wert erhält? Ein richtiges Ergebnis allein zeigt das nicht.\nNachfrage: „Wie kannst du prüfen, dass deine beiden Darstellungen vor dem Wegnehmen gleich viel zeigen?“'
-    },
-    zehn: {
-      title: 'Über die Zehn rechnen', stage: 'Klasse 1/2',
-      observation: '8 + 7: Wie hilft die Zehn, wenn ich nicht einzeln weiterzählen möchte?',
-      goal: 'Das Kind zerlegt den zweiten Summanden passend, ergänzt bis zehn und erklärt den Rest.',
-      resources: 'Zwanzigerfeld und Plättchen oder Punkte auf kariertem Papier.',
-      student: 'Erster Versuch\nLege oder zeichne 8 Punkte in einer Zehnerreihe. Es kommen 7 Punkte dazu. Wie kannst du die 7 aufteilen, damit die erste Reihe voll wird?\n\nHilfe – erst bei Bedarf aufdecken\nWie viele Plätze fehlen von 8 bis 10? Nutze zuerst genauso viele deiner 7 Punkte.\n\nNeuer Versuch ohne Hilfe\nRechne 9 + 6 über die Zehn. Zeige oder erkläre, wie du die 6 aufteilst.',
-      teacher: '8 + 7 = 8 + 2 + 5 = 15. Die 7 wird in 2 und 5 zerlegt.\n9 + 6 = 9 + 1 + 5 = 15. Die 6 wird in 1 und 5 zerlegt.\n\nBeobachten: Bezieht das Kind seine Zerlegung auf die freien Plätze bis zehn und berücksichtigt es den Rest?\nNachfrage: „Wo findest du in deinem Bild alle sieben neuen Punkte wieder?“'
-    },
-    brueche: {
-      title: 'Bruchteile mit einer gemeinsamen Einheit', stage: 'Klasse 6',
-      observation: '½ + ⅓: Welche gleich großen Teile kann ich zählen?',
-      goal: 'Das Kind stellt ungleichnamige Brüche als gleich große Teile desselben Ganzen dar und begründet die Summe.',
-      resources: 'Gleich lange Papierstreifen oder Kariertes. Ein ganzer Streifen entspricht einem Ganzen.',
-      student: 'Erster Versuch\nZeichne drei gleich lange Streifen von je 12 Kästchen. Markiere auf dem ersten eine Hälfte, auf dem zweiten ein Drittel. Trage beide Längen auf dem dritten direkt hintereinander ab. Welcher Bruch ist die Gesamtlänge? Begründe.\n\nHilfe – erst bei Bedarf aufdecken\nFasse immer zwei Kästchen zu einem Teil zusammen. Wie viele solche Teile sind die Hälfte? Wie viele das Drittel?\n\nNeuer Versuch ohne Hilfe\nZeige auf gleich langen Streifen, wie viel ½ + ¼ ist. Erkläre die Einheit, die du gezählt hast.',
-      teacher: '½ + ⅓ = 3/6 + 2/6 = 5/6. Bei zwölf Kästchen sind auch 6/12 + 4/12 = 10/12 und andere gleichwertige Schreibweisen richtig.\n½ + ¼ = 2/4 + 1/4 = 3/4.\n\nBeobachten: Bezieht das Kind alle Teile auf ein gleich großes Ganzes? Zeigt es die beiden Anteile in der Summe und erklärt die gemeinsame Teilgröße?\nNachfrage: „Zeig in deinem Ergebnis, wo die Hälfte und wo der zweite Anteil steckt.“'
-    },
-    gleich: {
-      title: 'Zwei Seiten mit gleichem Wert', stage: 'Klasse 2/3',
-      observation: '7 + 5 = □ + 4: Was muss auf beiden Seiten übereinstimmen?',
-      goal: 'Das Kind bestimmt die fehlende Zahl und begründet, warum beide Seiten denselben Wert haben.',
-      resources: 'Tafel oder Papier, optional Plättchen.',
-      student: 'Erster Versuch\n7 + 5 = □ + 4. Welche Zahl gehört ins Kästchen? Begründe, indem du die beiden Seiten vergleichst.\n\nHilfe – erst bei Bedarf aufdecken\nLege links 7 und 5 Plättchen, rechts erst 4. Wie viele fehlen rechts, damit es gleich viele sind?\n\nNeuer Versuch ohne Hilfe\n□ + 6 = 8 + 5. Bestimme die Zahl und prüfe beide Seiten.',
-      teacher: '7 + 5 = 8 + 4. Beide Seiten haben den Wert 12.\n7 + 6 = 8 + 5. Beide Seiten haben den Wert 13.\n\nBeobachten: Vergleicht das Kind tatsächlich beide Ausdrücke oder schreibt es das erste Rechenergebnis in die Lücke?\nNachfrage: „Lies die fertige Gleichung einmal von rechts nach links. Gilt sie immer noch? Warum?“'
-    }
+  const {examples, build} = window.MaterialVorlagen;
+  const blank = {title:'Eigenes Material', stage:'', observation:'', goal:'', resources:''};
+  const formats = {
+    karte: ['Förderkarte', 'Das Kind arbeitet selbstständig. Formuliere direkt für das Kind und trenne die aufdeckbare Hilfe vom Auftrag.'],
+    tafel: ['Mündlicher Tafelimpuls', 'Plane ein Unterrichtsgespräch: Was steht an der Tafel, was zeigen die Kinder, was fragt die Lehrkraft als Nächstes?'],
+    paeckchen: ['Aufgabenpäckchen', 'Die Kinder vergleichen verwandte Aufgaben. Variiere gezielt eine Größe und frage, was gleich bleibt oder sich verändert.'],
+    eigen: ['Eigenes Format', 'Beschreiben Sie Ihr Format. Sie können im Editor selbst beginnen oder einen KI-Entwurf anfordern.'],
+    vorschlag: ['Formatvorschlag', 'Die KI soll ein zur Lerngruppe passendes Format begründet vorschlagen und darin ein Übungsset entwerfen.']
   };
-  const own = {title: 'Eigenes Material', stage: '', observation: '', goal: '', resources: '', student: '', teacher: ''};
-  const drafts = new Map();
-  const fields = ['observation', 'goal', 'stage', 'resources', 'duration', 'format', 'student', 'teacher', 'prompt'];
-  let key = 'buendeln', transferred = null, previousSpec = null;
-  const example = () => examples[key] || (key === 'transfer' && transferred) || own;
-  function readInputs() {
-    return Object.fromEntries(fields.map(id => [id, $(id).value]));
+  const formatTips = {
+    karte:'Für Einzelarbeit: Das Kind bearbeitet die Karte und deckt die Hilfe bei Bedarf auf.',
+    tafel:'Für die gemeinsame Arbeit: ein sichtbarer Tafelauftrag und Gesprächsimpulse für die Lehrkraft.',
+    paeckchen:'Zum entdeckenden Üben: Die Kinder vergleichen Aufgaben und beschreiben, was sich verändert.',
+    eigen:formats.eigen[1], vorschlag:formats.vorschlag[1]
+  };
+  const plans=new Map(), drafts=new Map(), planFields=['observation','goal','stage','resources','duration','customFormat'];
+  let key=null, mode='karte', transferred=null, previousSpec=null;
+  const example=()=>examples[key] || (key==='transfer' && transferred) || blank;
+  const currentId=()=>key+':'+mode;
+  const text=id=>$(id).value.trim();
+  function remember() {
+    if(key===null)return;
+    plans.set(key,{...Object.fromEntries(planFields.map(f=>[f,$(f).value])),mode});
+    drafts.set(currentId(),{student:$('student').value,teacher:$('teacher').value,decision:$('decision').value,
+      prompt:$('prompt').value,previousSpec,showMaterial:!$('product').hidden,showPrompt:!$('promptPanel').hidden});
   }
-  function switchCase(next, reset = false) {
-    drafts.set(key, {...readInputs(), previousSpec, showMaterial: !$('product').hidden, showPrompt: !$('promptPanel').hidden});
-    key = next;
-    const item = example(), draft = reset ? null : drafts.get(key);
-    const state = draft || {...item, duration: '8 Minuten', format: 'Förderkarte', prompt: ''};
-    for (const f of fields) $(f).value = state[f] || '';
-    previousSpec = draft?.previousSpec || null;
-    $('summary').textContent = [item.stage, item.observation].filter(Boolean).join(' · ') || 'Beschreiben Sie unten die Schwierigkeit oder Ihr Ziel. Ein Satz genügt – ohne Schülerdaten.';
-    $('observationBlock').hidden = !!examples[key];
-    $('draftHint').textContent = item.student
-      ? 'Hier steht eine vorbereitete Förderkarte als Ausgangspunkt. Passen Sie sie an Ihre Lerngruppe an oder ersetzen Sie den Text durch Ihre geprüfte KI-Fassung.'
-      : 'Hier können Sie selbst schreiben oder die getrennten Teile Ihrer KI-Antwort einfügen. Die Felder sind bewusst leer: Für Ihren Fall ist keine vorgefertigte Lösung hinterlegt.';
-    $('settings').open = !examples[key];
-    $('product').hidden = !draft?.showMaterial;
-    $('promptPanel').hidden = !draft?.showPrompt;
-    $('teacherDetails').open = false;
-    $('topic').value = key;
-    for (const f of ['startStatus','promptStatus','productStatus','takeStatus']) $(f).textContent = '';
+  function switchCase(next, reset=false, nextMode=null) {
+    const stay=next===key && nextMode!==null, keepProduct=stay && !$('product').hidden, keepPrompt=stay && !$('promptPanel').hidden;
+    remember();
+    if(reset){plans.delete(next);for(const f of Object.keys(formats))drafts.delete(next+':'+f);}
+    key=next;
+    const item=example(), plan=plans.get(key);
+    mode=nextMode || plan?.mode || 'karte';
+    const draft=drafts.get(currentId());
+    const base=Object.hasOwn(examples,key) ? build(key,mode) : null;
+    for(const f of planFields)$(f).value=plan?.[f] ?? item[f] ?? '';
+    $('student').value=draft?.student ?? base?.student ?? '';
+    $('teacher').value=draft?.teacher ?? base?.teacher ?? '';
+    $('decision').value=draft?.decision ?? '';
+    $('prompt').value=draft?.prompt ?? '';
+    previousSpec=draft?.previousSpec ?? null;
+    $('topic').value=key; $('format').value=mode; $('customFormatBox').hidden=mode!=='eigen';
+    $('formatHint').textContent=formatTips[mode];
+    $('summary').textContent=[item.stage,item.observation].filter(Boolean).join(' · ') || 'Nennen Sie unten einen Förderbedarf oder ein Ziel. Ein Satz ohne Schülerdaten genügt.';
+    $('observationBlock').hidden=!!examples[key];
+    $('draftHint').textContent=base
+      ? 'Hier steht ein vorbereiteter Entwurf für das gewählte Format. Bearbeiten Sie den Schülerteil direkt im Feld oder setzen Sie hier den Schülerteil Ihrer KI-Antwort ein. Die Lehrkraftlösung finden Sie darunter.'
+      : 'Für diese Auswahl ist kein Übungsset vorgegeben. Schreiben Sie im ersten Feld Ihren Schülerteil oder fügen Sie ihn aus dem KI-Chat ein. In das aufklappbare Feld darunter kommen nur die geprüften Lösungen und Ihre Beobachtungshinweise.';
+    if(!stay) $('settings').open=!examples[key];
+    $('product').hidden=!(draft?.showMaterial || keepProduct);
+    $('promptPanel').hidden=!draft?.showPrompt;
+    $('teacherDetails').open=false;
+    for(const f of ['startStatus','promptStatus','productStatus','takeStatus'])$(f).textContent='';
+    if(keepPrompt && ($('goal').value.trim() || $('observation').value.trim())) prompt(false);
   }
   function makePrompt() {
-    const val = id => $(id).value.trim();
-    const format = val('format') || 'Schlage zwei geeignete Formate vor und arbeite eines kurz aus.';
-    return ['Erstelle ein sofort nutzbares kurzes Unterrichtsmaterial zur Förderung mathematischer Basiskompetenzen. Nur Text.',
-      val('stage') && 'Lerngruppe: ' + val('stage'),
-      val('observation') && 'Ausgangspunkt (keine gesicherte Fehlerursache): ' + val('observation'),
-      val('goal') ? 'Lernziel: ' + val('goal') : 'Vorgeschalteter Schritt: Schlage aus dem beschriebenen Bedarf ein beobachtbares Lernziel in Alltagssprache als Arbeitshypothese vor. Richte das Material darauf aus und kennzeichne das Ziel als Vorschlag zur Prüfung durch die Lehrkraft.',
-      'Rahmen: ' + [val('duration'), val('resources')].filter(Boolean).join('; '),
-      'Format oder Arbeitswunsch: ' + format,
-      'A. Für die Lernenden: eine konkrete Einstiegsaufgabe, ein getrennt abdeckbarer Hinweis ohne Lösung und eine neue, ähnliche Aufgabe ohne Hilfe. Fordere eine altersgerechte Erklärung oder Darstellung.',
-      'B. Für die Lehrkraft getrennt: überprüfbare Lösungen und ein konkreter Beobachtungshinweis zum Lernziel mit kurzer Anschlussfrage. Keine Diagnose aus einer einzelnen Antwort.',
-      'Halte den Schülerteil so knapp, dass er in die verfügbare Zeit passt. Verwende nur genanntes Material.'].filter(Boolean).join('\n');
+    let format=mode==='eigen' ? 'Gewünschtes eigenes Format: '+(text('customFormat') || 'noch offen; schlage ein geeignetes Format mit kurzer Begründung vor.')
+      : mode==='vorschlag' ? formats.vorschlag[1] : 'Format: '+formats[mode][0]+'. '+formats[mode][1];
+    return ['Entwirf ein kurzes Übungsset zu einer mathematischen Basiskompetenz für meinen Unterricht. Nur Text.',
+      text('stage') && 'Lerngruppe: '+text('stage'),
+      text('observation') && 'Ausgangspunkt, keine gesicherte Fehlerursache: '+text('observation'),
+      text('goal') ? 'Lernziel: '+text('goal') : 'Schlage ein beobachtbares Lernziel in Alltagssprache vor und kennzeichne es als Vorschlag.',
+      text('duration') && 'Einsatz im Unterricht: '+text('duration'),
+      text('resources') && 'Verfügbares Material: '+text('resources'),format,
+      'A. Für die Lernenden: Eine kurze Einstiegsaufgabe, an der der Denkweg sichtbar wird. Danach zwei passende Übungsaufgaben zum selben Ziel: In der ersten wird die Idee erarbeitet, in der zweiten gezielt eine Anforderung variiert. Ergänze einen separat abdeckbaren Hinweis und eine neue Transferaufgabe ohne Hilfe. Verwende kindgerechte Arbeitsaufträge; verrate die Lösungen nicht.',
+      'B. Für die Lehrkraft, getrennt: Gib zu jeder Aufgabe die Lösung und eine mögliche Begründung. Erläutere knapp, was sich von der ersten zur zweiten Übung verändert, woran sich Verständnis zeigen könnte und welche Rückfrage bei einer Schwierigkeit passt.',
+      'Halte es mit den genannten Mitteln durchführbar. Gib keine minutengenaue Taktung vor.'].filter(Boolean).join('\n');
   }
   function reveal(section, heading) {
     $(section).hidden = false;
     $(heading).focus();
   }
-  function prompt() {
+  function prompt(focus=true) {
     if (!$('goal').value.trim() && !$('observation').value.trim()) {
       $('settings').open = true;
       $('startStatus').textContent = 'Nennen Sie eine Schwierigkeit oder ein Lernziel. Die KI kann das Lernziel auch aus Ihrer Beschreibung vorschlagen.';
@@ -88,11 +82,12 @@
     }
     const generated = makePrompt();
     if (!previousSpec || !$('prompt').value.trim() || previousSpec === $('prompt').value ||
-        (generated !== previousSpec && window.confirm('Ihre Unterrichtsangaben haben sich geändert. Soll der angepasste Prompt durch einen neuen Entwurf ersetzt werden?'))) {
+        (focus && generated !== previousSpec && window.confirm('Ihre Unterrichtsangaben haben sich geändert. Soll Ihr bearbeiteter Prompt für dieses Format durch einen neuen Entwurf ersetzt werden?'))) {
       $('prompt').value = generated;
       previousSpec = generated;
     }
-    reveal('promptPanel', 'promptHeading');
+    $('promptPanel').hidden=false;
+    if(focus) $('promptHeading').focus();
   }
   function take() {
     let data;
@@ -104,8 +99,8 @@
     const str = name => typeof data[name] === 'string' ? data[name].trim() : '';
     const incoming = {title: str('title') || 'Fall aus Praxis 1', observation: str('observation'), stage: str('stage'), goal: str('goal')};
     const same = transferred && Object.keys(incoming).every(k=> incoming[k] === transferred[k]);
-    if (!same && (key === 'transfer' || drafts.has('transfer')) && !window.confirm('Der Fall aus Praxis 1 hat sich geändert. Den bisherigen übernommenen Entwurf durch den neuen Fall ersetzen?')) return;
-    transferred = {...own, ...incoming};
+    if (!same && transferred && !window.confirm('Der Fall aus Praxis 1 hat sich geändert. Die bisherigen Entwürfe zum übernommenen Fall durch den neuen Fall ersetzen?')) return;
+    transferred = {...blank, ...incoming};
     if (!$('topic').querySelector('option[value="transfer"]')) $('topic').add(new Option('Übernommener Fall aus Praxis 1','transfer'));
     switchCase('transfer', !same);
     $('takeStatus').textContent = 'Fall übernommen: ' + incoming.title + '. Prüfen oder ergänzen Sie das Lernziel.';
@@ -120,6 +115,7 @@
       $('productStatus').textContent = 'Ein ausgewählter Teil ist noch leer. Ergänzen Sie Ihren Text oder wählen Sie nur den ausgefüllten Teil.';
       return [];
     }
+    if (mode !== 'student' && text('decision')) arr[arr.length-1][1]+='\n\nMeine Entscheidung für die Lerngruppe\n'+text('decision');
     return arr;
   }
   function save() {
@@ -143,7 +139,8 @@
     }
   }
   $('topic').addEventListener('change', e => switchCase(e.target.value));
-  $('openPrompt').addEventListener('click', prompt);
+  $('format').addEventListener('change',e=>switchCase(key,false,e.target.value));
+  $('openPrompt').addEventListener('click', () => prompt());
   for (const id of ['openMaterial', 'fromChat']) $(id).addEventListener('click', () => reveal('product','productHeading'));
   $('take').addEventListener('click',take);
   for (const [button, field, status] of [['copyPrompt','prompt','promptStatus'],['copyStudent','student','productStatus'],['copyTeacher','teacher','productStatus']]) {

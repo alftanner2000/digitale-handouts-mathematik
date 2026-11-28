@@ -6,6 +6,7 @@
   <title>Ein Material für die nächste Stunde · Praxis 2</title>
   <link rel="stylesheet" href="workshop.css">
   <script src="common.js" defer></script>
+  <script src="material-vorlagen.js" defer></script>
   <script src="material.js" defer></script>
   <style>
     #paper{display:none}
@@ -31,21 +32,31 @@
     <section class="intro">
       <p class="eyebrow">Praxis 2 · Material für den Unterricht</p>
       <h1>Ein Material für die nächste Stunde</h1>
-      <p>Welche Schwierigkeit begegnet Ihnen immer wieder? Passen Sie eine kurze Aufgabe an Ihre Lerngruppe an. Am Ende nehmen Sie einen Schülerteil mit Hilfe, eine neue Aufgabe ohne Hilfe und einen getrennten Lehrkraftteil mit.</p>
+      <p>Erstellen Sie ein <strong>Übungsset für Ihre nächste Stunde</strong>: eine kurze Einstiegsaufgabe, zwei zusammenhängende Übungen und eine neue Aufgabe ohne Hilfe. Dazu gehören getrennte Lösungen und ein Hinweis, woran Sie Verständnis erkennen.</p>
     </section>
-    <noscript><p class="note">Für den Editor bitte JavaScript aktivieren. Sie können die Beispielaufgabe auch ohne Editor nutzen: Lege 52. Nimm 28 weg und erkläre, was beim Tauschen gleich bleibt. Neuer Versuch: 64 − 27. Für die Lehrkraft: 52 − 28 = 24; 64 − 27 = 37.</p></noscript>
+    <noscript><p class="note">Für den Editor bitte JavaScript aktivieren. Beispiel für Papier: Zeige 52 auf zwei Arten mit Zehnern und Einern. Rechne 52 − 21 und 52 − 28. Bei welcher Aufgabe musst du beim Wegnehmen tauschen? Begründe. Probiere anschließend 64 − 27 ohne Hilfe. Für die Lehrkraft: 52 = 5 Zehner + 2 Einer = 4 Zehner + 12 Einer; Ergebnisse 31, 24 und 37.</p></noscript>
     <div class="split">
       <section class="panel stack" aria-labelledby="start">
-        <h2 id="start">Mit einem Förderbedarf starten</h2>
+        <h2 id="start">1. Lernziel und Format wählen</h2>
         <label for="topic">Was soll Ihre Lerngruppe üben?</label>
         <select id="topic">
           <option value="buendeln">Zehner und Einer beim Subtrahieren tauschen</option>
           <option value="zehn">Beim Addieren über die Zehn gehen</option>
-          <option value="brueche">Hälften und Drittel als gleich große Teile darstellen</option>
+          <option value="brueche">Bruchteile zum Addieren in eine gemeinsame Einheit umbenennen</option>
           <option value="gleich">Das Gleichheitszeichen als Beziehung verstehen</option>
           <option value="eigen">Eigenen Förderbedarf eingeben</option>
         </select>
         <p id="summary" class="note">Klasse 3 · 52 − 28: Wie kann ich einen Zehner tauschen, ohne den Wert der Zahl zu verändern?</p>
+        <label for="format">Wie möchten Sie im Unterricht arbeiten?</label>
+        <select id="format" aria-describedby="formatHint">
+          <option value="karte">Förderkarte für die Einzelarbeit</option>
+          <option value="tafel">Tafelimpuls für das Unterrichtsgespräch</option>
+          <option value="paeckchen">Aufgabenpäckchen zum Vergleichen</option>
+          <option value="eigen">Eigenes Format festlegen</option>
+          <option value="vorschlag">Die KI ein Format vorschlagen lassen</option>
+        </select>
+        <p id="formatHint">Das Kind arbeitet selbstständig; eine Hilfe lässt sich bei Bedarf aufdecken.</p>
+        <div id="customFormatBox" hidden><label for="customFormat">Ihr Format</label><input id="customFormat" placeholder="z. B. Partnerinterview mit Legekarten"></div>
         <details id="settings">
           <summary>Für meine Lerngruppe anpassen</summary>
           <div class="stack">
@@ -56,29 +67,28 @@
             <label for="goal">Ziel: Was soll das Kind zeigen oder erklären?</label>
             <textarea id="goal" rows="2" placeholder="Wenn nur die Schwierigkeit feststeht: leer lassen und ein Ziel vorschlagen lassen."></textarea>
             <label for="stage">Klasse oder Stufe</label><input id="stage" placeholder="z. B. Klasse 3">
-            <label for="duration">Verfügbare Zeit</label><select id="duration"><option>5 Minuten</option><option selected>8 Minuten</option><option>15 Minuten</option></select>
+            <label for="duration">Wann möchten Sie das Material einsetzen? (freiwillig)</label>
+            <input id="duration" placeholder="z. B. als Stundeneinstieg oder in einer längeren Freiarbeit">
             <label for="resources">Unterrichtssituation oder vorhandenes Material</label>
             <input id="resources" placeholder="z. B. mündlich, nur Papier, Material zum Legen">
-            <label for="format">Gewünschtes Format</label>
-            <input id="format" list="formats" placeholder="Eigenes Format oder KI um Ideen bitten">
-            <datalist id="formats"><option value="Förderkarte"><option value="Mündlicher Tafelimpuls"><option value="Kontrastaufgaben"><option value="Fehlerdetektiv"><option value="Kleine Aufgabenreihe mit Begründung"></datalist>
             <p>Ihr Ziel und diese Angaben fließen in den KI-Auftrag ein. Nutzen Sie nur fiktive oder anonymisierte Angaben.</p>
           </div>
         </details>
-        <div class="actions"><button type="button" class="primary" id="openPrompt">KI-Prompt anzeigen</button> <button type="button" class="secondary" id="openMaterial">Ohne KI am Material arbeiten</button></div>
+        <div class="actions"><button type="button" class="primary" id="openMaterial">Material öffnen und bearbeiten</button> <button type="button" class="secondary" id="openPrompt">Optional: KI-Prompt anzeigen</button></div>
         <p class="status" id="startStatus" role="status"></p>
       </section>
       <aside class="side stack">
-        <p class="eyebrow">Optional</p>
-        <h2>Beim Fall aus Praxis 1 bleiben?</h2>
-        <p>Nur wenn der Fall zu Ihrem Unterricht passt: Beobachtung und Ziel übernehmen. Die vermutete Fehlerursache bleibt offen. Eine neue Diagnose ist hier nicht nötig.</p>
+        <p class="eyebrow">Ihr Arbeitsauftrag</p>
+        <h2>Die Probe aus Kindersicht</h2>
+        <ol><li>Lösen Sie die Aufgaben, bevor Sie in die Lehrkraftlösung schauen.</li><li>Wählen Sie eine Stelle, an der Ihre Lerngruppe ins Stocken geraten könnte. Ändern Sie dort eine Zahl, eine Darstellung oder einen Hinweis.</li><li>Probieren Sie die geänderte Fassung aus. Teilen Sie eine Änderung und begründen Sie, warum sie beim Lernen hilft.</li></ol>
+        <details><summary>Beim Fall aus Praxis 1 bleiben?</summary><p>Nur wenn er zu Ihrem Unterricht passt: Übernehmen Sie Beobachtung und Ziel. Die Fehlerursache bleibt offen; eine neue Diagnose ist hier nicht nötig.</p>
         <button class="secondary" id="take" type="button">Fall aus Praxis 1 übernehmen</button>
-        <p class="status" id="takeStatus" role="status"></p>
+        <p class="status" id="takeStatus" role="status"></p></details>
         <details><summary>Vorhandenes Material verwenden</summary><p>Passt eine erprobte Aufgabe bereits zu Ihrer Klasse, nehmen Sie diese. Ein Beispiel bietet <a href="https://pikas-mi.dzlm.de/node/719" rel="noreferrer">PIKAS-MI zum Entbündeln</a>. Eine KI-Variante lohnt sich etwa, wenn Sie statt einer schriftlichen Aufgabe einen mündlichen Impuls für fünf Minuten brauchen.</p></details>
       </aside>
     </div>
     <section class="panel stack" id="promptPanel" hidden aria-labelledby="promptHeading">
-      <h2 id="promptHeading" tabindex="-1">Der Auftrag an die KI</h2>
+      <h2 id="promptHeading" tabindex="-1">Optional: einen Entwurf von der KI holen</h2>
       <label for="prompt">Vor dem Kopieren können Sie den Text kürzen oder ergänzen.</label>
       <textarea id="prompt" rows="9" spellcheck="true"></textarea>
       <div class="actions"><button type="button" class="primary" id="copyPrompt">Prompt kopieren</button> <button type="button" class="secondary" id="fromChat">Zum bearbeitbaren Material</button></div>
@@ -86,17 +96,20 @@
       <p class="status" id="promptStatus" role="status"></p>
     </section>
     <section id="product" hidden class="panel stack" aria-labelledby="productHeading">
-      <h2 id="productHeading" tabindex="-1">Mein Unterrichtsmaterial</h2>
+      <h2 id="productHeading" tabindex="-1">2. Das Übungsset erproben und überarbeiten</h2>
       <p id="draftHint">Als Ausgangspunkt liegt ein Entwurf ohne KI bereit. Ändern Sie mindestens eine Stelle für Ihre Lerngruppe oder ersetzen Sie den Text durch Ihre geprüfte KI-Fassung.</p>
       <label for="student">Für die Lernenden</label>
-      <textarea id="student" rows="11" placeholder="Aufgabe, abdeckbare Hilfe und eine neue Aufgabe ohne Hilfe"></textarea>
+      <textarea id="student" rows="14" placeholder="Einstiegsaufgabe, zwei passende Übungen, ein abdeckbarer Hinweis und eine neue Aufgabe ohne Hilfe"></textarea>
       <button class="secondary" type="button" id="copyStudent">Schülerteil kopieren</button>
       <details id="teacherDetails"><summary>Für die Lehrkraft: Lösung und Beobachtung</summary><div class="stack">
         <label for="teacher">Lehrkraftteil bearbeiten</label>
         <textarea id="teacher" rows="8" placeholder="Lösungen, Beobachtungshinweis und mögliche Anschlussfrage"></textarea>
         <button class="secondary" type="button" id="copyTeacher">Lehrkraftteil kopieren</button>
       </div></details>
-      <p class="note"><strong>Vor dem Einsatz:</strong> Rechnen Sie beide Aufgaben selbst nach. Woran zeigt sich das Verständnis? Kann das Kind die neue Aufgabe ohne die Hilfe bearbeiten?</p>
+      <p class="note"><strong>Vor dem Einsatz:</strong> Prüfen Sie Ihre Änderung auch im Lehrkraftteil: Stimmen die Lösungen noch? Was müsste ein Kind an der neuen Aufgabe selbst erklären oder zeigen können?</p>
+      <h2>3. Unterrichtsfassung sichern</h2>
+      <label for="decision">Meine Änderung für die Lerngruppe (freiwillig, beim Speichern oder Drucken nur im Lehrkraftteil)</label>
+      <textarea id="decision" rows="2" placeholder="Ich habe … geändert, damit … . An der neuen Aufgabe achte ich darauf, ob … ."></textarea>
       <label for="scope">Diese Fassung ausgeben</label>
       <select id="scope"><option value="student">Nur Schülerteil</option><option value="both">Schülerteil und Lehrkraftteil, getrennt</option><option value="teacher">Nur Lehrkraftteil</option></select>
       <div class="actions"><button class="primary" type="button" id="save">Textdatei speichern</button> <button class="secondary" type="button" id="print">Drucken / als PDF sichern</button></div>
