@@ -8,7 +8,8 @@
     buendeln: {title: 'Entbündeln', stage: 'Klasse 3', observation: '52 − 28 = 36', goal: 'Beim Subtrahieren einen Zehner in zehn Einer tauschen und erklären, warum der Wert dabei gleich bleibt.'},
     gleich: {title: 'Gleichheitszeichen', stage: 'Klasse 3/4', observation: '8 + 4 = □ + 5. Im Kästchen steht 12.', goal: 'Die fehlende Zahl finden und begründen, warum beide Seiten des Gleichheitszeichens gleich viel wert sind.'},
     gruppen: {title: 'Malaufgaben', stage: 'Klasse 3/4', observation: '4 Tüten mit je 6 Murmeln. Das Kind schreibt: 4 + 6 = 10 Murmeln.', goal: 'Gleich große Gruppen als Malaufgabe darstellen und Anzahl der Gruppen und Anzahl je Gruppe unterscheiden.'},
-    dezimal: {title: 'Dezimalzahlen', stage: 'Klasse 5/6', observation: 'Auf die Frage „Welche Zahl ist größer: 0,7 oder 0,65?“ kreuzt das Kind 0,65 an.', goal: 'Dezimalzahlen vergleichen und begründen, wie sich Zehntel und Hundertstel auf dieselbe Einheit beziehen.'}
+    dezimal: {title: 'Dezimalzahlen', stage: 'Klasse 5/6', observation: 'Auf die Frage „Welche Zahl ist größer: 0,7 oder 0,65?“ kreuzt das Kind 0,65 an.', goal: 'Dezimalzahlen vergleichen und begründen, wie sich Zehntel und Hundertstel auf dieselbe Einheit beziehen.'},
+    negativ: {title: 'Subtraktion an der Zahlengeraden', stage: 'Sekundarstufe I', observation: '−7 − 8 = 1', goal: 'An der Zahlengeraden zeigen, bei welcher Zahl der Weg beginnt und was sich beim Addieren oder Subtrahieren einer positiven Zahl ändert.'}
   };
   // Ein alltagssprachlicher Einstieg für das Diagnosegespräch. Das ausführliche
   // Lernziel im Fall bleibt für die freiwillige Übernahme in Praxis 2 erhalten.
@@ -18,7 +19,8 @@
     buendeln: '52 − 28 richtig ausrechnen.',
     gleich: 'Die passende Zahl für das Kästchen finden.',
     gruppen: 'Herausfinden, wie viele Murmeln es insgesamt sind.',
-    dezimal: 'Entscheiden, welche der beiden Dezimalzahlen größer ist.'
+    dezimal: 'Entscheiden, welche der beiden Dezimalzahlen größer ist.',
+    negativ: 'Die Subtraktion richtig ausrechnen.'
   };
   const SAVED = 'mathe-workshop-diagnose-entwuerfe-v1';
   const TRANSFER = 'mathe-workshop-fall-v1';
@@ -27,7 +29,7 @@
     write(key, value) { try { sessionStorage.setItem(key, JSON.stringify(value)); } catch (_) { /* Die Arbeit bleibt auch ohne Speicher in dieser Seite möglich. */ } }
   };
   const saved = store.read(SAVED);
-  const ownCases = new Map(), prompts = new Map();
+  const ownCases = new Map(), prompts = new Map(), focuses = new Map();
   const plain = (obj, key, max) => typeof obj?.[key] === 'string' ? obj[key].slice(0, max) : '';
   if (saved && typeof saved === 'object') {
     for (const item of Array.isArray(saved.ownCases) ? saved.ownCases : []) {
@@ -36,6 +38,9 @@
     }
     for (const entry of Array.isArray(saved.prompts) ? saved.prompts : []) {
       if (Array.isArray(entry) && typeof entry[1] === 'string' && (Object.hasOwn(cases, entry[0]) || ownCases.has(entry[0]))) prompts.set(entry[0], entry[1]);
+    }
+    for (const entry of Array.isArray(saved.focuses) ? saved.focuses : []) {
+      if (Array.isArray(entry) && typeof entry[1] === 'string' && (Object.hasOwn(cases, entry[0]) || ownCases.has(entry[0]))) focuses.set(entry[0], entry[1].slice(0, 500));
     }
   }
   const form = {observation: byId('eigen-beobachtung'), stage: byId('eigen-stufe'), goal: byId('eigen-ziel')};
@@ -46,6 +51,7 @@
     store.write(SAVED, {
       ownCases: Array.from(ownCases, ([id, record]) => ({id, ...record})),
       prompts: Array.from(prompts),
+      focuses: Array.from(focuses),
       draft: Object.fromEntries(Object.entries(form).map(([key, el]) => [key, el.value]))
     });
   }
@@ -58,12 +64,16 @@
       goal ? 'Vorläufiges Lernziel: ' + goal : 'Ein Lernziel ist noch offen. Schlage genau ein zur Aufgabe passendes, beobachtbares Lernziel vor. Kennzeichne es als Vorschlag.',
       ...(goal ? ['Ist das Ziel schon konkret, behalte es bei. Ist es noch allgemein, ergänze einen Vorschlag: Was könnte das Kind tun, zeigen oder erklären, woran ich seinen Denkweg erkenne?'] : []),
       '',
-      '1. Beschreibe knapp, was tatsächlich vorliegt. Formuliere getrennt eine überprüfbare Vermutung zum Denkweg und eine plausible andere Erklärung. Keine gesicherte Diagnose aus nur einer Lösung.',
-      '2. Wähle eine der Vermutungen. Schlage genau eine offene Prüffrage oder kurze Kontrastaufgabe dazu vor, ohne den Lösungsweg zu verraten. Mach sie im Unterricht direkt einsetzbar.',
-      '3. Liefere zur gewählten Aufgabe eine kurze Auswertungshilfe. Formuliere zwei unterschiedliche, ausdrücklich fiktive Kinderantworten oder Handlungen. Was kann ich an den genauen Worten, im Bild, am Material oder im Rechenweg beobachten? Was spricht in einem Fall für, im anderen gegen die Vermutung? Nenne für beide je einen passenden nächsten Satz der Lehrkraft in wörtlicher Rede.',
-      '4. Nenne einen Befund, der mehrdeutig bleibt, und eine kurze klärende Nachfrage. Ordne die Hinweise genau der gewählten Methode zu. Erfinde keine tatsächlichen Reaktionen des Kindes.',
-      'Antworte knapp, für eine Lehrkraft im Unterricht lesbar. Falls Aufgabe oder beobachtete Lösung fehlen, frage danach, statt sie zu erfinden.'
+      '1. Beobachtung und mögliche Denkwege: Was liegt tatsächlich vor? Nenne eine überprüfbare Vermutung und eine andere plausible Erklärung. Zeige für jede an einem kurzen Rechen- oder Denkschritt, wie genau das notierte Ergebnis entstehen könnte. Erklärt ein Schritt das Ergebnis nicht, verwirf ihn. Fehlt eine zweite stimmige Erklärung, sag das. Aus einer Lösung folgt keine gesicherte Diagnose.',
+      '2. Mathematische Grundvorstellung: Wähle eine Vermutung. Welche Bedeutung könnte das Kind den Zahlen, Zeichen oder Beziehungen hier geben? Was könnte es bereits verstehen, was bleibt offen? Erkläre die konkrete mathematische Idee in Alltagssprache; ein Etikett wie „Zahlverständnis“ allein genügt nicht.',
+      '3. Prüffrage für das Kind: Stelle genau eine offene Prüffrage oder kurze Kontrastaufgabe, die diese Grundvorstellung sichtbar macht. Gibt es zwei plausible Denkwege, soll die Antwort sie möglichst unterscheiden helfen. Formuliere die Frage wörtlich, ohne den Lösungsweg zu verraten.',
+      '4. Worauf achte ich? Gib zwei ausdrücklich fiktive Kinderantworten oder Handlungen zu genau dieser Frage. Welches konkrete Wort, welche Markierung oder welcher Schritt spricht für die Vermutung, welcher dagegen? Nenne jeweils einen passenden nächsten Satz der Lehrkraft. Was bleibt mehrdeutig, und wie frage ich dann nach? Ein richtiges Ergebnis allein belegt kein Verständnis.',
+      'Schließe mit einem Satz für meine Planung: „Ich möchte prüfen, ob …“. Leite aus fiktiven Antworten keinen gesicherten Förderbedarf ab. Antworte in kurzen Stichpunkten. Fehlen Aufgabe oder beobachtete Lösung, frage danach, statt sie zu erfinden.'
     ].join('\n');
+  }
+  function prepareTransfer() {
+    const focus = focuses.get(active)?.trim();
+    store.write(TRANSFER, {...getCase(active), ...(focus ? {focus} : {})});
   }
   function showCase(id, focus = true) {
     const c = getCase(id);
@@ -78,8 +88,11 @@
     byId('zeige-prompt').setAttribute('aria-expanded', 'false');
     byId('kopierstatus').textContent = '';
     byId('ohne-ki').hidden = id !== 'brueche';
+    byId('ohne-ki-negativ').hidden = id !== 'negativ';
+    byId('fokus-notiz').open = false;
+    byId('prueffokus').value = focuses.get(id) || '';
     if (!own) byId('fall-auswahl').value = id;
-    store.write(TRANSFER, c); // Phase 2 übernimmt erst bei dort ausdrücklich gewähltem Import.
+    prepareTransfer(); // Erst beim ausdrücklichen Import in Praxis 2 sichtbar.
     if (focus) {
       byId('beispielauswahl').open = false;
       byId('eigener-fall').open = false;
@@ -111,6 +124,11 @@
     }
   });
   byId('prompt').addEventListener('input', e => { prompts.set(active, e.target.value); save(); });
+  byId('prueffokus').addEventListener('input', e => {
+    const value = e.target.value.slice(0, 500);
+    if (value.trim()) focuses.set(active, value); else focuses.delete(active);
+    save(); prepareTransfer();
+  });
   byId('kopieren').addEventListener('click', () => window.Workshop.copy(byId('prompt'), byId('kopierstatus')));
   byId('beispiel-oeffnen').addEventListener('click', () => showCase(byId('fall-auswahl').value));
   Object.values(form).forEach(el => el.addEventListener('input', save));

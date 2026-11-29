@@ -22,7 +22,7 @@
     <section class="intro" aria-labelledby="titel">
       <p class="eyebrow">Praxis 1 · Diagnose</p>
       <h1 id="titel">Eine Schülerlösung verstehen</h1>
-      <p>Sie wählen eine Rückfrage und klären, worauf Sie in der Antwort des Kindes achten würden.</p>
+      <p>Welche mathematische Idee könnte hinter der Lösung stecken? Sie wählen eine Rückfrage und klären, woran Sie die Vorstellung des Kindes erkennen könnten.</p>
     </section>
     <div class="split">
       <article class="panel stack" aria-labelledby="falltitel">
@@ -41,16 +41,16 @@
               <li><strong>Klasse und Thema:</strong> Wenn bekannt, als Orientierung nennen, etwa „Klasse 6, Bruchaddition“.</li>
               <li><strong>Aufgabe und Beobachtung:</strong> Was war gefragt? Was hat das Kind tatsächlich geschrieben, gesagt oder gezeigt? Nur fiktive oder anonymisierte Angaben verwenden.</li>
               <li><strong>Vorläufiges Lernziel:</strong> „Die beiden Brüche richtig addieren“ reicht zum Start. Ist das Ziel noch offen? Fragen Sie: „Welches Lernziel passt, und woran könnte ich es erkennen?“</li>
-              <li><strong>Auftrag an die KI:</strong> „Nenne eine Vermutung und eine andere mögliche Erklärung. Gib mir eine offene Prüffrage. Was könnte das Kind sagen oder zeigen, das für oder gegen die Vermutung spricht? Was bleibt offen?“</li>
+              <li><strong>Auftrag an die KI:</strong> „Welche Denkwege würden genau dieses Ergebnis erklären? Welche mathematische Grundvorstellung könnte dahinterstecken? Gib mir eine offene Prüffrage und sage, woran ich in der Antwort Hinweise dafür oder dagegen erkenne. Was bleibt offen?“</li>
             </ul>
           </details>
           <label for="prompt"><strong>Ihr bearbeitbarer Prompt</strong></label>
           <textarea id="prompt" rows="12" spellcheck="true"></textarea>
           <div class="actions"><button type="button" class="primary" id="kopieren">Prompt kopieren</button></div>
           <p role="status" id="kopierstatus" class="status"></p>
-          <p class="note"><strong>Ihr Ergebnis:</strong> Wählen Sie eine Prüffrage und einen konkreten Beobachtungshinweis. Die vollständige KI-Antwort müssen Sie nirgends eintragen.</p>
+          <p class="note"><strong>Ihr Ergebnis:</strong> Wählen Sie eine Frage, mit der Sie die vermutete Grundvorstellung prüfen können, und einen konkreten Beobachtungshinweis. Die KI-Antwort müssen Sie nirgends eintragen.</p>
         </section>
-        <noscript>Die Beispiele lassen sich mit JavaScript auswählen. Ohne JavaScript können Sie im KI-Chat selbst fragen: „Ein Kind schreibt ½ + ⅓ = ⅖. Welche Vermutung könnte ich mit einer Rückfrage prüfen? Was könnte das Kind dabei sagen oder zeigen, was spricht dafür oder dagegen und wie könnte ich reagieren?“</noscript>
+        <noscript>Ohne JavaScript können Sie selbst im KI-Chat fragen: „Ein Kind schreibt ½ + ⅓ = ⅖. Welche Denkwege erklären genau dieses Ergebnis? Welche mathematische Vorstellung könnte dahinterstecken? Mit welcher Frage kann ich sie prüfen? Was in der Antwort spräche dafür, dagegen oder bliebe offen?“</noscript>
       </article>
       <aside class="side stack" aria-labelledby="alternativen">
         <p class="eyebrow">Für später</p>
@@ -66,6 +66,7 @@
               <option value="gleich">Klasse 3/4 · Gleichheitszeichen</option>
               <option value="gruppen">Klasse 3/4 · Malaufgaben</option>
               <option value="dezimal">Klasse 5/6 · Dezimalzahlen</option>
+              <option value="negativ">Sekundarstufe I · Negative Zahlen</option>
             </select>
             <div class="actions"><button type="button" class="secondary" id="beispiel-oeffnen">Beispiel öffnen</button></div>
           </div>
@@ -99,12 +100,25 @@
       <p class="eyebrow">Gemeinsame Auswertung</p>
       <h2 id="auswertung">Woran würden Sie es erkennen?</h2>
       <p>Teilen Sie mündlich oder im Chat einen Satz:</p>
-      <blockquote>„Meine KI schlug … vor. Ich würde das Kind … fragen und dabei auf … achten.“</blockquote>
+      <blockquote>„Ich möchte prüfen, ob … Deshalb frage ich das Kind … und achte darauf, ob …“</blockquote>
       <p>Vergleichen Sie zwei Vorschläge zum selben Fall: Welche Frage hilft, die Vermutung zu prüfen, ohne die Lösung zu verraten?</p>
       <details id="ohne-ki">
         <summary>Ohne KI? Zwei mögliche Rückfragen zum Bruchbeispiel</summary>
         <p>„Wie bist du auf die Fünf gekommen?“ oder „Zeig mir mit zwei gleich langen Papierstreifen, was ein Halb und ein Drittel bedeuten. Wie kannst du die Summe auf einem dritten Streifen zeigen?“</p>
         <p>Zählt das Kind fünf unterschiedlich große Teile und nennt sie „Fünftel“, spricht das für eine Verwechslung der Teilgrößen. Unterteilt es beide Streifen in Sechstel und begründet, warum die Teile jetzt gleich groß sind, spricht das dagegen. Ein richtig markierter Streifen allein lässt den Denkweg offen. Fragen Sie dann: „Wo sind in deiner Zeichnung die Hälfte und das Drittel?“</p>
+      </details>
+      <details id="ohne-ki-negativ" hidden>
+        <summary>Zum Vergleich: Was könnte hinter −7 − 8 = 1 stecken?</summary>
+        <p><strong>Passt die Vermutung zur Zahl 1?</strong> Der Abstand der Beträge 7 und 8 ist 1. Auch wer das Rechenzeichen zwischen −7 und 8 als Plus liest, erhält mit −7 + 8 die 1. Nur das Vorzeichen der 7 zu überlesen erklärt die 1 dagegen nicht: 7 − 8 ergibt −1.</p>
+        <p><strong>Prüffrage:</strong> „Zeige −7 + 8 und −7 − 8 auf einer Zahlengeraden. Was ist an deinen Wegen gleich, was ist anders?“</p>
+        <p><strong>Worauf achten?</strong> Zeigt das Kind beide Male den Abstand zwischen +7 und +8, stützt das die erste Vermutung. Beginnt es beide Male bei −7 und erklärt die unterschiedlichen Richtungen bis +1 bzw. −15, spricht das dagegen. Nennt es nur die Ergebnisse, bleibt sein Denkweg offen: „Wo beginnt dein Weg? Zeige mir, wie er weitergeht.“</p>
+      </details>
+      <p><strong>Weiter in <a href="material.html">Praxis 2</a>:</strong> Ist die Grundvorstellung noch unklar? Erstellen Sie einen kurzen Diagnosebogen, um sie zu prüfen. Kennen Sie den Förderbedarf bereits aus dem Unterricht? Erstellen Sie ein Übungsset mit einer neuen Aufgabe ohne Hilfe. Sie können auch einen anderen Fall wählen.</p>
+      <details id="fokus-notiz">
+        <summary>Meinen Schwerpunkt für Praxis 2 festhalten (freiwillig)</summary>
+        <label for="prueffokus">Was möchte ich prüfen oder üben?</label>
+        <textarea id="prueffokus" rows="2" maxlength="500" placeholder="Ich möchte prüfen, ob … / Meine Klasse soll üben, …" aria-describedby="fokus-hinweis"></textarea>
+        <p id="fokus-hinweis">Ein eigener Satz genügt, ohne Schülerdaten. Er bleibt in diesem Tab beim Fall. In Praxis 2 können Sie ihn mit „Fall aus Praxis 1 übernehmen“ mitnehmen.</p>
       </details>
     </section>
   </main>

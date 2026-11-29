@@ -74,7 +74,9 @@
     return [diagnosis ? 'Erstelle einen kurzen Diagnosebogen zu einer mathematischen Basiskompetenz für ein Unterrichtsgespräch. Ziel ist ein Einblick in den Denkweg, keine Bewertung.' : 'Erstelle ein kurzes Übungsset zu einer mathematischen Basiskompetenz für meinen Unterricht.',
       text('stage') && 'Lerngruppe: '+text('stage'),
       text('observation') && 'Ausgangspunkt, keine gesicherte Fehlerursache: '+text('observation'),
-      text('goal') ? 'Lernziel: '+text('goal') : 'Schlage ein beobachtbares Lernziel in Alltagssprache vor und kennzeichne es als Vorschlag.',
+      text('goal') ? 'Mein Ziel oder meine Prüffrage: '+text('goal') : 'Schlage ein beobachtbares Lernziel in Alltagssprache vor und kennzeichne es als Vorschlag.',
+      diagnosis ? 'Welche mathematische Grundvorstellung soll die Aufgabe prüfen? Beschreibe im Lehrkraftteil in einem Satz die konkrete Idee, die das Kind zeigen könnte. Knüpfe an mein Ziel oder meine Prüffrage an. Bleibt die Idee offen, kennzeichne sie als Vorschlag. Leite aus einer einzelnen Lösung keinen gesicherten Förderbedarf ab.'
+                : 'Richte die Übungen und die Transferaufgabe auf dieselbe mathematische Grundvorstellung aus. Beschreibe die Idee im Lehrkraftteil in Alltagssprache und nenne, woran ich sie beim selbstständigen Lösen der neuen Aufgabe erkennen kann. Ein Übungsziel ist keine Diagnose über ein Kind.',
       text('duration') && 'Einsatz im Unterricht: '+text('duration'),
       text('resources') && 'Verfügbares Material: '+text('resources'),format,
       diagnosis ? 'A. Für die Lernenden: Formuliere zum angegebenen Fall eine einzige kindgerechte Einstiegsaufgabe, die den Denkweg sichtbar macht. Lass Platz zum Rechnen, Zeichnen oder Erklären. Keine Lösung, Deutung oder vorweggenommene Hilfe auf dem Schülerblatt.'
@@ -112,13 +114,25 @@
       return;
     }
     const str = name => typeof data[name] === 'string' ? data[name].trim() : '';
-    const incoming = {title: str('title') || 'Fall aus Praxis 1', observation: str('observation'), stage: str('stage'), goal: str('goal')};
-    const same = transferred && Object.keys(incoming).every(k=> incoming[k] === transferred[k]);
-    if (!same && transferred && !window.confirm('Der Fall aus Praxis 1 hat sich geändert. Die bisherigen Entwürfe zum übernommenen Fall durch den neuen Fall ersetzen?')) return;
+    const goal = str('goal'), focus = str('focus').slice(0,500).trim();
+    const comparable = s => s.toLocaleLowerCase('de').replace(/\s+/g,' ').replace(/[.?!]+$/u,'').trim();
+    // Die ausgewählte Frage ist ein Arbeitsschwerpunkt der Lehrkraft, kein Befund.
+    const combinedGoal = goal && focus && comparable(goal)!==comparable(focus)
+      ? goal+'\nMein Fokus aus Praxis 1: '+focus : (goal || focus);
+    const incoming = {title: str('title') || 'Fall aus Praxis 1', observation: str('observation'), stage: str('stage'), sourceGoal: goal, goal: combinedGoal};
+    const sameCase = transferred && ['title','observation','stage','sourceGoal'].every(k=> incoming[k] === transferred[k]);
+    const same = sameCase && incoming.goal === transferred.goal;
+    if (sameCase && !same) {
+      if (!window.confirm('Ihr Fokus aus Praxis 1 hat sich geändert. Das bisherige Zielfeld durch das neu übernommene Ziel mit Fokus ersetzen? Ihr Material und Ihre bearbeiteten Prompts bleiben erhalten.')) return;
+      if (key==='transfer') $('goal').value=combinedGoal;
+      const plan=plans.get('transfer');
+      if (plan) plan.goal=combinedGoal;
+    } else if (!sameCase && transferred && !window.confirm('Ein anderer Fall soll übernommen werden. Das bisherige Ziel und alle Materialentwürfe zum übernommenen Fall ersetzen?')) return;
     transferred = {...blank, ...incoming};
     if (!$('topic').querySelector('option[value="transfer"]')) $('topic').add(new Option('Übernommener Fall aus Praxis 1','transfer'));
-    switchCase('transfer', !same);
-    $('takeStatus').textContent = 'Fall übernommen: ' + incoming.title + '. Prüfen oder ergänzen Sie das Lernziel.';
+    switchCase('transfer', !sameCase);
+    if (sameCase && !same && !$('promptPanel').hidden && $('prompt').value===previousSpec) prompt(false);
+    $('takeStatus').textContent = 'Fall übernommen: ' + incoming.title + (same ? '. Ihre bisherigen Änderungen bleiben erhalten.' : focus ? '. Ihr Fokus aus Praxis 1 steht im Zielfeld.' : '. Sie können auch eine Prüffrage ins Zielfeld eintragen.');
     $('goal').focus();
   }
   function parts() {
