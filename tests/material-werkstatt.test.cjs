@@ -205,6 +205,10 @@ test('Die freiwillige Schreibhilfe erklärt vier Bausteine und kopiert ausschlie
   assert.match(help[2],/<summary\b[^>]*>[^<]*(?:ohne|eigen|selbst|freiwillig)/i);
   const entries=[...help[2].matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map(m=>m[1]);
   assert.equal(entries.length,4,'Genau vier kurze Bausteine.');
+  for(const entry of entries) {
+    assert.match(entry,/„[^“]+“/,'Ein konkreter Beispielsatz zeigt, wie sich der Baustein formulieren lässt.');
+    assert.match(entry,/damit|\bso\b|deshalb|dadurch|denn|weil|um .+ zu/i,'Zum Beispiel gehört der Zweck dieses Bausteins.');
+  }
   for(const re of [/Klasse|Lerngruppe|Unterricht|Thema/i,/Thema|Aufgabe|Fall|Beobachtung|Schwierigkeit/i,
                    /Ziel|üben|zeigen|Schwerpunkt|prüfen/i,/Produkt|Format|Material|Ausgabe|Ergebnis|Arbeitsblatt/i]) {
     assert.match(entries.join(' '),re);
