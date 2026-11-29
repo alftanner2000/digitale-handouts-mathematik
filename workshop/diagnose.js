@@ -10,6 +10,16 @@
     gruppen: {title: 'Malaufgaben', stage: 'Klasse 3/4', observation: '4 Tüten mit je 6 Murmeln. Das Kind schreibt: 4 + 6 = 10 Murmeln.', goal: 'Gleich große Gruppen als Malaufgabe darstellen und Anzahl der Gruppen und Anzahl je Gruppe unterscheiden.'},
     dezimal: {title: 'Dezimalzahlen', stage: 'Klasse 5/6', observation: 'Auf die Frage „Welche Zahl ist größer: 0,7 oder 0,65?“ kreuzt das Kind 0,65 an.', goal: 'Dezimalzahlen vergleichen und begründen, wie sich Zehntel und Hundertstel auf dieselbe Einheit beziehen.'}
   };
+  // Ein alltagssprachlicher Einstieg für das Diagnosegespräch. Das ausführliche
+  // Lernziel im Fall bleibt für die freiwillige Übernahme in Praxis 2 erhalten.
+  const entryGoals = {
+    brueche: 'Die beiden Brüche richtig addieren.',
+    zehner: '8 + 5 richtig ausrechnen.',
+    buendeln: '52 − 28 richtig ausrechnen.',
+    gleich: 'Die passende Zahl für das Kästchen finden.',
+    gruppen: 'Herausfinden, wie viele Murmeln es insgesamt sind.',
+    dezimal: 'Entscheiden, welche der beiden Dezimalzahlen größer ist.'
+  };
   const SAVED = 'mathe-workshop-diagnose-entwuerfe-v1';
   const TRANSFER = 'mathe-workshop-fall-v1';
   const store = {
@@ -39,11 +49,14 @@
       draft: Object.fromEntries(Object.entries(form).map(([key, el]) => [key, el.value]))
     });
   }
-  function buildPrompt(c, own) {
+  function buildPrompt(id) {
+    const c = getCase(id), own = ownCases.has(id);
+    const goal = own ? c.goal : entryGoals[id];
     return [
       'Ich bereite als Lehrkraft ein kurzes mathematisches Diagnosegespräch vor.',
       (own ? 'Mein anonymisiertes oder fiktives Beispiel: ' : 'Vorgegebener fiktiver Fall: ') + (c.stage ? c.stage + '. ' : '') + c.observation,
-      c.goal ? 'Lernziel: ' + c.goal : 'Schlage ein zur Aufgabe passendes beobachtbares Lernziel vor und kennzeichne es als Vorschlag.',
+      goal ? 'Vorläufiges Lernziel: ' + goal : 'Ein Lernziel ist noch offen. Schlage genau ein zur Aufgabe passendes, beobachtbares Lernziel vor. Kennzeichne es als Vorschlag.',
+      ...(goal ? ['Ist das Ziel schon konkret, behalte es bei. Ist es noch allgemein, ergänze einen Vorschlag: Was könnte das Kind tun, zeigen oder erklären, woran ich seinen Denkweg erkenne?'] : []),
       '',
       '1. Beschreibe knapp, was tatsächlich vorliegt. Formuliere getrennt eine überprüfbare Vermutung zum Denkweg und eine plausible andere Erklärung. Keine gesicherte Diagnose aus nur einer Lösung.',
       '2. Wähle eine der Vermutungen. Schlage genau eine offene Prüffrage oder kurze Kontrastaufgabe dazu vor, ohne den Lösungsweg zu verraten. Mach sie im Unterricht direkt einsetzbar.',
@@ -93,7 +106,7 @@
     section.hidden = !section.hidden;
     byId('zeige-prompt').setAttribute('aria-expanded', String(!section.hidden));
     if (!section.hidden) {
-      byId('prompt').value = prompts.has(active) ? prompts.get(active) : buildPrompt(getCase(active), ownCases.has(active));
+      byId('prompt').value = prompts.has(active) ? prompts.get(active) : buildPrompt(active);
       byId('prompt-titel').focus();
     }
   });

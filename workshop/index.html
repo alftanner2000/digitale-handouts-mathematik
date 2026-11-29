@@ -35,6 +35,15 @@
         <section id="prompt-bereich" hidden class="stack" aria-labelledby="prompt-titel">
           <h3 id="prompt-titel" tabindex="-1">Mit einem KI-Vorschlag vergleichen</h3>
           <p>Lesen oder ändern Sie den Prompt. Kopieren Sie ihn in einen schulisch freigegebenen KI-Chat und senden Sie ihn dort selbst ab.</p>
+          <details id="prompt-checkliste">
+            <summary>Was gehört in meinen Diagnoseprompt?</summary>
+            <ul>
+              <li><strong>Klasse und Thema:</strong> Wenn bekannt, als Orientierung nennen, etwa „Klasse 6, Bruchaddition“.</li>
+              <li><strong>Aufgabe und Beobachtung:</strong> Was war gefragt? Was hat das Kind tatsächlich geschrieben, gesagt oder gezeigt? Nur fiktive oder anonymisierte Angaben verwenden.</li>
+              <li><strong>Vorläufiges Lernziel:</strong> „Die beiden Brüche richtig addieren“ reicht zum Start. Ist das Ziel noch offen? Fragen Sie: „Welches Lernziel passt, und woran könnte ich es erkennen?“</li>
+              <li><strong>Auftrag an die KI:</strong> „Nenne eine Vermutung und eine andere mögliche Erklärung. Gib mir eine offene Prüffrage. Was könnte das Kind sagen oder zeigen, das für oder gegen die Vermutung spricht? Was bleibt offen?“</li>
+            </ul>
+          </details>
           <label for="prompt"><strong>Ihr bearbeitbarer Prompt</strong></label>
           <textarea id="prompt" rows="12" spellcheck="true"></textarea>
           <div class="actions"><button type="button" class="primary" id="kopieren">Prompt kopieren</button></div>
@@ -71,7 +80,9 @@
               <summary>Klasse oder Lernziel ergänzen (freiwillig)</summary>
               <div class="stack">
                 <label for="eigen-stufe">Klasse / Stufe</label><input id="eigen-stufe" maxlength="80">
-                <label for="eigen-ziel">Was soll das Kind können?</label><textarea id="eigen-ziel" rows="2" maxlength="800"></textarea>
+                <label for="eigen-ziel">Was soll das Kind können?</label>
+                <p id="ziel-hinweis">Ein grobes Ziel wie „die Aufgabe richtig ausrechnen“ genügt. Lassen Sie das Feld leer, bittet der Prompt die KI um einen Vorschlag.</p>
+                <textarea id="eigen-ziel" rows="2" maxlength="800" aria-describedby="ziel-hinweis"></textarea>
               </div>
             </details>
             <div class="actions"><button class="secondary" type="submit">Mit diesem Beispiel arbeiten</button></div>
