@@ -19,7 +19,13 @@
     eigen:formats.eigen[1], vorschlag:formats.vorschlag[1]
   };
   const plans=new Map(), drafts=new Map(), planFields=['observation','goal','stage','resources','duration','customFormat'];
-  let key=null, mode='karte', transferred=null, previousSpec=null;
+  const references = {
+    buendeln: ['PIKAS-MI: Schriftlich subtrahieren (Entbündeln)', 'https://pikas-mi.dzlm.de/node/719'],
+    zehn: ['PIKAS-MI: Beziehungen zwischen Aufgaben nutzen', 'https://pikas-mi.dzlm.de/node/123'],
+    brueche: ['Mathe sicher können: Brüche addieren (Baustein B4A)', 'https://mathe-sicher-koennen.dzlm.de/material-sek/brueche-prozente-und-dezimalzahlen'],
+    gleich: ['TU Dortmund: Hintergrund zum Gleichheitszeichen', 'https://eldorado.tu-dortmund.de/items/9fe0fb5f-44fd-4e2b-aec7-1453c9518c93']
+  };
+  let key=null, mode='karte', transferred=null, previousSpec=null, base=null, openedVia=null;
   const example=()=>examples[key] || (key==='transfer' && transferred) || blank;
   const currentId=()=>key+':'+mode;
   const text=id=>$(id).value.trim();
@@ -27,7 +33,20 @@
     if(key===null)return;
     plans.set(key,{...Object.fromEntries(planFields.map(f=>[f,$(f).value])),mode});
     drafts.set(currentId(),{student:$('student').value,teacher:$('teacher').value,decision:$('decision').value,
-      prompt:$('prompt').value,previousSpec,showMaterial:!$('product').hidden,showPrompt:!$('promptPanel').hidden});
+      prompt:$('prompt').value,previousSpec,openedVia,withReference:$('includeResource').checked,
+      showMaterial:!$('product').hidden,showPrompt:!$('promptPanel').hidden});
+  }
+  const emptySheet=()=>!text('student') && !text('teacher') && !text('decision');
+  function materialLabels() {
+    const offerTemplate = base && (!openedVia || (openedVia==='chat' && emptySheet()));
+    const working = openedVia && !offerTemplate;
+    $('openMaterial').textContent=offerTemplate?'Beispielvorlage ansehen':working?'Arbeitsblatt weiterbearbeiten':'Leeres Arbeitsblatt öffnen';
+    $('materialActionHint').textContent=offerTemplate?'Ohne KI: Die Vorlage enthält fertige Aufgaben und Lösungen zum Bearbeiten.'
+      :working?'Öffnet Ihre bisherige Fassung hier auf der Seite. Ihre Texte bleiben erhalten.'
+      :'Ohne KI: Für diese Auswahl gibt es keine fertige Vorlage. Sie können hier selbst schreiben.';
+    $('draftHint').textContent=openedVia==='chat'?'Setzen Sie den Text aus dem Chat getrennt in Schüler- und Lehrkraftteil ein. Vorhandenen Text können Sie ersetzen.'
+      :base?'Dies ist die vorbereitete Beispielvorlage. Sie können die Aufgaben und Lösungen hier für Ihre Klasse ändern.'
+      :'Schreiben Sie selbst oder fügen Sie Ihren Chattext ein: Aufgaben ins erste Feld, Lösungen und Hinweise in den Lehrkraftteil.';
   }
   function switchCase(next, reset=false, nextMode=null) {
     const stay=next===key && nextMode!==null, keepProduct=stay && !$('product').hidden, keepPrompt=stay && !$('promptPanel').hidden;
@@ -39,7 +58,13 @@
     mode=nextMode || plan?.mode || mode;
     const draft=drafts.get(currentId());
     const isDiagnosis=mode==='diagnose';
-    const base=Object.hasOwn(examples,key) ? (isDiagnosis ? window.DiagnoseVorlagen.build(key) : build(key,mode)) : null;
+    base=Object.hasOwn(examples,key) ? (isDiagnosis ? window.DiagnoseVorlagen.build(key) : build(key,mode)) : null;
+    openedVia=draft?.openedVia ?? null;
+    const reference=references[key];
+    $('resourceBox').hidden=$('resourceOption').hidden=!reference;
+    $('resourceBox').open=false;
+    if(reference){$('resourceLink').textContent=reference[0]; $('resourceLink').href=reference[1];}
+    $('includeResource').checked=Boolean(reference && draft?.withReference);
     for(const f of planFields)$(f).value=plan?.[f] ?? item[f] ?? '';
     $('student').value=draft?.student ?? base?.student ?? '';
     $('teacher').value=draft?.teacher ?? base?.teacher ?? '';
@@ -54,18 +79,17 @@
     $('teacher').placeholder=isDiagnosis ? 'Ziel und Lösung. Zwei mögliche Kinderantworten: Was beobachten Sie? Welche Nachfrage passt? Was bleibt offen?' : 'Lösungen, Beobachtungshinweis und mögliche Anschlussfrage';
     $('summary').textContent=[item.stage,item.observation].filter(Boolean).join(' · ') || 'Nennen Sie unten einen Förderbedarf oder ein Ziel. Ein Satz ohne Schülerdaten genügt.';
     $('observationBlock').hidden=!!examples[key];
-    $('draftHint').textContent=isDiagnosis
-      ? (base ? 'Der Standardbogen ist fertig. Geben Sie zunächst nur den Schülerteil aus. Öffnen Sie den Lehrkraftteil erst für das Gespräch: Die Kinderantworten sind Beispiele, keine Schubladen.'
-              : 'Für Ihren eigenen Fall: Schreiben Sie hier eine einzelne Aufgabe für das Kind oder nutzen Sie „Optional: KI-Prompt anzeigen“. Eine fiktive oder anonymisierte Beobachtung genügt. Der KI-Auftrag erstellt aus Ihrem Fall den Schülerteil und eine separate Gesprächshilfe.')
-      : base
-      ? 'Hier steht ein vorbereiteter Entwurf für das gewählte Format. Bearbeiten Sie den Schülerteil direkt im Feld oder setzen Sie hier den Schülerteil Ihrer KI-Antwort ein. Die Lehrkraftlösung finden Sie darunter.'
-      : 'Für diese Auswahl ist kein Übungsset vorgegeben. Schreiben Sie im ersten Feld Ihren Schülerteil oder fügen Sie ihn aus dem KI-Chat ein. In das aufklappbare Feld darunter kommen nur die geprüften Lösungen und Ihre Beobachtungshinweise.';
-    if(!stay) $('settings').open=!examples[key];
+    materialLabels();
+    if(!stay) $('settings').open=false;
     $('product').hidden=!(draft?.showMaterial || keepProduct);
     $('promptPanel').hidden=!draft?.showPrompt;
     $('teacherDetails').open=false;
     for(const f of ['startStatus','promptStatus','productStatus','takeStatus'])$(f).textContent='';
     if(keepPrompt && ($('goal').value.trim() || $('observation').value.trim())) prompt(false);
+  }
+  function sourceLine() {
+    const ref=references[key];
+    return ref ? 'Freiwillig zum Nachlesen: Setze nur ans Ende des Lehrkraftteils diesen Fachlink: '+ref[0]+' – '+ref[1]+'. Erstelle das vollständige Arbeitsblatt unabhängig vom Link. Kein Seitenaufruf nötig; behaupte nicht, die Quelle gelesen zu haben.' : '';
   }
   function makePrompt() {
     let format=mode==='eigen' ? 'Gewünschtes eigenes Format: '+(text('customFormat') || 'noch offen; schlage ein geeignetes Format mit kurzer Begründung vor.')
@@ -74,7 +98,7 @@
     return [diagnosis ? 'Erstelle einen kurzen Diagnosebogen zu einer mathematischen Basiskompetenz für ein Unterrichtsgespräch. Ziel ist ein Einblick in den Denkweg, keine Bewertung.' : 'Erstelle ein kurzes Übungsset zu einer mathematischen Basiskompetenz für meinen Unterricht.',
       text('stage') && 'Lerngruppe: '+text('stage'),
       text('observation') && 'Ausgangspunkt, keine gesicherte Fehlerursache: '+text('observation'),
-      text('goal') ? 'Mein Ziel oder meine Prüffrage: '+text('goal') : 'Schlage ein beobachtbares Lernziel in Alltagssprache vor und kennzeichne es als Vorschlag.',
+      text('goal') ? 'Darum geht es: '+text('goal') : 'Leite aus dem Fall einen beobachtbaren Schwerpunkt ab und kennzeichne ihn im Lehrkraftteil als Vorschlag.',
       diagnosis ? 'Welche mathematische Grundvorstellung soll die Aufgabe prüfen? Beschreibe im Lehrkraftteil in einem Satz die konkrete Idee, die das Kind zeigen könnte. Knüpfe an mein Ziel oder meine Prüffrage an. Bleibt die Idee offen, kennzeichne sie als Vorschlag. Leite aus einer einzelnen Lösung keinen gesicherten Förderbedarf ab.'
                 : 'Richte die Übungen und die Transferaufgabe auf dieselbe mathematische Grundvorstellung aus. Beschreibe die Idee im Lehrkraftteil in Alltagssprache und nenne, woran ich sie beim selbstständigen Lösen der neuen Aufgabe erkennen kann. Ein Übungsziel ist keine Diagnose über ein Kind.',
       text('duration') && 'Einsatz im Unterricht: '+text('duration'),
@@ -83,7 +107,8 @@
                 : 'A. Für die Lernenden: Eine kurze Einstiegsaufgabe, an der der Denkweg sichtbar wird. Danach zwei passende Übungsaufgaben zum selben Ziel: In der ersten wird die Idee erarbeitet, in der zweiten gezielt eine Anforderung variiert. Ergänze einen separat abdeckbaren Hinweis und eine neue Transferaufgabe ohne Hilfe. Verwende kindgerechte Arbeitsaufträge; verrate die Lösungen nicht.',
       diagnosis ? 'B. Für die Lehrkraft, getrennt: Nenne Ziel und begründete Lösung. Gib genau zwei plausible, ausdrücklich fiktive Kinderantworten auf diese Aufgabe. Zu jeder: Was ist zu beobachten? Welche Vermutung ist möglich? Welche eine Rückfrage oder Kontrastaufgabe passt? Was an der nächsten Antwort spräche für die Vermutung, was dagegen? Wenn keine Antwort passt, lass die Deutung offen und bitte das Kind, seinen ersten Schritt zu zeigen. Ein optionaler nächster Förderimpuls genügt. Keine feste Diagnose, keine weiteren Verzweigungen.'
                 : 'B. Für die Lehrkraft, getrennt: Gib zu jeder Aufgabe die Lösung und eine mögliche Begründung. Erläutere knapp, was sich von der ersten zur zweiten Übung verändert, woran sich Verständnis zeigen könnte und welche Rückfrage bei einer Schwierigkeit passt.',
-      'Halte es mit den genannten Mitteln durchführbar. Gib keine minutengenaue Taktung vor.',
+      'Beginne direkt mit der Aufgabe für das Kind, ohne vorangestellten Lernzielblock. Nutze die genannten Mittel; keine minutengenaue Taktung.',
+      $('includeResource').checked && sourceLine(),
       'Erstelle daraus ein fertiges, bearbeitbares Arbeitsblatt. Wenn du hier eine echte Datei erstellen und anhängen kannst, liefere sie als Word-Datei (.docx), alternativ als OpenDocument-Text (.odt). Beginne den Lehrkraftteil auf einer neuen Seite; lass im Schülerteil Platz für Antworten. Ist keine Datei möglich, gib das vollständige Arbeitsblatt direkt hier im Chat aus: zuerst „Für die Lernenden“, danach „Für die Lehrkraft“, jeweils fertig zum Kopieren. Kein Upgrade vorschlagen und keinen Downloadlink erfinden.'].filter(Boolean).join('\n');
   }
   function reveal(section, heading) {
@@ -92,8 +117,8 @@
   }
   function prompt(focus=true) {
     if (!$('goal').value.trim() && !$('observation').value.trim()) {
-      $('settings').open = true;
-      $('startStatus').textContent = 'Nennen Sie eine Schwierigkeit oder ein Lernziel. Die KI kann das Lernziel auch aus Ihrer Beschreibung vorschlagen.';
+      if ($('observationBlock').hidden) $('settings').open = true;
+      $('startStatus').textContent = 'Ein Satz genügt: Welche Aufgabe oder Schwierigkeit möchten Sie aufgreifen?';
       ($('observationBlock').hidden ? $('goal') : $('observation')).focus();
       return;
     }
@@ -133,7 +158,7 @@
     switchCase('transfer', !sameCase);
     if (sameCase && !same && !$('promptPanel').hidden && $('prompt').value===previousSpec) prompt(false);
     $('takeStatus').textContent = 'Fall übernommen: ' + incoming.title + (same ? '. Ihre bisherigen Änderungen bleiben erhalten.' : focus ? '. Ihr Fokus aus Praxis 1 steht im Zielfeld.' : '. Sie können auch eine Prüffrage ins Zielfeld eintragen.');
-    $('goal').focus();
+    $('openPrompt').focus();
   }
   function parts() {
     const mode = $('scope').value;
@@ -180,9 +205,28 @@
   $('topic').addEventListener('change', e => switchCase(e.target.value));
   $('format').addEventListener('change',e=>switchCase(key,false,e.target.value));
   $('openPrompt').addEventListener('click', () => prompt());
-  for (const id of ['openMaterial', 'fromChat']) $(id).addEventListener('click', () => reveal('product','productHeading'));
+  $('includeResource').addEventListener('change',()=>{
+    const extra=sourceLine(); if(!extra) return;
+    const field=$('prompt'), generated=makePrompt();
+    if(field.value===previousSpec || !field.value.trim()) field.value=generated;
+    else if($('includeResource').checked && !field.value.includes(references[key][1])) field.value+='\n'+extra;
+    else if(!$('includeResource').checked) field.value=field.value.split('\n').filter(line=>line!==extra).join('\n');
+    previousSpec=generated;
+  });
+  $('openMaterial').addEventListener('click',()=>{
+    if(base && openedVia==='chat' && emptySheet()) { $('student').value=base.student; $('teacher').value=base.teacher; }
+    openedVia='editor'; materialLabels(); reveal('product','productHeading');
+  });
+  $('fromChat').addEventListener('click',()=>{
+    // Never mix a fresh chat result with a template solution the participant has not chosen.
+    if(!openedVia && base && $('student').value===base.student && $('teacher').value===base.teacher && !text('decision')){
+      $('student').value=''; $('teacher').value='';
+    }
+    openedVia='chat'; materialLabels(); reveal('product','productHeading');
+  });
+  for(const field of ['student','teacher','decision']) $(field).addEventListener('input',()=>{if(!openedVia) openedVia='editor'; materialLabels();});
   $('take').addEventListener('click',take);
-  for (const [button, field, status] of [['copyPrompt','prompt','promptStatus'],['copyStudent','student','productStatus'],['copyTeacher','teacher','productStatus']]) {
+  for (const [button, field, status] of [['copyPrompt','prompt','promptStatus'],['copyMuster','freiesMuster','musterStatus'],['copyStudent','student','productStatus'],['copyTeacher','teacher','productStatus']]) {
     $(button).addEventListener('click', () => {
       if (!$(field).value.trim()) { $(status).textContent = 'Bitte zuerst einen Text eingeben.'; return; }
       window.Workshop.copy($(field), $(status));
@@ -193,4 +237,9 @@
   window.addEventListener('beforeprint',()=> fillPaper(parts()));
   const initialFormat=window.location && new URLSearchParams(window.location.search).get('format');
   switchCase('buendeln', true, initialFormat==='diagnose' ? 'diagnose' : null);
+  function openGuideFromLink() {
+    if (window.location?.hash==='#promptWerkzeugfrei') $('promptWerkzeugfrei').open=true;
+  }
+  openGuideFromLink();
+  window.addEventListener('hashchange',openGuideFromLink);
 })();

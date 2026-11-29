@@ -86,6 +86,9 @@ function mountEditor() {
       fire(type){ for (const fn of handlers[type] || []) fn({target:this,preventDefault(){}}); }
     });
   }
+  for (const [,id,value] of html.matchAll(/<textarea\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/textarea>/gi)) {
+    nodes.get(id).value=value;
+  }
   for (const id of ['topic','format','scope']) {
     const select = nodes.get(id);
     select.options = selectValues(html,id).map(value => ({value}));
@@ -102,11 +105,126 @@ function mountEditor() {
   Object.assign(el('paper'),printElement());
   const window = {addEventListener(){}, print(){},confirm:()=>false};
   const context = {window,document:{getElementById:el,createElement:printElement},sessionStorage:{getItem:()=>null}};
-  vm.runInNewContext(read('material-vorlagen.js'),context,{filename:'material-vorlagen.js'});
-  vm.runInNewContext(read('material.js'),context,{filename:'material.js'});
+  for (const [,src] of html.matchAll(/<script\b[^>]*\bsrc="([\w.-]+)"[^>]*>\s*<\/script>/g)) {
+    vm.runInNewContext(read(src),context,{filename:src});
+  }
   const change = (id,value) => { el(id).value=value; el(id).fire('change'); };
-  return {el,change};
+  return {el,change,workshop:window.Workshop};
 }
+
+test('Der erste Hauptbutton zeigt den KI-Prompt; noch kein Schülerblatt wird geöffnet',()=>{
+  const html = read('material.html');
+  const buttons=[...html.matchAll(/(<button\b[^>]*>)\s*([^<]*)<\/button>/gi)];
+  const at=id=>buttons.findIndex(m=>m[1].includes('id="'+id+'"'));
+  const first=at('openPrompt'), second=at('openMaterial');
+  assert.ok(first>=0 && first<second,'Der KI-Einstieg soll vor der Arbeit ohne Chat stehen.');
+  assert.match(buttons[first][1],/class="[^"]*\bprimary\b/);
+  assert.match(buttons[first][2],/KI|Prompt/i);
+  assert.doesNotMatch(buttons[first][2],/optional/i);
+  assert.doesNotMatch(buttons[second][1],/class="[^"]*\bprimary\b/);
+  const {el}=mountEditor();
+  el('openPrompt').fire('click');
+  assert.equal(el('promptPanel').hidden,false);
+  assert.equal(el('product').hidden,true);
+  assert.ok(el('prompt').value.trim(),'KI-Auftrag sofort nutzbar, ohne zunächst Felder auszufüllen');
+  el('fromChat').fire('click');
+  assert.equal(el('product').hidden,false);
+  assert.equal(el('student').value,'','Ein unverändertes Vorlagenblatt gehört nicht in frische KI-Einfügefelder.');
+  assert.equal(el('teacher').value,'');
+});
+
+test('Der zweite Button unterscheidet vorbereitete Vorlage, leeren Editor und eigene Fassung',()=>{
+  const {el,change}=mountEditor();
+  assert.match(el('openMaterial').textContent,/Vorlage|Beispiel/i);
+  el('openMaterial').fire('click');
+  assert.ok(el('student').value.trim());
+  const kept=el('student').value;
+  el('openPrompt').fire('click');
+  el('fromChat').fire('click');
+  assert.equal(el('student').value,kept,'Eine bewusst geöffnete Vorlage darf der Wechsel vom Chat nicht löschen.');
+  change('topic','eigen');
+  assert.match(el('openMaterial').textContent,/leer|selbst|leere Felder/i);
+  el('openMaterial').fire('click');
+  assert.equal(el('student').value,''); assert.equal(el('teacher').value,'');
+  el('student').value='Für die eigene Klasse: 8 + 7.';
+  el('student').fire('input');
+  change('topic','buendeln');
+  change('topic','eigen');
+  assert.doesNotMatch(el('openMaterial').textContent,/leer|vorbereitete Vorlage/i);
+  assert.equal(el('student').value,'Für die eigene Klasse: 8 + 7.');
+});
+
+test('Ein Fachlink erscheint erst auf Wunsch, gehört zum Thema und ersetzt das fertige Arbeitsblatt nicht',()=>{
+  const html=read('material.html');
+  const field=html.match(/<input\b[^>]*\bid="includeResource"[^>]*>/i);
+  assert.ok(field); assert.doesNotMatch(field[0],/\bchecked\b/i);
+  const {el,change}=mountEditor(), edit=()=>{el('openPrompt').fire('click');return el('prompt').value;};
+  const opt=el('includeResource'), set=on=>{opt.checked=on;opt.fire('change');};
+  const urls=text=>[...text.matchAll(/https?:\/\/[^\s<>)]+/g)].map(m=>m[0].replace(/[.,;:]$/,''));
+  assert.deepEqual(urls(edit()),[]);
+  set(true);
+  const withExample=edit(), bundleUrls=urls(withExample);
+  assert.ok(bundleUrls.some(u=>u.includes('pikas')), 'PIKAS-Hinweis für den Entbündelungsfall fehlt.');
+  assert.match(withExample,/optional|freiwillig|[zZ]um Weiterlesen|[zZ]ur Vertiefung/i);
+  assert.match(withExample,/Arbeitsblatt/i);
+  set(false);
+  assert.deepEqual(urls(edit()),[]);
+  for (const topic of ['zehn','brueche','gleich']) {
+    change('topic',topic);
+    assert.equal(opt.checked,false);
+    assert.deepEqual(urls(edit()),[]);
+    set(true);
+    const links=urls(edit());
+    assert.ok(links.includes(el('resourceLink').href),topic+': Prompt verweist nicht auf die zugehörige Fachseite.');
+    for(const u of links) assert.ok(!bundleUrls.includes(u),topic+': falsche Entbündelungsquelle.');
+  }
+  change('topic','eigen');
+  el('observation').value='Warum ist −7 − 8 nicht 1?';
+  assert.equal(el('resourceOption').hidden,true);
+  const own=edit(); assert.ok(own.includes('−7 − 8'));
+  for(const u of urls(own)) assert.ok(!bundleUrls.includes(u),'Keine unpassende Quelle zum eigenen Fall.');
+});
+
+test('Beim An- und Abwählen der Quelle bleiben eigene Promptänderungen erhalten',()=>{
+  const {el}=mountEditor(), prompt=el('prompt');
+  el('openPrompt').fire('click');
+  const personal='Eigener KI-Auftrag: Bitte ein kurzes Arbeitsblatt für die Lerngruppe.\nMeine eigene Notiz: https://example.org/mein-hinweis';
+  prompt.value=personal; prompt.fire('input');
+  el('includeResource').checked=true; el('includeResource').fire('change');
+  assert.ok(prompt.value.includes(personal));
+  assert.match(prompt.value,/https?:\/\/[^\s]*pikas/i,'Auch der bearbeitete Prompt erhält den gewählten Quellenverweis.');
+  el('includeResource').checked=false; el('includeResource').fire('change');
+  assert.equal(prompt.value.trim(),personal);
+});
+
+test('Die freiwillige Schreibhilfe erklärt vier Bausteine und kopiert ausschließlich das unabhängige Muster',()=>{
+  const html=read('material.html');
+  const help=html.match(/(<details\b[^>]*\bid="promptWerkzeugfrei"[^>]*>)([\s\S]*?)<\/details>/i);
+  assert.ok(help,'Schreibhilfe fehlt.');
+  assert.doesNotMatch(help[1],/\sopen(?:[\s=>])/i,'Schreibhilfe soll anfangs zugeklappt sein.');
+  assert.match(help[2],/<summary\b[^>]*>[^<]*(?:ohne|eigen|selbst|freiwillig)/i);
+  const entries=[...help[2].matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map(m=>m[1]);
+  assert.equal(entries.length,4,'Genau vier kurze Bausteine.');
+  for(const re of [/Klasse|Lerngruppe|Unterricht|Thema/i,/Thema|Aufgabe|Fall|Beobachtung|Schwierigkeit/i,
+                   /Ziel|üben|zeigen|Schwerpunkt|prüfen/i,/Produkt|Format|Material|Ausgabe|Ergebnis|Arbeitsblatt/i]) {
+    assert.match(entries.join(' '),re);
+  }
+  assert.match(help[2],/<textarea\b(?=[^>]*\bid="freiesMuster")(?=[^>]*\breadonly\b)/i);
+  assert.match(help[2],/id="copyMuster"/);assert.match(help[2],/id="musterStatus"/);
+  const {el,workshop}=mountEditor(), sample=el('freiesMuster');
+  assert.ok(sample.value.trim(),'Das Kopierfeld braucht ein ausformuliertes Muster.');
+  el('openPrompt').fire('click');
+  assert.notEqual(el('prompt').value,sample.value,'Muster und fallspezifischer Prompt sind verschiedene Artefakte.');
+  el('prompt').value='Mein eigener, bearbeiteter KI-Prompt für diese Klasse.';
+  el('student').value='Meine für morgen bereits angepasste Aufgabe.';
+  const fields=['topic','format','goal','observation','stage','duration','resources','student','teacher','prompt'];
+  const before=fields.map(id=>el(id).value);
+  let copy;
+  workshop.copy=(field,status)=>{copy={field,status};};
+  el('copyMuster').fire('click');
+  assert.equal(copy?.field,sample); assert.equal(copy.status,el('musterStatus'));
+  assert.deepEqual(fields.map(id=>el(id).value),before,'Ein Muster zu kopieren darf den aktuellen Arbeitsstand nicht ändern.');
+});
 
 test('Die Formatwahl ändert Auftrag und Vorlage. Zeitangaben sind freiwillig und werden frei übernommen', () => {
   const {el,change} = mountEditor();
