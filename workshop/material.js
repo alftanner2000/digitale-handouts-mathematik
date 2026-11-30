@@ -44,9 +44,9 @@
     $('materialActionHint').textContent=offerTemplate?'Ohne KI: Die Vorlage enthält fertige Aufgaben und Lösungen zum Bearbeiten.'
       :working?'Öffnet Ihre bisherige Fassung hier auf der Seite. Ihre Texte bleiben erhalten.'
       :'Ohne KI: Für diese Auswahl gibt es keine fertige Vorlage. Sie können hier selbst schreiben.';
-    $('draftHint').textContent=openedVia==='chat'?'Setzen Sie den Text aus dem Chat getrennt in Schüler- und Lehrkraftteil ein. Vorhandenen Text können Sie ersetzen.'
+    $('draftHint').textContent=openedVia==='chat'?'Kopieren Sie aus der KI-Antwort nur die Aufgaben ins Feld „Schülerteil“. Die Lösungen können Sie darunter im „Lehrkraftteil“ einfügen. Prüfen Sie den Text und ändern Sie bei Bedarf etwas für Ihre Klasse.'
       :base?'Dies ist die vorbereitete Beispielvorlage. Sie können die Aufgaben und Lösungen hier für Ihre Klasse ändern.'
-      :'Schreiben Sie selbst oder fügen Sie Ihren Chattext ein: Aufgaben ins erste Feld, Lösungen und Hinweise in den Lehrkraftteil.';
+      :'Für diese Auswahl gibt es keine fertige Vorlage. Sie können eigene Aufgaben einfügen oder direkt hier schreiben. Lösungen gehören in den separaten Lehrkraftteil.';
   }
   function switchCase(next, reset=false, nextMode=null) {
     const stay=next===key && nextMode!==null, keepProduct=stay && !$('product').hidden, keepPrompt=stay && !$('promptPanel').hidden;

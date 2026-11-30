@@ -53,6 +53,11 @@ blockquote{font-size:1.08rem;font-weight:550}
 .chat-icon.duck,.chat-icon.claude{background:#9e4827}.chat-icon.gemini,.chat-icon.copilot{background:#3e5689}.chat-icon.mistral{background:#a14717}.chat-icon.chatgpt{background:#264a43}.chat-icon.notebook{background:#45475a}
 .chat-auswahl>.chat-quelle{padding-top:.55rem;margin-bottom:0;border-top:1px solid var(--rule);color:var(--muted);font-size:.95rem}
 .chat-quelle a{min-height:2.75rem}
+.chat-mehr{padding:.65rem 0;border-top:1px solid var(--rule)}
+.zugangsgruppe{margin-top:.8rem;padding:.8rem 0 .25rem;border-top:1px solid var(--rule)}
+.zugangsgruppe>p{margin:.2rem 0 .5rem;color:var(--muted);font-size:.97rem}
+.zugangsgruppe .chat-links{margin:.35rem 0}.chat-mehr .zugangsgruppe:first-of-type{border:0;padding-top:0}
+.zugangsgruppe .chat-icon.extra{background:#315c67}
 ul{padding-left:1.3rem}li+li{margin-top:.4rem}
 footer{font-size:.94rem;color:var(--muted);padding:1.25rem 0 2rem}main{padding-bottom:1.5rem}
 .skip{position:absolute;left:1rem;top:-9rem;background:white;padding:.65rem;z-index:2}.skip:focus{top:.5rem}

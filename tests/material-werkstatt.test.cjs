@@ -154,6 +154,25 @@ test('Der zweite Button unterscheidet vorbereitete Vorlage, leeren Editor und ei
   assert.equal(el('student').value,'Für die eigene Klasse: 8 + 7.');
 });
 
+test('Die Seite trennt Chat-Datei, eigenes Dokument und freiwilligen Export im Browser',()=>{
+  const html=read('material.html');
+  const text=html.slice(html.indexOf('<h3>Was hat der Chat geliefert?'),html.indexOf('id="fromChat"')).replace(/<[^>]*>/g,' ');
+  assert.match(text,/fertige Datei[\s\S]*direkt[\s\S]*Schritte 2 und 3[\s\S]*nicht/);
+  assert.match(text,/Nur Text[\s\S]*eigenes Word- oder LibreOffice-Dokument[\s\S]*Oder[\s\S]*getrennt einfügen/);
+  assert.match(html,/id="fromChat"[^>]*>Chattext hier ins Arbeitsblatt einfügen/);
+  assert.match(html,/id="scope"><option value="student">Nur Schülerteil/);
+  assert.match(html,/id="saveFormat"><option value="docx">Word-Dokument/);
+  assert.match(html,/direkt in Ihrem Browser – ohne KI/);
+  assert.match(html,/Bilder und Tabellen[^<]*nicht übernommen/);
+  const {el}=mountEditor();
+  el('openMaterial').fire('click');
+  assert.match(el('draftHint').textContent,/vorbereitete Beispielvorlage/);
+  el('openPrompt').fire('click');
+  el('fromChat').fire('click');
+  assert.match(el('draftHint').textContent,/Aufgaben ins Feld „Schülerteil“/);
+  assert.match(el('draftHint').textContent,/Lösungen können Sie[^.]*„Lehrkraftteil“/);
+});
+
 test('Ein Fachlink erscheint erst auf Wunsch, gehört zum Thema und ersetzt das fertige Arbeitsblatt nicht',()=>{
   const html=read('material.html');
   const field=html.match(/<input\b[^>]*\bid="includeResource"[^>]*>/i);
