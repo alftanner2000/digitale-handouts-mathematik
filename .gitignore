@@ -16,6 +16,7 @@
 !workshop/*.html
 !workshop/*.css
 !workshop/*.js
+!workshop/gleichheitszeichen-quelle.txt
 !scripts/
 !scripts/**
 !docs/

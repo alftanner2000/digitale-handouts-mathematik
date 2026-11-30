@@ -1,0 +1,21 @@
+.probenraster{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(18rem,1fr);gap:1.2rem;align-items:start}
+.probenraster>.side{background:#f1f7f5}
+.probe{padding:.85rem 0}
+.probe>summary{font-size:1.08rem;line-height:1.4}
+.probe>summary .chat-icon{margin-inline:.25rem .4rem;vertical-align:middle}
+.probe .weg{font-size:.92rem;color:var(--muted);margin:.55rem 0}
+.spielkarten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;padding:0;list-style:none;counter-reset:karte}
+.spielkarten li{margin:0;counter-increment:karte;border:1px dashed #839c9b;border-radius:.45rem;background:white;color:var(--ink);padding:.7rem;text-align:center;font-size:clamp(1.07rem,2.2vw,1.38rem);font-weight:660;white-space:nowrap}
+.spielkarten li::before{display:block;content:"Karte " counter(karte);font-size:.84rem;font-weight:540;color:var(--muted)}
+.lehrkraft{margin-left:0}
+#kartendruck{display:none}
+@media(max-width:48rem){.probenraster{grid-template-columns:1fr}}
+@media(max-width:23rem){.spielkarten{grid-template-columns:1fr}}
+@media print{
+  body.nur-karten> :not(#kartendruck){display:none!important}
+  body.nur-karten #kartendruck{display:block;color:#171717;background:#fff;font:14pt/1.45 sans-serif}
+  #kartendruck h1{font-size:23pt;margin:0 0 8mm}
+  #kartendruck .spielkarten{grid-template-columns:1fr 1fr;gap:5mm}
+  #kartendruck li{padding:12mm 4mm;font-size:20pt;break-inside:avoid;border:1pt dashed #555}
+  #kartendruck li::before{font-size:11pt}
+}

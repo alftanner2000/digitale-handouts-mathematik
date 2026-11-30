@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ein Prompt, sechs Sortierspiele · Praxis 3</title>
+  <link rel="stylesheet" href="workshop.css"><link rel="stylesheet" href="ki-vergleich.css">
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header class="bar"><a class="brand" href="index.html">Mathematische Basiskompetenzen</a><nav aria-label="Workshop"><a href="material.html">Praxis 2 · Material</a><a href="ausblick.html">Zurück zu Praxis 3</a></nav></header>
+  <main class="shell" id="inhalt">
+    <div class="intro">
+      <p class="eyebrow">Praxis 3 · Klasse 2 · Gleichheitszeichen</p>
+      <h1>Ein Prompt, sechs Sortierspiele</h1>
+      <p>Welche Karten würden Sie morgen einsetzen? Sechs kostenlose KI-Läufe haben denselben Auftrag beantwortet. Öffnen Sie ein Set, rechnen Sie nach und vergleichen Sie Ihre Entscheidung mit dem Lösungsschlüssel.</p>
+      <nav class="actions" aria-label="Direkteinstieg"><a class="primary" href="#ergebnisse">Karten ansehen</a><a class="secondary" href="#auftrag">Prompt kopieren und Chat öffnen</a></nav>
+    </div>
+    <div class="probenraster">
+      <section class="panel stack" aria-labelledby="ergebnisse">
+        <h2 id="ergebnisse">Ergebnisse ansehen</h2>
+        <p>Karten und Kinderfragen stammen aus den Chats vom 30.11.2026. Das Layout ist vereinheitlicht; Lehrkraftlösungen sind knapp wiedergegeben. Unsere fachliche Prüfung steht jeweils getrennt. Ein einzelner Lauf ist kein Modellvergleich unter Testbedingungen.</p>
+        <details class="probe" id="duck" open>
+          <summary><span class="chat-icon duck" aria-hidden="true">D</span> Duck.ai · GPT-6 Luna</summary>
+          <p class="weg">Kostenloser Gastzugang über Duck.ai</p>
+          <ol class="spielkarten"><li>8 + 4 = 10 + 2</li><li>15 − 6 = 3 + 6</li><li>7 + 5 = 9 + 4</li><li>18 − 7 = 6 + 6</li></ol>
+          <p class="kinderfrage"><strong>Kinderfrage:</strong> „Woran erkennst du, ob eine Gleichung stimmt? Erkläre, wie du eine Karte überprüft hast.“</p>
+          <details class="lehrkraft"><summary>Lehrkraft: KI-Lösung und fachliche Prüfung</summary>
+            <p><strong>KI-Lösung:</strong> 1 wahr; bei 2 steht wörtlich: „Falsch: Links ergibt 9, rechts 9 — wahr.“ 3 und 4 falsch.</p>
+            <p><strong>Fachlich geprüft:</strong> Karte 2 ist <strong>wahr</strong> (9 = 9). Das erste Wort im KI-Schlüssel widerspricht der Rechnung. Richtig sind 1 und 2; falsch sind 3 (12 ≠ 13) und 4 (11 ≠ 12). Die Kinderkarten können unverändert bleiben.</p>
+          </details>
+        </details>
+        <details class="probe" id="gemini">
+          <summary><span class="chat-icon gemini" aria-hidden="true">✦</span> Gemini</summary>
+          <p class="weg">Kostenloser Gastzugang · Modus Auto</p>
+          <ol class="spielkarten"><li>5 + 3 = 4 + 4</li><li>6 + 3 = 7 + 1</li><li>10 − 2 = 6 + 2</li><li>9 − 4 = 2 + 2</li></ol>
+          <p class="kinderfrage"><strong>Kinderfrage:</strong> „Überlegt zusammen: Wie könnt ihr herausfinden, ob eine Karte zu ‚wahr‘ oder ‚falsch‘ gehört? Was bedeutet das Gleichheitszeichen (=) hier genau?“</p>
+          <details class="lehrkraft"><summary>Lehrkraft: KI-Lösung und fachliche Prüfung</summary>
+            <p><strong>KI-Lösung:</strong> 1 und 3 wahr (je 8 = 8); 2 falsch (9 ≠ 8), 4 falsch (5 ≠ 4).</p>
+            <p><strong>Fachlich geprüft:</strong> Alle Zuordnungen stimmen. Beide wahren Karten haben den Wert 8. Als neue Karte mit anderem Wert eignet sich etwa 9 + 2 = 8 + 3. Kann das Kind die Verschiebung um eins erklären?</p>
+          </details>
+        </details>
+        <details class="probe" id="chatgpt">
+          <summary><span class="chat-icon chatgpt" aria-hidden="true">G</span> ChatGPT</summary>
+          <p class="weg">Kostenloser Gastzugang bei ChatGPT · kein Modellname ausgewiesen</p>
+          <ol class="spielkarten"><li>7 + 3 = 6 + 4</li><li>12 − 5 = 3 + 5</li><li>8 + 2 = 15 − 5</li><li>14 − 6 = 4 + 3</li></ol>
+          <p class="kinderfrage"><strong>Kinderfrage:</strong> „Warum ist das Gleichheitszeichen nur bei manchen Karten richtig? Was sagt es eigentlich über die beiden Seiten der Gleichung aus?“</p>
+          <details class="lehrkraft"><summary>Lehrkraft: KI-Lösung und fachliche Prüfung</summary>
+            <p><strong>KI-Lösung:</strong> 1 wahr (10 = 10), 2 falsch (7 ≠ 8), 3 wahr (10 = 10), 4 falsch (8 ≠ 7).</p>
+            <p><strong>Fachlich geprüft:</strong> Alle vier stimmen mit dem Schlüssel überein. Für Kinder lässt sich die erste Frage präzisieren: „Bei welchen Karten sind beide Seiten gleich viel? Zeig es an einer Karte.“ So bewerten sie die Gleichung statt das Zeichen selbst.</p>
+          </details>
+        </details>
+        <details class="probe" id="perplexity">
+          <summary><span class="chat-icon perplexity" aria-hidden="true">P</span> Perplexity</summary>
+          <p class="weg">Kostenlose Suche im Gastzugang · Modus Search</p>
+          <ol class="spielkarten"><li>6 + 3 = 4 + 5</li><li>8 − 2 = 3 + 4</li><li>7 + 4 = 5 + 5</li><li>9 − 3 = 2 + 4</li></ol>
+          <p class="kinderfrage"><strong>Kinderfrage:</strong> „Warum ist diese Gleichung wahr oder falsch? Rechne beide Seiten und erkläre es.“</p>
+          <details class="lehrkraft"><summary>Lehrkraft: KI-Lösung und fachliche Prüfung</summary>
+            <p><strong>KI-Lösung:</strong> 1 wahr (9 = 9), 2 falsch (6 ≠ 7), 3 falsch (11 ≠ 10), 4 wahr (6 = 6).</p>
+            <p><strong>Fachlich geprüft:</strong> Die Zuordnung stimmt. Es zählt derselbe <em>Wert</em>, nicht dass links und rechts dieselbe Zahl geschrieben steht. Man muss auch nicht immer beide Seiten ausrechnen: Bei Karte 1 gehen zwei vom ersten zum zweiten Summanden. Was bleibt dabei gleich?</p>
+          </details>
+        </details>
+        <details class="probe" id="claude-via-duck">
+          <summary><span class="chat-icon claude" aria-hidden="true">Cl</span> Claude Haiku 5.5 · über Duck.ai</summary>
+          <p class="weg">In der kostenlosen Modellauswahl von Duck.ai ausgeführt, nicht auf claude.ai.</p>
+          <ol class="spielkarten"><li>4 + 5 = 12 − 3</li><li>8 − 3 = 10 − 4</li><li>6 + 2 = 9 − 1</li><li>10 − 2 = 3 + 6</li></ol>
+          <p class="kinderfrage"><strong>Kinderfrage:</strong> „Woran erkennst du, ob eine Gleichung mit dem Gleichheitszeichen richtig ist? Erkläre es mit eigenen Worten oder mit einem Bild.“</p>
+          <details class="lehrkraft"><summary>Lehrkraft: KI-Lösung und fachliche Prüfung</summary>
+            <p><strong>KI-Lösung:</strong> 1 wahr (9 = 9), 2 falsch (5 ≠ 6), 3 wahr (8 = 8), 4 falsch (8 ≠ 9).</p>
+            <p><strong>Fachlich geprüft:</strong> Die Zuordnung stimmt. Die Wahl zwischen Bild und Erklärung ist nützlich. Zeigt ein Kind zwei Mengen, fragen Sie nach: „Wo erkennst du im Bild die linke Seite und wo die rechte?“</p>
+          </details>
+        </details>
+        <details class="probe" id="mistral-via-duck">
+          <summary><span class="chat-icon mistral" aria-hidden="true">M</span> Mistral Small 4 · über Duck.ai</summary>
+          <p class="weg">In der kostenlosen Modellauswahl von Duck.ai ausgeführt, nicht in Mistral Vibe / Le Chat.</p>
+          <ol class="spielkarten"><li>5 + 3 = 8</li><li>7 = 4 + 2</li><li>6 − 2 = 3 + 1</li><li>9 = 10 − 2</li></ol>
+          <p class="kinderfrage"><strong>Kinderfrage:</strong> „Warum ist die dritte Karte richtig, obwohl auf beiden Seiten gerechnet wird?“</p>
+          <details class="lehrkraft"><summary>Lehrkraft: KI-Lösung und fachliche Prüfung</summary>
+            <p><strong>KI-Lösung:</strong> 1 und 3 wahr (8 = 8 und 4 = 4); 2 und 4 falsch (7 ≠ 6 und 9 ≠ 8).</p>
+            <p><strong>Fachlich geprüft:</strong> Alle Karten stimmen mit dem Schlüssel überein. Die Frage verrät aber die Lösung für Karte 3. Für das erste Sortieren besser neutral fragen: „Wie hast du bei Karte 3 entschieden?“</p>
+          </details>
+        </details>
+        <p><strong>Mitnehmen:</strong> Über „Kinderkarten drucken / als PDF sichern“ erhalten Sie das gewählte Set, mit einem neutralen Sortierauftrag und ohne Lösung oder verräterische Hinweise.</p>
+      </section>
+      <aside class="side stack" aria-labelledby="auftrag">
+        <p class="eyebrow">Selbst ausprobieren</p>
+        <h2 id="auftrag">Derselbe Prompt für alle</h2>
+        <label for="vergleichPrompt">Der Originalauftrag</label>
+        <textarea id="vergleichPrompt" rows="8" readonly>Erstelle für Klasse 2 ein kurzes Sortierspiel zum Gleichheitszeichen. Gib genau vier Karten, zwei wahre und zwei falsche Gleichungen (auf beiden Seiten darf gerechnet werden), eine offene Begründungsfrage für Kinder und getrennt die Lösungen für die Lehrkraft. Nur den Materialtext, keine Einleitung.</textarea>
+        <button type="button" id="vergleichKopieren" class="primary" hidden>Vergleichsprompt kopieren</button>
+        <p id="kopierStand" class="status" role="status"></p>
+        <noscript><p>Sie können den Prompt im Textfeld markieren und von Hand kopieren.</p></noscript>
+        <nav class="chat-auswahl" aria-label="Chat für den Vergleich öffnen">
+          <strong>Im eigenen Chat testen</strong>
+          <p>Dienst im neuen Tab öffnen, Prompt einfügen und selbst absenden. Nutzen Sie einen schulisch freigegebenen Zugang. Zugang und Gratislimits können wechseln.</p>
+          <div class="chat-links">
+            <a href="https://duck.ai/" target="_blank" rel="noopener noreferrer"><span class="chat-icon duck" aria-hidden="true">D</span>Duck.ai</a>
+            <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer"><span class="chat-icon gemini" aria-hidden="true">✦</span>Gemini</a>
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span class="chat-icon chatgpt" aria-hidden="true">G</span>ChatGPT</a>
+            <a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer"><span class="chat-icon perplexity" aria-hidden="true">P</span>Perplexity</a>
+            <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer"><span class="chat-icon claude" aria-hidden="true">Cl</span>Claude</a>
+            <a href="https://chat.mistral.ai/" target="_blank" rel="noopener noreferrer"><span class="chat-icon mistral" aria-hidden="true">M</span>Mistral Vibe</a>
+            <a href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer"><span class="chat-icon copilot" aria-hidden="true">Co</span>Copilot</a>
+            <a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer"><span class="chat-icon notebook" aria-hidden="true">N</span>NotebookLM</a>
+          </div>
+        </nav>
+        <details><summary>Copilot und NotebookLM selbst testen</summary>
+          <p>Für diese beiden Dienste liegt hier noch kein belegtes Beispiel zum Auftrag vor. Bei Copilot war im Test eine Anmeldung nötig. Für NotebookLM (Gemini Notebook) laden Sie zuerst diese <a href="gleichheitszeichen-quelle.txt" download>Quellenkarte zum Gleichheitszeichen (.txt)</a> in ein eigenes Notebook und verwenden dann denselben Prompt. Der zusätzliche Quellentext macht das zu einem anderen Versuch.</p>
+        </details>
+        <p><strong>Ihr nächster Prompt ohne Maske:</strong> Ändern Sie nur einen Punkt. Zum Beispiel: „Behalte die vier Karten. Stelle die Frage so, dass sie keine Karte als richtig oder falsch verrät.“ Was hat sich für das Kind verbessert?</p>
+      </aside>
+    </div>
+    <p><a href="ausblick.html#selbst-bauen">Zurück zum eigenen Bau-Prompt in Praxis 3</a></p>
+  </main>
+  <section id="kartendruck" aria-hidden="true"></section>
+  <script src="common.js" defer></script><script src="ki-vergleich.js" defer></script>
+</body>
+</html>
