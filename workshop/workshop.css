@@ -51,9 +51,12 @@ blockquote{font-size:1.08rem;font-weight:550}
 .chat-links a:hover,.chat-links a:focus-visible{text-decoration:underline;border-color:var(--deep)}
 .chat-icon{flex:none;display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:.38rem;color:#fff;background:#17605d;font:700 .82rem/1 system-ui,sans-serif}
 .chat-icon.duck,.chat-icon.claude{background:#9e4827}.chat-icon.gemini,.chat-icon.copilot{background:#3e5689}.chat-icon.mistral{background:#a14717}.chat-icon.chatgpt{background:#264a43}.chat-icon.notebook{background:#45475a}
-.chat-auswahl>.chat-quelle{padding-top:.55rem;margin-bottom:0;border-top:1px solid var(--rule);color:var(--muted);font-size:.95rem}
+.chat-quellenwahl .chat-quelle{margin-bottom:0}
 .chat-quelle a{min-height:2.75rem}
-.chat-mehr{padding:.65rem 0;border-top:1px solid var(--rule)}
+.chat-mehr,.chat-quellenwahl{margin:.35rem 0 0;padding:0;border-top:1px solid var(--rule)}
+.chat-mehr>summary,.chat-quellenwahl>summary{padding:.65rem 0;min-height:2.75rem}
+.chat-mehr[open]>summary,.chat-quellenwahl[open]>summary{margin-bottom:0}
+.chat-quellenwahl>p{max-width:68ch}
 .zugangsgruppe{margin-top:.8rem;padding:.8rem 0 .25rem;border-top:1px solid var(--rule)}
 .zugangsgruppe>p{margin:.2rem 0 .5rem;color:var(--muted);font-size:.97rem}
 .zugangsgruppe .chat-links{margin:.35rem 0}.chat-mehr .zugangsgruppe:first-of-type{border:0;padding-top:0}

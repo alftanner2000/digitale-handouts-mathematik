@@ -4,6 +4,12 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const root=path.join(__dirname,'..','workshop');
+const quickChats=[
+  ['duck','D','Duck.ai','https://duck.ai/'],['gemini','✦','Gemini','https://gemini.google.com/app'],
+  ['copilot','Co','Copilot','https://copilot.microsoft.com/'],['mistral','M','Mistral Vibe (Le Chat)','https://chat.mistral.ai/'],
+  ['claude','Cl','Claude','https://claude.ai/'],['chatgpt','G','ChatGPT','https://chatgpt.com/'],
+  ['perplexity','P','Perplexity','https://www.perplexity.ai/']
+];
 const groups=[
   ['Kostenlos ohne Konto starten','Diese Gastangebote lassen sich ohne Anmeldung ausprobieren. Bei Suchchats wie Ecosia und Ask Brave können Webquellen Teil der Antwort sein.',[
     ['Lu','Proton Lumo','https://lumo.proton.me/','https://proton.me/de/support/lumo-getting-started'],
@@ -27,6 +33,7 @@ const groups=[
 ];
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const external='target="_blank" rel="noopener noreferrer"';
+const quickLinks='<div class="chat-links">'+quickChats.map(([style,icon,name,url])=>'<a href="'+escape(url)+'" '+external+'><span class="chat-icon '+style+'" aria-hidden="true">'+escape(icon)+'</span>'+escape(name)+'</a>').join('\n')+'</div>';
 function groupsHTML(){return groups.map(([type,note,sites])=>'<div class="zugangsgruppe"><strong>'+escape(type)+'</strong><p>'+escape(note)+'</p><div class="chat-links">'+sites.map(([icon,name,url])=>'<a href="'+escape(url)+'" '+external+'><span class="chat-icon extra" aria-hidden="true">'+escape(icon)+'</span>'+escape(name)+'</a>').join('\n')+'</div></div>').join('\n');}
 const sources='<ul>'+groups.flatMap(([, ,sites])=>sites.map(([,name,,source])=>'<li><a href="'+escape(source)+'" '+external+'>'+escape(name)+': Anbieterinformationen</a></li>')).join('\n')+'</ul>';
 function fill(html,tag,markup,count){
@@ -38,7 +45,12 @@ function sync(write=false){
   let ok=true;
   for(const [file,count] of Object.entries({'index.html':1,'material.html':2,'ausblick.html':1,'ki-vergleich.html':1,'ki-chats.html':1})){
     const p=path.join(root,file),current=fs.readFileSync(p,'utf8'),directory=file==='ki-chats.html';
-    const markup=directory?groupsHTML():'<details class="chat-mehr"><summary>Weitere KI-Chats – Gastzugang, Schulzugang oder Abo</summary>'+groupsHTML()+'<p><a href="ki-chats.html#quellen">Anbieterangaben zu Zugang und Kosten</a></p></details>';
+    const more='<details class="chat-mehr"><summary>Weitere KI-Chats anzeigen</summary>'+groupsHTML()+(directory?'':'<p><a href="ki-chats.html#quellen">Anbieterangaben zu Zugang und Kosten</a></p>')+'</details>';
+    const example=file==='ki-vergleich.html'
+      ? '<p>Zum Ausprobieren: Laden Sie die <a href="gleichheitszeichen-quelle.txt" download>Quellenkarte zum Gleichheitszeichen (.txt)</a> in Ihr Notebook und nutzen Sie den Vergleichsprompt.</p>'
+      : '<p>Beispiel: „Wie erklärt mein Text den Tausch eines Zehners gegen zehn Einer? Zeige die Textstelle und schlage eine passende Übung vor.“</p>';
+    const notebook='<details class="chat-quellenwahl"><summary>NotebookLM: Mit eigenem Fachmaterial arbeiten und Belegstellen prüfen</summary><p>Auch andere Chats können mit einem Fachtext arbeiten. In NotebookLM wählen Sie aus, welche Quellen für die Antwort zählen. Ein Klick auf einen Beleg führt zur Stelle im Original.</p>'+example+'<p class="chat-quelle"><a href="https://notebooklm.google.com/" '+external+'><span class="chat-icon notebook" aria-hidden="true">N</span>NotebookLM öffnen</a></p></details>';
+    const markup=[quickLinks,more,notebook].join('\n');
     let next=fill(current,'CHATLISTE',markup,count);
     if(directory)next=fill(next,'CHATQUELLEN',sources,1);
     if(current!==next){if(write)fs.writeFileSync(p,next);else ok=false;}
