@@ -149,3 +149,21 @@ test('Ohne Clipboard-Berechtigung bleibt der eigene Prompt kopierbar, auch von H
     assert.match(el('bauStatus').textContent,legacyCopy?/kopiert/i:/markiert|Strg\+C|⌘C/);
   }
 });
+
+test('Vom fertigen Diagnosebogen in Praxis 3 führt der Bau-Prompt-Knopf zum passenden bearbeitbaren Auftrag',async()=>{
+  assert.ok(page.includes('href="diagnosebogen.html#brueche"'),'Direktlink zur vorführbaren Lernendenansicht fehlt');
+  const {el,set,copied}=mount();
+  assert.ok(el('bauFormat').options.some(o=>o.value==='diagnosehtml'));
+  assert.equal(el('bauDiagnose').hidden,false);
+  await el('bauDiagnose').fire('click');
+  assert.equal(el('bauFormat').value,'diagnosehtml');
+  assert.equal(el('bauFallFeld').hidden,false);
+  const fall='Fiktive Lösung: 102 − 3 = 101.';
+  await set('bauFall',fall);
+  assert.ok(el('bauPrompt').value.includes(fall));
+  await el('bauKopieren').fire('click');
+  assert.equal(copied[0],el('bauPrompt').value);
+  await set('bauFormat','quiz','change');
+  assert.equal(el('bauFallFeld').hidden,true);
+  assert.ok(!el('bauPrompt').value.includes(fall),'Falltext soll nicht unbeabsichtigt im Quiz landen');
+});

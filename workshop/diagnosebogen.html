@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Diagnosebogen zum Vorführen · Mathematik</title>
+<style>
+:root{color-scheme:light;--ink:#112f38;--accent:#005d60;--line:#c5d5d4;--wash:#eaf3f1;--paper:#fff;--muted:#435f62}
+*{box-sizing:border-box}html{font:100%/1.53 system-ui,-apple-system,sans-serif;background:#f6f9f8;color:var(--ink)}body{margin:0}main,.shell{width:min(57rem,calc(100% - 2rem));margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--line);padding:.7rem 0}header .shell,.tools{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+h1{font-size:clamp(1.02rem,2.1vw,1.35rem);margin:0;letter-spacing:-.02em}h2,p{margin:0}p+p,.detail-body>*+*{margin-top:.8rem}
+button,summary,a,textarea{font:inherit}button,summary,a{color:var(--accent);font-weight:680;cursor:pointer}button{border:1px solid #8da6a5;background:#fff;border-radius:.45rem;padding:.45rem .8rem}
+button:disabled{opacity:.55;cursor:default}summary{padding:.8rem 0}summary::marker{color:var(--accent)}a:focus-visible,summary:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #006cb1;outline-offset:3px}
+.chooser{position:relative}.chooser summary{padding:.45rem}.chooser nav{position:absolute;z-index:2;right:0;top:100%;margin-top:.35rem;display:grid;min-width:min(19rem,88vw);padding:.5rem;background:white;border:1px solid var(--line);border-radius:.5rem;box-shadow:0 .4rem 1rem #122f381a}
+.chooser a{padding:.55rem .65rem;text-decoration:none}.chooser a:hover,.chooser a[aria-current]{background:var(--wash);text-decoration:underline}
+.case{margin-block:clamp(1.15rem,4vw,2.75rem);scroll-margin-top:.75rem}.task,.guide{background:var(--paper);border:1px solid var(--line);border-radius:.85rem}.task{padding:clamp(1.2rem,4.3vw,3rem);border-top:5px solid var(--accent)}
+.eyebrow{font-size:.98rem;font-weight:720;color:var(--accent)}.term{font-size:clamp(2.65rem,8vw,5.25rem);font-weight:700;letter-spacing:-.055em;line-height:1.16;margin:.45rem 0 1.15rem;font-variant-numeric:lining-nums}
+.instruction,.goal,.question{font-size:clamp(1.13rem,2.4vw,1.55rem);max-width:52ch}.work{border-top:1px solid var(--line);margin-top:1.4rem}.work summary{padding-bottom:.1rem}.work[open] summary{padding-bottom:.75rem}
+.guide{margin-top:1rem;background:#f0f6f5}.guide>summary{padding:1.05rem clamp(1.1rem,3vw,2rem);font-size:clamp(1rem,2vw,1.22rem)}.guide>.detail-body{padding:0 clamp(1.1rem,3vw,2rem) 1.3rem}
+.guide details{border-top:1px solid var(--line)}.branch>.detail-body{padding:0 0 .7rem .75rem;border-left:3px solid #9fc2bf}
+.detail-body{min-width:0}.detail-body summary{padding:.65rem 0}blockquote{margin:.25rem 0 .75rem;font-size:1.2rem;font-weight:650}.goal,.question{font-weight:600}
+label{display:block;font-weight:650;margin-bottom:.3rem}textarea,.pad{width:100%;background:#fff;border:1px solid #91aaaa;border-radius:.4rem}textarea{padding:.65rem;color:var(--ink);resize:vertical;min-height:4rem}
+.drawing p{color:var(--muted);font-size:.95rem;margin-bottom:.4rem}.pad{height:clamp(8.5rem,15vw,12rem);display:block;touch-action:none;cursor:crosshair}.undo{margin-top:.45rem;font-size:.95rem}
+footer{color:var(--muted);font-size:.95rem;margin-bottom:1.5rem}footer .shell{border-top:1px solid var(--line);padding-top:.8rem}.print-lines,[hidden]{display:none!important}
+@media(max-width:35rem){header .shell{gap:.3rem}.chooser nav{right:auto;left:0}.tools{justify-content:flex-start}.term{white-space:normal}}
+@media print{body,html{background:white;color:black}header .tools,footer,.guide,.work,.chooser,.tools{display:none!important}header,main,.shell{width:100%}.case{break-after:page;margin:1rem 0}.case:last-child{break-after:auto}.task{border:0;padding:0}.term{font-size:34pt}.instruction{font-size:16pt}.print-lines{display:block!important;line-height:3.2;border-bottom:1px solid #777;padding-bottom:4cm}.eyebrow{color:black}}
+</style></head>
+<body>
+<header><div class="shell"><h1>Mathematik · Diagnosebogen</h1><div class="tools">
+  <details class="chooser"><summary>Fall wechseln</summary><nav aria-label="Fall auswählen"><a href="#brueche">Brüche: ½ + ⅓</a>
+<a href="#buendeln">Zehner und Einer: 52 − 28</a>
+<a href="#zehn">Über die Zehn: 8 + 7</a>
+<a href="#gleich">Gleichheitszeichen: 7 + 5 = □ + 4</a></nav></details>
+  <button type="button" id="full" hidden>Vollbild</button>
+</div></div></header>
+<main><section class="case" id="brueche" aria-labelledby="title-brueche">
+  <div class="task">
+    <p class="eyebrow">Klasse 6/7 · Brüche</p>
+    <h2 class="term" id="title-brueche" tabindex="-1">½ + ⅓</h2>
+    <p class="instruction">Schreibe dein Ergebnis auf. Begründe es mit einer Zeichnung oder in eigenen Worten. Wenn du Streifen zeichnest, nimm für jedes Ganze dieselbe Länge.</p>
+    <details class="work"><summary>Eigenen Weg notieren oder zeichnen</summary>
+      <div class="detail-body"><label for="work-brueche">Mein Rechenweg</label><textarea rows="3" id="work-brueche" autocomplete="off" placeholder="Ich habe …"></textarea>
+      <div class="drawing" hidden><p>Zeichenfläche für Stift, Finger oder Maus</p><svg class="pad" aria-label="Freiwillige Skizze; alternativ den Rechenweg im Textfeld beschreiben" viewBox="0 0 640 160" preserveAspectRatio="none"></svg><button type="button" class="undo" disabled>Letzten Strich zurücknehmen</button></div></div>
+    </details>
+  </div>
+  <details class="guide"><summary>Gesprächshilfe für die Lehrkraft öffnen</summary>
+    <div class="detail-body"><p class="eyebrow">Beobachtungsfrage</p><p class="goal">Kann das Kind gleich große Teilstücke als gemeinsame Einheit nutzen und die Summe am selben Ganzen deuten?</p>
+    <p>Erst zuhören. Öffnen Sie dann die fiktive Antwort, die zum gehörten Rechenweg passt.</p>
+    <details class="branch"><summary>Fiktive Kinderantwort 1 zeigen</summary>
+    <div class="detail-body"><blockquote>„2/5. Ich habe oben 1 und 1 zusammengezählt und unten 2 und 3.“</blockquote><p><strong>Was ist zu beobachten?</strong> Das Kind addiert die Nenner. Noch ist nicht klar, wie es die Größe der Stücke deutet.</p>
+    <details><summary>Passende Rückfrage zeigen</summary><div class="detail-body"><p class="question">„Vergleiche ½ + ½ mit ½ + ⅓ an gleich langen Streifen. Welche Summe füllt genau einen Streifen? Zeig, warum.“</p><p><strong>Worauf achten?</strong> Behandelt es Hälfte und Drittel als austauschbare Stücke, stützt das die Vermutung. Zeigt es, warum nur zwei Hälften das Ganze füllen, unterscheidet es die Teilgrößen – auch ohne 5/6 zu nennen.</p></div></details></div></details>
+<details class="branch"><summary>Fiktive Kinderantwort 2 zeigen</summary>
+    <div class="detail-body"><blockquote>„5/6. Ich habe die Brüche auf Sechstel erweitert.“</blockquote><p><strong>Was ist zu beobachten?</strong> Die Rechnung stimmt. Das Wort „erweitert“ allein zeigt noch nicht, ob die Wertgleichheit verstanden ist.</p>
+    <details><summary>Passende Rückfrage zeigen</summary><div class="detail-body"><p class="question">„Markiere eine Hälfte eines Streifens. Wo siehst du am selben Streifen drei Sechstel, ohne mehr auszumalen?“</p><p><strong>Worauf achten?</strong> Zeigt es, dass drei von sechs gleich großen Teilen genau die markierte Hälfte füllen, stützt das die Wertgleichheit als Vorstellung. Wiederholt es nur die Rechenregel, bleibt dieses Verständnis offen.</p></div></details></div></details>
+    <p><strong>Keine Antwort passt?</strong> „Zeig mir, wie du angefangen hast.“ Eine einzelne Antwort ist noch keine Diagnose.</p>
+    <details><summary>Lösung und möglichen Förderimpuls zeigen</summary><div class="detail-body"><p><strong>Lösung:</strong> ½ = 3/6 und ⅓ = 2/6. Zusammen sind das 5/6. Beim feineren Unterteilen bleiben die markierten Längen erhalten.</p><p><strong>Möglicher nächster Schritt:</strong> Wenn der Teilebezug unklar bleibt, eine markierte Hälfte weiter unterteilen lassen: Was ändert sich an den Stücken, was bleibt an der Länge gleich?</p></div></details>
+    </div>
+  </details>
+  <div class="print-lines" aria-hidden="true">Mein Rechenweg:</div>
+</section>
+<section class="case" id="buendeln" aria-labelledby="title-buendeln">
+  <div class="task">
+    <p class="eyebrow">Klasse 3 · Zehner und Einer</p>
+    <h2 class="term" id="title-buendeln" tabindex="-1">52 − 28</h2>
+    <p class="instruction">Zeige mit Zehnerstrichen und Einerpunkten oder erkläre in deinen Worten, wie du vorgehst.</p>
+    <details class="work"><summary>Eigenen Weg notieren oder zeichnen</summary>
+      <div class="detail-body"><label for="work-buendeln">Mein Rechenweg</label><textarea rows="3" id="work-buendeln" autocomplete="off" placeholder="Ich habe …"></textarea>
+      <div class="drawing" hidden><p>Zeichenfläche für Stift, Finger oder Maus</p><svg class="pad" aria-label="Freiwillige Skizze; alternativ den Rechenweg im Textfeld beschreiben" viewBox="0 0 640 160" preserveAspectRatio="none"></svg><button type="button" class="undo" disabled>Letzten Strich zurücknehmen</button></div></div>
+    </details>
+  </div>
+  <details class="guide"><summary>Gesprächshilfe für die Lehrkraft öffnen</summary>
+    <div class="detail-body"><p class="eyebrow">Beobachtungsfrage</p><p class="goal">Zeigt oder erklärt das Kind, wie ein Zehner gegen zehn Einer getauscht werden kann, ohne dass sich der Wert ändert?</p>
+    <p>Erst zuhören. Öffnen Sie dann die fiktive Antwort, die zum gehörten Rechenweg passt.</p>
+    <details class="branch"><summary>Fiktive Kinderantwort 1 zeigen</summary>
+    <div class="detail-body"><blockquote>„36. Bei den Einern rechne ich 8 minus 2, bei den Zehnern 5 minus 2.“</blockquote><p><strong>Was ist zu beobachten?</strong> Das Kind dreht bei den Einern die Richtung um. Ob es den Tausch versteht, bleibt offen.</p>
+    <details><summary>Passende Rückfrage zeigen</summary><div class="detail-body"><p class="question">„Zeige 52 − 22 und 52 − 28 mit Strichen und Punkten. Was kannst du jeweils bei den Einern wegnehmen?“</p><p><strong>Worauf achten?</strong> 52 − 22 = 30. Rechnet das Kind bei 52 − 28 erneut 8 − 2, stützt das die Vermutung. Tauscht es wertgleich und erhält 24, spricht das gegen eine generelle Tauschschwierigkeit.</p></div></details></div></details>
+<details class="branch"><summary>Fiktive Kinderantwort 2 zeigen</summary>
+    <div class="detail-body"><blockquote>„24. Ich mache aus einem Zehner zehn Einer, dann kann ich acht wegnehmen.“</blockquote><p><strong>Was ist zu beobachten?</strong> Das Kind benennt den Tausch. Prüfen lässt sich, ob es auch den erhaltenen Wert erklärt.</p>
+    <details><summary>Passende Rückfrage zeigen</summary><div class="detail-body"><p class="question">„Jemand zeichnet 5 Zehner und 12 Einer. Ist das noch die 52? Begründe.“</p><p><strong>Worauf achten?</strong> „Das sind 62; ein Zehner muss weg“ stützt das Tauschverständnis. Akzeptiert das Kind auch 5 Zehner und 12 Einer als 52, bleibt der Werterhalt fraglich.</p></div></details></div></details>
+    <p><strong>Keine Antwort passt?</strong> „Zeig mir, wie du angefangen hast.“ Eine einzelne Antwort ist noch keine Diagnose.</p>
+    <details><summary>Lösung und möglichen Förderimpuls zeigen</summary><div class="detail-body"><p><strong>Lösung:</strong> 52 = 5 Zehner + 2 Einer = 4 Zehner + 12 Einer. Nach dem Wegnehmen bleiben 2 Zehner und 4 Einer, also 24. Andere richtige Wege sind möglich.</p><p><strong>Möglicher nächster Schritt:</strong> Bleibt der Wert beim Tauschen unklar, eine Zehnerstange mit zehn Einern auslegen und beide Darstellungen vergleichen.</p></div></details>
+    </div>
+  </details>
+  <div class="print-lines" aria-hidden="true">Mein Rechenweg:</div>
+</section>
+<section class="case" id="zehn" aria-labelledby="title-zehn">
+  <div class="task">
+    <p class="eyebrow">Klasse 1/2 · Über die Zehn</p>
+    <h2 class="term" id="title-zehn" tabindex="-1">8 + 7</h2>
+    <p class="instruction">Zeige oder erzähle, wie du auf dein Ergebnis kommst. Du kannst Punkte zeichnen.</p>
+    <details class="work"><summary>Eigenen Weg notieren oder zeichnen</summary>
+      <div class="detail-body"><label for="work-zehn">Mein Rechenweg</label><textarea rows="3" id="work-zehn" autocomplete="off" placeholder="Ich habe …"></textarea>
+      <div class="drawing" hidden><p>Zeichenfläche für Stift, Finger oder Maus</p><svg class="pad" aria-label="Freiwillige Skizze; alternativ den Rechenweg im Textfeld beschreiben" viewBox="0 0 640 160" preserveAspectRatio="none"></svg><button type="button" class="undo" disabled>Letzten Strich zurücknehmen</button></div></div>
+    </details>
+  </div>
+  <details class="guide"><summary>Gesprächshilfe für die Lehrkraft öffnen</summary>
+    <div class="detail-body"><p class="eyebrow">Beobachtungsfrage</p><p class="goal">Kann das Kind den zweiten Summanden passend zerlegen und beim Rechnen über die Zehn alle sieben Punkte berücksichtigen?</p>
+    <p>Erst zuhören. Öffnen Sie dann die fiktive Antwort, die zum gehörten Rechenweg passt.</p>
+    <details class="branch"><summary>Fiktive Kinderantwort 1 zeigen</summary>
+    <div class="detail-body"><blockquote>„15. Ich zähle von der 8 weiter: 9, 10, 11, 12, 13, 14, 15.“</blockquote><p><strong>Was ist zu beobachten?</strong> Das Weiterzählen gelingt. Daraus folgt nicht, dass dem Kind eine Zerlegung fehlt.</p>
+    <details><summary>Passende Rückfrage zeigen</summary><div class="detail-body"><p class="question">„Lege 8 Punkte in eine Zehnerreihe. Wo würdest du die 7 neuen Punkte hinlegen, damit man 15 ohne Nachzählen sieht?“</p><p><strong>Worauf achten?</strong> Erklärt es die Aufteilung in zwei Punkte oben und fünf unten, kann es mehr als weiterzählen. Zählt es erneut einzeln, bleibt offen, ob es die Zerlegung kennt.</p></div></details></div></details>
+<details class="branch"><summary>Fiktive Kinderantwort 2 zeigen</summary>
+    <div class="detail-body"><blockquote>„17. Ich mache erst 8 plus 2, dann 10 plus 7.“</blockquote><p><strong>Was ist zu beobachten?</strong> Im genannten Rechenweg werden die ersten zwei neuen Punkte nochmals berücksichtigt.</p>
+    <details><summary>Passende Rückfrage zeigen</summary><div class="detail-body"><p class="question">„Bei 9 + 7 nimmst du einen von den sieben Punkten bis zur Zehn. Zeige: Welche von den sieben kommen jetzt noch dazu?“</p><p><strong>Worauf achten?</strong> Nimmt es nach der 10 wieder alle sieben, stützt das die Vermutung des Doppelzählens. Zeigt es die übrigen sechs (9 + 1 + 6 = 16), spricht das hier dagegen.</p></div></details></div></details>
+    <p><strong>Keine Antwort passt?</strong> „Zeig mir, wie du angefangen hast.“ Eine einzelne Antwort ist noch keine Diagnose.</p>
+    <details><summary>Lösung und möglichen Förderimpuls zeigen</summary><div class="detail-body"><p><strong>Lösung:</strong> 8 + 7 = 15. Ein möglicher Weg ist 8 + 2 + 5; andere Wege sind ebenfalls richtig.</p><p><strong>Möglicher nächster Schritt:</strong> Wenn Punkte doppelt gezählt werden, dieselben sieben andersfarbigen Plättchen auf zwei Reihen verteilen, ohne neue hinzuzunehmen.</p></div></details>
+    </div>
+  </details>
+  <div class="print-lines" aria-hidden="true">Mein Rechenweg:</div>
+</section>
+<section class="case" id="gleich" aria-labelledby="title-gleich">
+  <div class="task">
+    <p class="eyebrow">Klasse 3/4 · Gleichheitszeichen</p>
+    <h2 class="term" id="title-gleich" tabindex="-1">7 + 5 = □ + 4</h2>
+    <p class="instruction">Welche Zahl gehört ins Kästchen? Setze sie ein und zeige oder erkläre, warum sie passt.</p>
+    <details class="work"><summary>Eigenen Weg notieren oder zeichnen</summary>
+      <div class="detail-body"><label for="work-gleich">Mein Rechenweg</label><textarea rows="3" id="work-gleich" autocomplete="off" placeholder="Ich habe …"></textarea>
+      <div class="drawing" hidden><p>Zeichenfläche für Stift, Finger oder Maus</p><svg class="pad" aria-label="Freiwillige Skizze; alternativ den Rechenweg im Textfeld beschreiben" viewBox="0 0 640 160" preserveAspectRatio="none"></svg><button type="button" class="undo" disabled>Letzten Strich zurücknehmen</button></div></div>
+    </details>
+  </div>
+  <details class="guide"><summary>Gesprächshilfe für die Lehrkraft öffnen</summary>
+    <div class="detail-body"><p class="eyebrow">Beobachtungsfrage</p><p class="goal">Vergleicht das Kind beide Seiten der Gleichung oder notiert es nur das Ergebnis der linken Seite?</p>
+    <p>Erst zuhören. Öffnen Sie dann die fiktive Antwort, die zum gehörten Rechenweg passt.</p>
+    <details class="branch"><summary>Fiktive Kinderantwort 1 zeigen</summary>
+    <div class="detail-body"><blockquote>„12, denn 7 plus 5 ist 12.“</blockquote><p><strong>Was ist zu beobachten?</strong> Das Kind nennt den linken Wert. Ob es die vier rechts mitbedacht hat, wissen wir noch nicht.</p>
+    <details><summary>Passende Rückfrage zeigen</summary><div class="detail-body"><p class="question">„Setze deine 12 ein. Was ergibt die linke Seite, was ergibt die rechte? Was fällt dir auf?“</p><p><strong>Worauf achten?</strong> Hält es 12 trotz der verschiedenen Werte (links 12, rechts 16) für passend, stützt das die Vermutung. Ersetzt es die 12 durch 8 und begründet den Ausgleich, spricht das dagegen.</p></div></details></div></details>
+<details class="branch"><summary>Fiktive Kinderantwort 2 zeigen</summary>
+    <div class="detail-body"><blockquote>„8, weil 8 und 4 zusammen genauso viel sind wie 7 und 5.“</blockquote><p><strong>Was ist zu beobachten?</strong> Das Kind vergleicht die beiden Summen. Prüfen lässt sich, ob das auch bei vertauschten Seiten gelingt.</p>
+    <details><summary>Passende Rückfrage zeigen</summary><div class="detail-body"><p class="question">„Nun steht da □ + 4 = 7 + 5. Kann dieselbe Zahl ins Kästchen? Erkläre, ohne alles neu zu rechnen.“</p><p><strong>Worauf achten?</strong> Bleibt es bei 8, weil nur die Seiten getauscht wurden, stützt das die Deutung. Nennt es nur die gemerkte 8, bleibt offen, ob es die Gleichwertigkeit meint.</p></div></details></div></details>
+    <p><strong>Keine Antwort passt?</strong> „Zeig mir, wie du angefangen hast.“ Eine einzelne Antwort ist noch keine Diagnose.</p>
+    <details><summary>Lösung und möglichen Förderimpuls zeigen</summary><div class="detail-body"><p><strong>Lösung:</strong> 8 gehört ins Kästchen: 7 + 5 = 12 und 8 + 4 = 12. Beide Seiten haben denselben Wert.</p><p><strong>Möglicher nächster Schritt:</strong> Bei Unsicherheit beide Seiten mit Plättchen auf zwei Tellern legen und so ergänzen, dass auf beiden gleich viele liegen.</p></div></details>
+    </div>
+  </details>
+  <div class="print-lines" aria-hidden="true">Mein Rechenweg:</div>
+</section></main>
+<footer><div class="shell"><p>Fiktive Beispiele für das Unterrichtsgespräch. Eigene Notizen und Skizzen bleiben nur in der geöffneten Ansicht. Es wird nichts an eine KI gesendet.</p></div></footer>
+<script>
+(() => {
+  'use strict';
+  const sections=[...document.querySelectorAll('main .case')], chooser=document.querySelector('.chooser');
+  const links=[...chooser.querySelectorAll('a')];
+  function show(focus=false){
+    const active=sections.find(el=>'#'+el.id===location.hash)||sections[0];
+    for(const el of sections){
+      el.hidden=el!==active;
+      if(el.hidden) el.querySelectorAll('details[open]').forEach(x=>x.open=false);
+    }
+    for(const a of links){if(a.hash==='#'+active.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');}
+    chooser.open=false;
+    if(focus){active.querySelector('h2').focus({preventScroll:true});window.scrollTo(0,0);}
+  }
+  show();window.addEventListener('hashchange',()=>show(true));
+  chooser.addEventListener('keydown',e=>{if(e.key==='Escape'){chooser.open=false;chooser.querySelector('summary').focus();}});
+  links.forEach(a=>a.addEventListener('click',()=>{if(a.hash===(location.hash||'#brueche'))show(true);}));
+  const full=document.getElementById('full');
+  if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
+    full.hidden=false;
+    full.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{full.hidden=true;}});
+    document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'Vollbild verlassen':'Vollbild';});
+  }
+  if(!('PointerEvent' in window))return;
+  for(const area of document.querySelectorAll('.drawing')){
+    area.hidden=false;
+    const pad=area.querySelector('svg'),undo=area.querySelector('button');let stroke=null,pointer=null;
+    const clamp=(n,max)=>Math.min(max,Math.max(0,n)).toFixed(1);
+    const point=e=>{const b=pad.getBoundingClientRect();return clamp((e.clientX-b.left)*640/b.width,640)+' '+clamp((e.clientY-b.top)*160/b.height,160);};
+    pad.addEventListener('pointerdown',e=>{
+      if(pointer!==null||e.button!==0)return;pointer=e.pointerId;
+      const p=point(e);stroke=document.createElementNS('http://www.w3.org/2000/svg','path');
+      stroke.setAttribute('d','M '+p+' L '+p);stroke.setAttribute('stroke','#005d60');stroke.setAttribute('stroke-width','3');
+      stroke.setAttribute('stroke-linecap','round');stroke.setAttribute('stroke-linejoin','round');stroke.setAttribute('fill','none');
+      pad.append(stroke);pad.setPointerCapture(pointer);undo.disabled=false;
+    });
+    pad.addEventListener('pointermove',e=>{if(e.pointerId===pointer && stroke)stroke.setAttribute('d',stroke.getAttribute('d')+' L '+point(e));});
+    const stop=e=>{if(pointer===e.pointerId){stroke=null;pointer=null;}};
+    for(const event of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(event,stop);
+    undo.addEventListener('click',()=>{pad.lastElementChild?.remove();undo.disabled=!pad.lastElementChild;});
+  }
+})();
+</script></body></html>

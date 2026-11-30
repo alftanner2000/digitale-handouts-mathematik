@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Diagnosebogen zum Vorführen · Mathematik</title>
+<style>
+:root{color-scheme:light;--ink:#112f38;--accent:#005d60;--line:#c5d5d4;--wash:#eaf3f1;--paper:#fff;--muted:#435f62}
+*{box-sizing:border-box}html{font:100%/1.53 system-ui,-apple-system,sans-serif;background:#f6f9f8;color:var(--ink)}body{margin:0}main,.shell{width:min(57rem,calc(100% - 2rem));margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--line);padding:.7rem 0}header .shell,.tools{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+h1{font-size:clamp(1.02rem,2.1vw,1.35rem);margin:0;letter-spacing:-.02em}h2,p{margin:0}p+p,.detail-body>*+*{margin-top:.8rem}
+button,summary,a,textarea{font:inherit}button,summary,a{color:var(--accent);font-weight:680;cursor:pointer}button{border:1px solid #8da6a5;background:#fff;border-radius:.45rem;padding:.45rem .8rem}
+button:disabled{opacity:.55;cursor:default}summary{padding:.8rem 0}summary::marker{color:var(--accent)}a:focus-visible,summary:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #006cb1;outline-offset:3px}
+.chooser{position:relative}.chooser summary{padding:.45rem}.chooser nav{position:absolute;z-index:2;right:0;top:100%;margin-top:.35rem;display:grid;min-width:min(19rem,88vw);padding:.5rem;background:white;border:1px solid var(--line);border-radius:.5rem;box-shadow:0 .4rem 1rem #122f381a}
+.chooser a{padding:.55rem .65rem;text-decoration:none}.chooser a:hover,.chooser a[aria-current]{background:var(--wash);text-decoration:underline}
+.case{margin-block:clamp(1.15rem,4vw,2.75rem);scroll-margin-top:.75rem}.task,.guide{background:var(--paper);border:1px solid var(--line);border-radius:.85rem}.task{padding:clamp(1.2rem,4.3vw,3rem);border-top:5px solid var(--accent)}
+.eyebrow{font-size:.98rem;font-weight:720;color:var(--accent)}.term{font-size:clamp(2.65rem,8vw,5.25rem);font-weight:700;letter-spacing:-.055em;line-height:1.16;margin:.45rem 0 1.15rem;font-variant-numeric:lining-nums}
+.instruction,.goal,.question{font-size:clamp(1.13rem,2.4vw,1.55rem);max-width:52ch}.work{border-top:1px solid var(--line);margin-top:1.4rem}.work summary{padding-bottom:.1rem}.work[open] summary{padding-bottom:.75rem}
+.guide{margin-top:1rem;background:#f0f6f5}.guide>summary{padding:1.05rem clamp(1.1rem,3vw,2rem);font-size:clamp(1rem,2vw,1.22rem)}.guide>.detail-body{padding:0 clamp(1.1rem,3vw,2rem) 1.3rem}
+.guide details{border-top:1px solid var(--line)}.branch>.detail-body{padding:0 0 .7rem .75rem;border-left:3px solid #9fc2bf}
+.detail-body{min-width:0}.detail-body summary{padding:.65rem 0}blockquote{margin:.25rem 0 .75rem;font-size:1.2rem;font-weight:650}.goal,.question{font-weight:600}
+label{display:block;font-weight:650;margin-bottom:.3rem}textarea,.pad{width:100%;background:#fff;border:1px solid #91aaaa;border-radius:.4rem}textarea{padding:.65rem;color:var(--ink);resize:vertical;min-height:4rem}
+.drawing p{color:var(--muted);font-size:.95rem;margin-bottom:.4rem}.pad{height:clamp(8.5rem,15vw,12rem);display:block;touch-action:none;cursor:crosshair}.undo{margin-top:.45rem;font-size:.95rem}
+footer{color:var(--muted);font-size:.95rem;margin-bottom:1.5rem}footer .shell{border-top:1px solid var(--line);padding-top:.8rem}.print-lines,[hidden]{display:none!important}
+@media(max-width:35rem){header .shell{gap:.3rem}.chooser nav{right:auto;left:0}.tools{justify-content:flex-start}.term{white-space:normal}}
+@media print{body,html{background:white;color:black}header .tools,footer,.guide,.work,.chooser,.tools{display:none!important}header,main,.shell{width:100%}.case{break-after:page;margin:1rem 0}.case:last-child{break-after:auto}.task{border:0;padding:0}.term{font-size:34pt}.instruction{font-size:16pt}.print-lines{display:block!important;line-height:3.2;border-bottom:1px solid #777;padding-bottom:4cm}.eyebrow{color:black}}
+</style></head>
+<body>
+<header><div class="shell"><h1>Mathematik · Diagnosebogen</h1><div class="tools">
+  <details class="chooser"><summary>Fall wechseln</summary><nav aria-label="Fall auswählen"><!-- CASE-LINKS --></nav></details>
+  <button type="button" id="full" hidden>Vollbild</button>
+</div></div></header>
+<main><!-- CASES --></main>
+<footer><div class="shell"><p>Fiktive Beispiele für das Unterrichtsgespräch. Eigene Notizen und Skizzen bleiben nur in der geöffneten Ansicht. Es wird nichts an eine KI gesendet.</p></div></footer>
+<script>
+(() => {
+  'use strict';
+  const sections=[...document.querySelectorAll('main .case')], chooser=document.querySelector('.chooser');
+  const links=[...chooser.querySelectorAll('a')];
+  function show(focus=false){
+    const active=sections.find(el=>'#'+el.id===location.hash)||sections[0];
+    for(const el of sections){
+      el.hidden=el!==active;
+      if(el.hidden) el.querySelectorAll('details[open]').forEach(x=>x.open=false);
+    }
+    for(const a of links){if(a.hash==='#'+active.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');}
+    chooser.open=false;
+    if(focus){active.querySelector('h2').focus({preventScroll:true});window.scrollTo(0,0);}
+  }
+  show();window.addEventListener('hashchange',()=>show(true));
+  chooser.addEventListener('keydown',e=>{if(e.key==='Escape'){chooser.open=false;chooser.querySelector('summary').focus();}});
+  links.forEach(a=>a.addEventListener('click',()=>{if(a.hash===(location.hash||'#brueche'))show(true);}));
+  const full=document.getElementById('full');
+  if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
+    full.hidden=false;
+    full.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{full.hidden=true;}});
+    document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'Vollbild verlassen':'Vollbild';});
+  }
+  if(!('PointerEvent' in window))return;
+  for(const area of document.querySelectorAll('.drawing')){
+    area.hidden=false;
+    const pad=area.querySelector('svg'),undo=area.querySelector('button');let stroke=null,pointer=null;
+    const clamp=(n,max)=>Math.min(max,Math.max(0,n)).toFixed(1);
+    const point=e=>{const b=pad.getBoundingClientRect();return clamp((e.clientX-b.left)*640/b.width,640)+' '+clamp((e.clientY-b.top)*160/b.height,160);};
+    pad.addEventListener('pointerdown',e=>{
+      if(pointer!==null||e.button!==0)return;pointer=e.pointerId;
+      const p=point(e);stroke=document.createElementNS('http://www.w3.org/2000/svg','path');
+      stroke.setAttribute('d','M '+p+' L '+p);stroke.setAttribute('stroke','#005d60');stroke.setAttribute('stroke-width','3');
+      stroke.setAttribute('stroke-linecap','round');stroke.setAttribute('stroke-linejoin','round');stroke.setAttribute('fill','none');
+      pad.append(stroke);pad.setPointerCapture(pointer);undo.disabled=false;
+    });
+    pad.addEventListener('pointermove',e=>{if(e.pointerId===pointer && stroke)stroke.setAttribute('d',stroke.getAttribute('d')+' L '+point(e));});
+    const stop=e=>{if(pointer===e.pointerId){stroke=null;pointer=null;}};
+    for(const event of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(event,stop);
+    undo.addEventListener('click',()=>{pad.lastElementChild?.remove();undo.disabled=!pad.lastElementChild;});
+  }
+})();
+</script></body></html>

@@ -30,9 +30,15 @@
           <li><a href="../mathe-varianten.html#comic"><strong>Comic: Warum braucht man gleich große Teile?</strong></a> – Das Kind verfolgt die Erklärung am Bruchstreifen und löst danach eine Aufgabe ohne Bild.</li>
         </ul>
         <details id="groessere-produkte">
-          <summary>Für leistungsfähigere Modelle: Bruch-Lernpfad und Stationenpaket</summary>
-          <p>Beide Workshop-Beispiele sind fertig: Zum Öffnen, Speichern und Ausprobieren brauchen Sie kein Abo. Beim <em>Selbstbauen</em> muss die KI mehrere Teile aufeinander abstimmen. Dafür können Sie ein leistungsfähigeres Modell nutzen, etwa aus einem vorhandenen Bezahlzugang. Es sind keine Vergleichsergebnisse eines bestimmten Anbieters.</p>
+          <summary>Pro-Prompts: digitaler Diagnosebogen, Bruch-Lernpfad und Stationenpaket</summary>
+          <p>Die Beispiele lassen sich ohne Abo öffnen. Zum Nachbauen können Sie ein leistungsfähigeres Modell nutzen, etwa aus einem vorhandenen Bezahlzugang. Die Beispiele stammen nicht aus einem Anbietervergleich.</p>
           <div class="produkt-paar">
+            <article>
+              <p class="eyebrow">Für das Diagnosegespräch · am Beamer</p><h3>Ein digitaler Diagnosebogen</h3>
+              <p>Zeigen Sie zuerst nur die Aufgabe. Lassen Sie das Kind erklären. Öffnen Sie erst danach die Rückfragen und vergleichen Sie: Was spricht für Ihre Vermutung, was dagegen, was bleibt offen?</p>
+              <p><a href="diagnosebogen.html#brueche"><strong>Diagnosebogen am Bruchbeispiel zeigen</strong></a> · <a href="diagnosebogen.html" download>Offline speichern</a></p>
+              <a class="secondary" id="bauDiagnose" href="#selbst-bauen" hidden>Pro-Prompt für einen eigenen Diagnosebogen</a>
+            </article>
             <article>
               <p class="eyebrow">Klasse 5/6 · interaktiv</p><h3>Ein Lernpfad mit Bruchstreifen</h3>
               <p>Ein Kind vergleicht Brüche am Streifen. Seine Antwort bestimmt den nächsten Hinweis. Probieren Sie erst einen Irrweg und dann die Transferaufgabe: Helfen die Streifen beim Begründen?</p>
@@ -46,7 +52,7 @@
               <a class="secondary" id="bauStationen" href="#selbst-bauen" hidden>Bau-Prompt für das Stationenpaket</a>
             </article>
           </div>
-          <p><strong>Mit einem Gratis-Chat nachbauen?</strong> Beginnen Sie mit einem Lernweg oder einer Station, prüfen Sie diese selbst und lassen Sie die KI erst danach die übrigen ergänzen.</p>
+          <p><strong>Mit einem Gratis-Chat nachbauen?</strong> Ein Fall, ein Lernweg oder eine Station genügt für den ersten Versuch. Prüfen Sie diesen Teil, bevor Sie weitere ergänzen.</p>
         </details>
         <details id="stufenhilfe">
           <summary>Stufenhilfe ausprobieren: 52 − 28</summary>
@@ -86,6 +92,7 @@
             <option value="selbst">Selbsteinschätzungsbogen mit Lernprompt</option>
             <option value="comic">Mathecomic mit Anschlussaufgabe</option>
             <optgroup label="Umfangreichere Produkte">
+              <option value="diagnosehtml">Pro-Prompt: Digitaler Diagnosebogen für das Unterrichtsgespräch (HTML)</option>
               <option value="lernpfad">Interaktiver Lernpfad mit mehreren Antwortwegen</option>
               <option value="stationen">Druckbares Paket mit drei Stationen und Lehrkraftteil</option>
             </optgroup>
@@ -93,6 +100,11 @@
           </select>
           <div id="bauIdeeFeld" hidden><label for="bauIdee">Ihre Formatidee</label>
             <input id="bauIdee" type="text" placeholder="z. B. ein Zuordnungsspiel mit Zahlen, Bildern und Erklärungen"></div>
+          <div id="bauFallFeld" hidden>
+            <label for="bauFall">Ihren Diagnosebogen aus Praxis 2 oder einen eigenen Fall verwenden (freiwillig)</label>
+            <p id="bauFallHilfe">Ohne Eingabe startet der Prompt mit dem Bruchbeispiel. Haben Sie ein eigenes Lernziel oder eine Klasse angegeben, richtet er sich danach.</p>
+            <textarea id="bauFall" rows="3" aria-describedby="bauFallHilfe" placeholder="Aufgabe und beobachtete Antwort genügen. Nur fiktive oder anonymisierte Angaben."></textarea>
+          </div>
           <details><summary>Für die eigene Klasse anpassen</summary>
             <label for="bauKlasse">Klasse oder Lernstufe (freiwillig)</label>
             <input id="bauKlasse" type="text" placeholder="z. B. Klasse 3">

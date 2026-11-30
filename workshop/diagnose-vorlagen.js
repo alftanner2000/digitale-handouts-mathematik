@@ -94,5 +94,7 @@
     ].join('\n\n');
     return {student, teacher};
   }
-  window.DiagnoseVorlagen = {build};
+  if (typeof window !== 'undefined') window.DiagnoseVorlagen = {build};
+  // Die eigenständig nutzbare HTML-Vorführfassung entsteht aus denselben vier Fällen.
+  if (typeof module !== 'undefined' && module.exports) module.exports = cases;
 })();
