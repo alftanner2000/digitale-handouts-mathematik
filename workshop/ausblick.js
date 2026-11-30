@@ -1,0 +1,96 @@
+'use strict';
+
+(function () {
+  const formats = {
+    quiz: {
+      name: 'ein spielbares Quiz mit Rückmeldung',
+      task: 'Erstelle drei kurze Quizaufgaben zum selben mathematischen Ziel. Die Antwortmöglichkeiten sollen unterscheidbare Denkwege abbilden. Gib je Antwort eine passende Rückmeldung: bei einem Fehler eine konkrete Rückfrage oder einen Hinweis und einen neuen Versuch, bei einer richtigen Antwort eine kurze Begründung.',
+      digital: true
+    },
+    hilfen: {
+      name: 'eine Karte mit gestuften Hilfen',
+      task: 'Schreibe eine Ausgangsaufgabe und zwei getrennt aufdeckbare Hinweise. Der erste Hinweis ist eine offene Rückfrage, der zweite schlägt eine Darstellung oder einen Teilschritt vor. Gestalte eine druckbare Faltkarte: Aufgabe vorn, Hilfen einzeln verdeckbar, neue Aufgabe ohne Hilfe.',
+      digital: false
+    },
+    selbst: {
+      name: 'einen digitalen Selbsteinschätzungsbogen mit kopierbarem Lernprompt',
+      task: 'Formuliere drei konkrete Ich-kann-Aussagen. Biete jeweils „noch unsicher“, „mit Hilfe“ und „selbstständig“ an. Nichts ist vorausgewählt. Gib zu jeder Aussage eine kurze Aufgabe, mit der das Kind seine Einschätzung überprüfen kann. Erzeuge auf Knopfdruck aus den tatsächlich markierten Aussagen und Einschätzungen einen sichtbaren, kopierbaren Lernprompt für einen freigegebenen Chat. Im Chat soll die KI zunächst die Antwort des Kindes abwarten. Keine Benotung.',
+      digital: true
+    },
+    comic: {
+      name: 'einen Mathecomic mit Anschlussaufgabe',
+      task: 'Entwirf eine druckbare Comicvorlage mit drei Bildern. Beschreibe je Bild knapp das zu Zeichnende und gib die fertigen Sprechblasen in kindgerechter Sprache an. Zeige einen nachvollziehbaren Denkweg; lass im letzten Bild etwas offen, das das Kind selbst erklärt. Ergänze eine neue Aufgabe ohne Comic. Eine bearbeitbare Textvorlage genügt; ein Bildgenerator ist nicht nötig.',
+      digital: false
+    },
+    eigen: {
+      name: 'ein eigenes Unterrichtsformat',
+      task: 'Setze meine Formatidee als unmittelbar nutzbares Material um. Formuliere die Aufgabe für das Kind, eine Hilfe bei Bedarf und eine neue Aufgabe zum selbstständigen Ausprobieren. Passe Form, Umfang und Sprache der Idee an.',
+      digital: null
+    }
+  };
+
+  const htmlOutput = 'Liefere eine vollständige, auch am Handy und per Tastatur bedienbare HTML-Einzeldatei mit eingebettetem CSS und JavaScript. Sie soll offline funktionieren, ohne externe Dienste, Anmeldung oder Datenspeicherung. Wenn dein Chat keine Datei bereitstellen kann, gib den vollständigen Code in einem einzigen HTML-Codeblock aus (als .html speicherbar).';
+  const printOutput = 'Liefere die fertige Druckvorlage, wenn möglich als bearbeitbare Word- oder ODT-Datei. Wenn keine Datei möglich ist, gib das gesamte Material mit Überschriften direkt im Chat aus, sodass ich es nach Word oder LibreOffice kopieren kann.';
+  const clean = value => String(value || '').trim();
+
+  function buildPrompt(options = {}) {
+    const key = Object.hasOwn(formats, options.format) ? options.format : 'quiz';
+    const format = formats[key], klasse = clean(options.klasse), ziel = clean(options.ziel), idee = clean(options.idee);
+    const defaultPrimary = key === 'hilfen';
+    const group = klasse || (ziel ? 'eine zum Lernziel passende Lernstufe (nenne deine Annahme)' : defaultPrimary ? 'Klasse 3' : 'Klasse 6');
+    const goal = ziel || (klasse
+      ? 'Schlage eine für diese Lernstufe passende mathematische Basiskompetenz und ein beobachtbares Lernziel vor. Verwende sie für das Material.'
+      : defaultPrimary ? 'Das Kind zeigt beim Subtrahieren mit Zehnerübergang, warum es einen Zehner gegen zehn Einer tauschen darf.'
+        : 'Das Kind erklärt an einem Bruchstreifen, warum ½ und 3/6 gleich viel sind.');
+    const task = key === 'eigen'
+      ? (idee ? 'Meine Formatidee: ' + idee + '. ' : 'Wenn ich noch keine Formatidee genannt habe, frage kurz danach, bevor du das Material erstellst. ') + format.task
+      : format.task;
+    return [
+      'Erstelle für ' + group + ' ' + format.name + '.\nLernziel: ' + goal,
+      task,
+      'Das Kind denkt und handelt zuerst selbst. Hilfe und Lösung kommen erst nach dem eigenen Versuch. Ergänze eine kurze Transferaufgabe ohne Hilfe. Halte Aufgaben für Kinder und Lösungen bzw. Beobachtungshinweise für die Lehrkraft getrennt. Verwende ausschließlich fiktive Beispiele. Kontrolliere alle Rechnungen und die Passung der Darstellungen zum Lernziel.',
+      format.digital === null ? 'Wenn meine Idee digital ist: ' + htmlOutput + '\nWenn sie für Papier gedacht ist: ' + printOutput : format.digital ? htmlOutput : printOutput
+    ].join('\n\n');
+  }
+
+  function initialise(doc) {
+    const byId = id => doc.getElementById(id);
+    const format = byId('bauFormat'), grade = byId('bauKlasse'), goal = byId('bauZiel'), idea = byId('bauIdee');
+    const prompt = byId('bauPrompt'), status = byId('bauStatus'), reset = byId('bauUebernehmen');
+    const inputs = () => ({format: format.value, klasse: grade.value, ziel: goal.value, idee: idea.value});
+    let generated = buildPrompt(inputs());
+    prompt.value = generated;
+    byId('bauAngaben').hidden = false;
+    byId('bauAktionen').hidden = false;
+
+    function update(force = false) {
+      byId('bauIdeeFeld').hidden = format.value !== 'eigen';
+      const next = buildPrompt(inputs());
+      if (!force && prompt.value !== generated) {
+        reset.hidden = false;
+        status.textContent = 'Ihr eigener Prompt bleibt erhalten. Wenn Sie die geänderten Angaben übernehmen möchten, wählen Sie „Prompt aus Angaben neu erstellen“.';
+        return;
+      }
+      generated = next;
+      prompt.value = generated;
+      reset.hidden = true;
+      status.textContent = force ? 'Prompt aus den aktuellen Angaben neu erstellt.' : '';
+    }
+    format.addEventListener('change', () => update());
+    for (const input of [grade, goal, idea]) input.addEventListener('input', () => update());
+    prompt.addEventListener('input', () => {
+      reset.hidden = prompt.value === generated && buildPrompt(inputs()) === generated;
+      status.textContent = '';
+    });
+    reset.addEventListener('click', () => update(true));
+    byId('bauKopieren').addEventListener('click', () => window.Workshop.copy(prompt, status));
+    const steps = byId('stufenhilfe');
+    function openSteps() { if (window.location.hash === '#stufenhilfe') steps.open = true; }
+    doc.querySelector('a[href="#stufenhilfe"]').addEventListener('click', () => { steps.open = true; });
+    window.addEventListener('hashchange', openSteps);
+    openSteps();
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = {buildPrompt};
+  if (typeof document !== 'undefined') initialise(document);
+})();

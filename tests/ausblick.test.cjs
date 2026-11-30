@@ -1,0 +1,128 @@
+'use strict';
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {readFileSync} = require('node:fs');
+const {resolve} = require('node:path');
+const vm = require('node:vm');
+
+const dir = resolve(__dirname, '..', 'workshop');
+const read = name => readFileSync(resolve(dir, name), 'utf8');
+const page = read('ausblick.html');
+
+// Scan only what a first-time visitor can see, including summaries but not
+// the instructions hidden inside their closed details elements.
+function visibleMarkup(html) {
+  const details = [];
+  let result = '';
+  for (const part of html.split(/(<[^>]*>)/g)) {
+    if (/^<details\b/i.test(part)) details.push({open:/\sopen(?:[\s=>])/i.test(part),summary:false});
+    if (/^<summary\b/i.test(part) && details.length) details.at(-1).summary = true;
+    if (details.every(node => node.open || node.summary)) result += part;
+    if (/^<\/summary>/i.test(part) && details.length) details.at(-1).summary = false;
+    if (/^<\/details>/i.test(part)) details.pop();
+  }
+  return result;
+}
+
+// Run the delivered page scripts in source order, with only the form and
+// clipboard surfaces they actually use. No network or browser dependency.
+function mount({denyClipboard=false,legacyCopy=false,hash=''}={}) {
+  const nodes = new Map(), copied=[];
+  let selected=null;
+  for (const [,tag,attrs] of page.matchAll(/<(\w+)\b([^>]*\bid="[^"]+"[^>]*)>/g)) {
+    const id = attrs.match(/\bid="([^"]+)"/)[1], handlers = new Map();
+    const node = {id,hidden:/\shidden\b/.test(attrs),value:attrs.match(/\bvalue="([^"]*)"/)?.[1]||'',textContent:'',
+      addEventListener(evt,fn){(handlers.get(evt) || handlers.set(evt,[]).get(evt)).push(fn);},
+      async fire(evt){for(const fn of handlers.get(evt)||[]) await fn({target:this,preventDefault(){}});},
+      focus(){}, select(){selected=this;},
+      set innerHTML(_){assert.fail('Formulardaten müssen als Text verarbeitet werden.');}
+    };
+    if (tag==='textarea'||tag==='select') {
+      const inside=page.match(new RegExp('<'+tag+'\\b[^>]*\\bid="'+id+'"[^>]*>([\\s\\S]*?)</'+tag+'>','i'))[1];
+      if (tag==='textarea') node.value=inside;
+      else {
+        node.options=[...inside.matchAll(/<option\b([^>]*)>([^<]*)<\/option>/gi)].map(([,a,label])=>({
+          value:a.match(/\bvalue="([^"]*)"/)?.[1]||label,selected:/\sselected\b/.test(a)}));
+        node.value=(node.options.find(o=>o.selected)||node.options[0]).value;
+      }
+    }
+    nodes.set(id,node);
+  }
+  const el=id=>{assert.ok(nodes.has(id),'Fehlendes Formularelement: '+id);return nodes.get(id);};
+  const navigator={clipboard:{async writeText(text){if(denyClipboard)throw Error('not allowed');copied.push(text);}}};
+  let openLink;
+  const document={getElementById:el,querySelector(selector){
+    assert.equal(selector,'a[href="#stufenhilfe"]');
+    assert.ok(page.includes('href="#stufenhilfe"'));
+    return {addEventListener(name,fn){assert.equal(name,'click');openLink=fn;}};
+  },execCommand(action){assert.equal(action,'copy');if(!legacyCopy)return false;copied.push(selected.value);return true;}};
+  const context={document,navigator,location:{hash},addEventListener(){}};
+  context.window=context;
+  for(const [,src] of page.matchAll(/<script\b[^>]*\bsrc="([\w.-]+)"[^>]*>/g)) {
+    vm.runInNewContext(read(src),context,{filename:src});
+  }
+  const set=async(id,value,evt='input')=>{el(id).value=value;await el(id).fire(evt);};
+  return {el,set,copied,selected:()=>selected,clickExample:()=>openLink()};
+}
+
+test('Praxis 3 zeigt fertige Formate und den eigenen Prompt schon beim ersten Aufruf',()=>{
+  const visible=visibleMarkup(page);
+  for(const dest of ['../lernstand-brueche.html#skill-wertgleich','../mathe-varianten.html#quiz','../mathe-varianten.html#comic']) {
+    assert.ok(visible.includes('href="'+dest+'"'),'Beispiel braucht einen sichtbaren Direktlink: '+dest);
+    const [file,anchor]=dest.split('#');
+    assert.ok(read(file).includes('id="'+anchor+'"'),'Beispielziel vorhanden: '+anchor);
+  }
+  assert.match(visible,/Stufenhilfe|gestufte Hilfe|Hinweis.{0,12}Bedarf/i);
+  assert.match(visible,/<textarea\b[^>]*id="bauPrompt"/);
+  assert.doesNotMatch(visible.match(/<textarea\b[^>]*id="bauPrompt"[^>]*>/)[0],/\b(?:readonly|hidden|disabled)\b/);
+  assert.doesNotMatch(visible,/Sichern Sie es zuerst|eine.{0,28}der folgenden Möglichkeiten/i);
+  const {el,clickExample}=mount();
+  assert.equal(el('bauAngaben').hidden,false);assert.equal(el('bauAktionen').hidden,false);
+  assert.match(el('bauPrompt').value,/\S.{90}/s);
+  clickExample();assert.equal(el('stufenhilfe').open,true);
+  assert.equal(mount({hash:'#stufenhilfe'}).el('stufenhilfe').open,true);
+});
+
+test('Jedes angebotene Format liefert eine eigene Anleitung und behandelt das Lernziel konkret',async()=>{
+  const {el,set}=mount();
+  const formats={quiz:/Quiz/i,hilfen:/Stufen|Hinweis|gestuft/i,selbst:/Selbst|Ich kann/i,comic:/Comic/i,eigen:/Lerntandem/};
+  const goal='Am Punktefeld erklären, warum vier Sechsergruppen 24 ergeben.';
+  await set('bauKlasse','Klasse 3b');await set('bauZiel',goal);
+  const texts = new Set();
+  for(const [format,criterion] of Object.entries(formats)) {
+    assert.ok(el('bauFormat').options.some(opt=>opt.value===format),format);
+    await set('bauFormat',format,'change');
+    assert.equal(el('bauIdeeFeld').hidden,format!=='eigen');
+    if(format==='eigen')await set('bauIdee','Lerntandem <em>am Punktefeld</em>');
+    const text=el('bauPrompt').value;
+    assert.match(text,criterion,format);assert.ok(text.includes('Klasse 3b'));assert.ok(text.includes(goal));
+    assert.doesNotMatch(text,/undefined|\[object Object\]/);
+    if(format==='eigen')assert.ok(text.includes('Lerntandem <em>am Punktefeld</em>'));
+    if(['quiz','selbst','eigen'].includes(format)) {assert.match(text,/HTML/i);assert.match(text,/Chat|Code/i);}
+    if(['hilfen','comic','eigen'].includes(format)) {assert.match(text,/Word|ODT/i);assert.match(text,/Chat/i);}
+    texts.add(text);
+  }
+  assert.equal(texts.size,Object.keys(formats).length);
+});
+
+test('Die eigene Fassung bleibt bis zum bewussten Neuerstellen erhalten und wird wörtlich kopiert',async()=>{
+  const {el,set,copied}=mount();
+  const own='Mein Entwurf: 3 < 5. Behalte <em>mein Beispiel</em> als Text bei.\nZweiter Schritt.';
+  await set('bauPrompt',own);
+  await set('bauZiel','Auf dem Zahlenstrahl ordnen.');
+  assert.equal(el('bauPrompt').value,own);
+  await el('bauKopieren').fire('click');assert.deepEqual(copied,[own]);
+  await el('bauUebernehmen').fire('click');
+  assert.notEqual(el('bauPrompt').value,own);assert.match(el('bauPrompt').value,/Zahlenstrahl/);
+});
+
+test('Ohne Clipboard-Berechtigung bleibt der eigene Prompt kopierbar, auch von Hand',async()=>{
+  for (const legacyCopy of [true,false]) {
+    const {el,set,selected,copied}=mount({denyClipboard:true,legacyCopy});
+    const own='Mein druckfertiger Auftrag mit selbst gewählter Hilfe.';
+    await set('bauPrompt',own);await el('bauKopieren').fire('click');
+    assert.equal(selected(),el('bauPrompt'));
+    assert.deepEqual(copied,legacyCopy?[own]:[]);
+    assert.match(el('bauStatus').textContent,legacyCopy?/kopiert/i:/markiert|Strg\+C|⌘C/);
+  }
+});
