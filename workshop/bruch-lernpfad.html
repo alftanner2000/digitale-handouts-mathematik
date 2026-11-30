@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gleich viel? · Bruchstreifen-Lernpfad</title>
+<style>
+:root{color-scheme:light;font:100%/1.55 system-ui,sans-serif;color:#17343b;background:#f3f8f7;--teal:#075f60;--line:#c7d8d5}
+*{box-sizing:border-box}body{margin:0}main{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,2.5rem) 1rem 3rem}
+header{padding:.5rem 0 1.1rem}.kicker{font-size:.88rem;letter-spacing:.045em;font-weight:750;color:var(--teal);margin:0}
+h1,h2,h3{line-height:1.18;letter-spacing:-.025em}h1{font-size:clamp(2.4rem,7vw,4rem);margin:.25rem 0}h2{font-size:clamp(1.35rem,4vw,1.8rem);margin:.45rem 0 .65rem}h3{margin:1rem 0 .5rem}
+p{margin:.55rem 0}section,details.lehr{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3vw,1.7rem);margin-bottom:1rem}
+.wahl,.aktionen{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.85rem 0}
+button,input{font:inherit}button{border-radius:.55rem;min-height:2.8rem;padding:.5rem .95rem;border:1px solid #728c89;background:white;color:#164e50;font-weight:650;cursor:pointer}
+button:hover{background:#e5f3f0}.wahl button{font-size:1.15rem}.wahl button[aria-pressed=true]{background:#09595b;color:white;border-color:#09595b}
+button.stark{background:#07595a;color:white}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible,h2:focus{outline:3px solid #a84912;outline-offset:3px}
+.hinweis{background:#eff7f5;border-left:4px solid #277c77;padding:.7rem .85rem;margin:.7rem 0}.hinweis:empty{display:none}
+.streifen{display:flex;width:100%;height:2rem;border:2px solid #24464c;border-radius:.2rem;overflow:hidden;background:white}
+.streifen span{flex:1 1 0;min-width:0}.streifen span+span{border-left:2px solid #24464c}.streifen .farbe{background:#83c9c0}
+.streifen.unten .farbe{background:repeating-linear-gradient(135deg,#a5d8cf 0 6px,#6ab5aa 6px 9px)}
+.streifentext{font-size:.96rem;margin:.8rem 0 .25rem}.labor{border:none;padding:0;margin:.8rem 0}
+.klein{font-size:.94rem;color:#415f60}summary{cursor:pointer;font-weight:700;color:#07565a;padding:.45rem 0}
+input{width:4em;max-width:100%;border:1px solid #648481;border-radius:.45rem;padding:.45rem .65rem;font-size:1.1rem}
+[hidden]{display:none!important}.fuss{color:#456364;font-size:.9rem}
+@media(max-width:28rem){.wahl button,.aktionen button{flex-grow:1}}
+</style></head>
+<body><main>
+<header><p class="kicker">Mathelabor · Klasse 5–6</p><h1>Gleich viel?</h1>
+<p>Mehr Teile müssen nicht mehr Schokolade bedeuten. Finde heraus, wann zwei Brüche denselben Anteil beschreiben.</p></header>
+<section aria-labelledby="start"><p class="kicker">1 · Vermuten</p><h2 id="start">Welcher Bruch ist genauso groß wie ⅔?</h2>
+<p>Eine Tafel ist in drei gleich große Stücke geteilt. Zwei Stücke sind markiert. Du teilst dieselbe Tafel jetzt in sechs gleich große Stücke. Welche Antwort passt? Überlege zuerst selbst.</p>
+<div class="wahl" role="group" aria-label="Antwort wählen" id="wahl">
+<button type="button" data-wahl="2" aria-pressed="false">2/6</button>
+<button type="button" data-wahl="4" aria-pressed="false">4/6</button>
+<button type="button" data-wahl="5" aria-pressed="false">5/6</button>
+<button type="button" data-wahl="offen" aria-pressed="false">Noch keine Idee</button></div>
+<p class="hinweis" id="reaktion" role="status"></p>
+<div class="aktionen"><button type="button" id="laborKnopf" aria-controls="labor" aria-expanded="false">Mit Streifen ausprobieren</button>
+<button type="button" id="weiter" class="stark" hidden>Neue Aufgabe ohne Streifen</button></div>
+<noscript><p>Auf Papier geht es auch: Zeichne zwei gleich lange Streifen. Färbe oben zwei von drei Teilen; finde unten die passende Anzahl Sechstel. Probiere danach: Wie viele Zwölftel sind so viel wie drei Viertel?</p></noscript>
+</section>
+<section id="labor" aria-labelledby="labortitel" hidden><p class="kicker">2 · Am Bild prüfen</p>
+<h2 id="labortitel" tabindex="-1">Triff dieselbe Länge</h2>
+<p>Beide Streifen sind gleich lang und stehen für dasselbe Ganze. Verändere den unteren Streifen, bis beide Markierungen an derselben Stelle enden.</p>
+<p class="streifentext">Oben: <strong>2 von 3</strong> gleich großen Teilen markiert</p>
+<div class="streifen" aria-hidden="true"><span class="farbe"></span><span class="farbe"></span><span></span></div>
+<p class="streifentext" aria-live="polite" aria-atomic="true">Unten: <strong id="anzahl">0 von 6</strong> gleich großen Teilen markiert</p>
+<div class="streifen unten" id="streifen" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="aktionen"><button id="weniger" type="button" aria-label="Ein Sechstel weniger">− ein Stück</button><button id="mehr" type="button" aria-label="Ein Sechstel mehr">+ ein Stück</button><button id="pruefen" class="stark" type="button">Längen vergleichen</button></div>
+<p class="hinweis" id="vergleich" role="status"></p>
+<details class="labor" id="tipp"><summary>Kleiner Tipp</summary><p>Schau nur auf das erste Drittel oben. Wie viele der kleinen Felder passen genau darunter? Und wie viele unter beide markierten Drittel?</p></details>
+<button type="button" id="weiterLabor" hidden>Neue Aufgabe ohne Streifen</button></section>
+<section id="transfer" aria-labelledby="neuetitel" hidden><p class="kicker">3 · Selbst anwenden</p>
+<h2 id="neuetitel" tabindex="-1">Drei Viertel – jetzt in Zwölfteln</h2>
+<p>Du hast ¾ einer Tafel. Jedes Viertel wird in drei gleich große Stücke geteilt. Wie viele der zwölf Stücke gehören dir? Erkläre, warum dein Anteil gleich bleibt.</p>
+<form id="antwort"><label for="zaehler">Ich habe <input id="zaehler" type="text" inputmode="numeric" maxlength="3" autocomplete="off"> von 12 Stücken.</label>
+<div class="aktionen"><button class="stark" type="submit">Antwort prüfen</button></div></form>
+<p class="hinweis" role="status" id="transferFeedback"></p>
+</section>
+<details class="lehr"><summary>Für die Lehrkraft: Worauf kann ich achten?</summary>
+<p><strong>Lernziel:</strong> Das Kind erklärt, dass beim feineren Unterteilen eines festen Ganzen Anzahl und Größe der Teile wechseln, der markierte Anteil aber gleich bleibt.</p>
+<p><strong>Im Gespräch:</strong> „Zeig mir oben ein Drittel und unten genau dieselbe Länge. Was hat sich beim Teilen verändert, was nicht?“ Bei 2/6 kann der Zähler einfach beibehalten worden sein; bei 5/6 könnte zu beiden Zahlen drei addiert worden sein. Eine Auswahl beweist keinen dieser Denkwege.</p>
+<p><strong>Unabhängige Aufgabe:</strong> ¾ = 9/12. Aussagekräftiger als die 9 ist eine Erklärung wie „Jedes meiner drei Viertel besteht jetzt aus drei kleineren Stücken; weggenommen wurde nichts.“ Freie Begründungen werden nicht automatisch bewertet.</p>
+</details>
+<p class="fuss">Offline nutzbar. Die Seite speichert keine Antworten und sendet keine Daten.</p>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const reaktionen={
+  '2':'Du hast die Anzahl der markierten Stücke beibehalten. Ist ein Sechstel genauso groß wie ein Drittel? Vergleiche die beiden Längen.',
+  '4':'Vier Sechstel passen. Warum gehören zu jedem markierten Drittel genau zwei Sechstel? Erkläre es mit eigenen Worten. Du kannst das Bild nutzen oder die neue Aufgabe versuchen.',
+  '5':'Du hast 5/6 gewählt. Vergleiche am Bild: Enden fünf Sechstel dort, wo die zwei Drittel enden? Wenn nicht, verändere den unteren Streifen.',
+  'offen':'Beginne mit einem Drittel: Wie viele Sechstel bedecken genau diese Länge? Probiere es am Streifen aus.'
+};
+let markiert=0, gewaehlt=null;
+function streifenZeigen(wert){
+  markiert=Math.max(0,Math.min(6,wert));
+  Array.from(el('streifen').children).forEach((feld,i)=>feld.classList.toggle('farbe',i<markiert));
+  el('anzahl').textContent=markiert+' von 6';
+  el('weniger').disabled=markiert===0;el('mehr').disabled=markiert===6;
+  el('vergleich').textContent='';el('weiterLabor').hidden=true;
+}
+function vergleichstext(n){return n===4?'Die Markierungen sind gleich lang. Erkläre: Was hat sich verändert und was ist gleich geblieben?':n<4?'Die untere Markierung ist kürzer. Wie kannst du die fehlende Länge mit Sechsteln auffüllen?':'Die untere Markierung ist länger. Was passiert, wenn du ein Sechstel zurücknimmst?';}
+function transfertext(v){
+  if(!/^\d{1,2}$/.test(v)||Number(v)>12)return 'Trage eine ganze Stückzahl von 0 bis 12 ein.';
+  const n=Number(v);
+  if(n===9)return 'Ja, 9/12. Begründe ohne „Das ist die Regel“: Wie viele neue Stücke stecken in einem deiner Viertel? Warum ist dein Anteil nicht größer geworden?';
+  if(n===3)return 'Drei zählte vorher die Viertel. Was zählt ein Stück jetzt? Erkläre das an einem Viertel und versuche es noch einmal.';
+  if(n===12)return 'Zwölf sind die Stücke der ganzen Tafel. Dir gehören aber drei der vier Viertel. Überlege noch einmal.';
+  return 'Das passt noch nicht. Überlege, wie viele neue Stücke zu jedem deiner drei Viertel gehören, und versuche es noch einmal.';
+}
+document.querySelectorAll('[data-wahl]').forEach(b=>b.addEventListener('click',()=>{
+  gewaehlt=b.dataset.wahl;
+  document.querySelectorAll('[data-wahl]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  el('reaktion').textContent=reaktionen[gewaehlt];el('weiter').hidden=gewaehlt!=='4';
+  streifenZeigen(gewaehlt==='offen'?0:Number(gewaehlt));
+}));
+el('laborKnopf').addEventListener('click',()=>{
+  const zeigen=el('labor').hidden;el('labor').hidden=!zeigen;
+  el('laborKnopf').setAttribute('aria-expanded',String(zeigen));el('laborKnopf').textContent=zeigen?'Streifen ausblenden':'Mit Streifen ausprobieren';
+  if(zeigen)el('labortitel').focus();
+});
+el('weniger').addEventListener('click',()=>streifenZeigen(markiert-1));el('mehr').addEventListener('click',()=>streifenZeigen(markiert+1));
+el('pruefen').addEventListener('click',()=>{el('vergleich').textContent=vergleichstext(markiert);el('weiterLabor').hidden=markiert!==4;});
+function zumTransfer(){el('transfer').hidden=false;el('neuetitel').focus();}
+el('weiter').addEventListener('click',zumTransfer);el('weiterLabor').addEventListener('click',zumTransfer);
+el('antwort').addEventListener('submit',e=>{e.preventDefault();el('transferFeedback').textContent=transfertext(el('zaehler').value.trim());});
+streifenZeigen(0);
+</script></body></html>

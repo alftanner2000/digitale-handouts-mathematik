@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ein Mathequiz, eine Stufenhilfe, einen Selbsteinschätzungsbogen oder einen Comic ausprobieren und mit einem eigenen KI-Prompt für die eigene Klasse bauen.">
+  <meta name="description" content="Fertige Mathematerialien ausprobieren und mit KI nachbauen: vom Quiz bis zum verzweigten Bruch-Lernpfad und zum druckbaren Stationenpaket.">
   <title>Praxis 3: Digitale Lernhilfen · Mathematische Basiskompetenzen</title>
   <link rel="stylesheet" href="workshop.css">
 </head>
@@ -29,6 +29,25 @@
           <li><a href="../mathe-varianten.html#quiz"><strong>Quiz: Brüche addieren</strong></a> – Das Kind wählt eine Antwort, liest den passenden Hinweis und prüft seinen Denkweg.</li>
           <li><a href="../mathe-varianten.html#comic"><strong>Comic: Warum braucht man gleich große Teile?</strong></a> – Das Kind verfolgt die Erklärung am Bruchstreifen und löst danach eine Aufgabe ohne Bild.</li>
         </ul>
+        <details id="groessere-produkte">
+          <summary>Für leistungsfähigere Modelle: Bruch-Lernpfad und Stationenpaket</summary>
+          <p>Beide Workshop-Beispiele sind fertig: Zum Öffnen, Speichern und Ausprobieren brauchen Sie kein Abo. Beim <em>Selbstbauen</em> muss die KI mehrere Teile aufeinander abstimmen. Dafür können Sie ein leistungsfähigeres Modell nutzen, etwa aus einem vorhandenen Bezahlzugang. Es sind keine Vergleichsergebnisse eines bestimmten Anbieters.</p>
+          <div class="produkt-paar">
+            <article>
+              <p class="eyebrow">Klasse 5/6 · interaktiv</p><h3>Ein Lernpfad mit Bruchstreifen</h3>
+              <p>Ein Kind vergleicht Brüche am Streifen. Seine Antwort bestimmt den nächsten Hinweis. Probieren Sie erst einen Irrweg und dann die Transferaufgabe: Helfen die Streifen beim Begründen?</p>
+              <p><a href="bruch-lernpfad.html"><strong>Lernpfad ausprobieren</strong></a> · <a href="bruch-lernpfad.html" download>Offline speichern</a></p>
+              <a class="secondary" id="bauLernpfad" href="#selbst-bauen" hidden>Bau-Prompt für den Lernpfad</a>
+            </article>
+            <article>
+              <p class="eyebrow">Klasse 3 · zum Ausdrucken</p><h3>Drei Stationen zum Zehnertausch</h3>
+              <p>Die Kinder legen, zeichnen und erklären denselben Tausch. Drucken Sie die Stationen ohne Lösungen; für die Lehrkraft gibt es einen eigenen Teil mit Beobachtungshinweisen und Rückfragen.</p>
+              <p><a href="stellenwert-stationen.html"><strong>Stationen ansehen und drucken</strong></a> · <a href="stellenwert-stationen.html" download>Offline speichern</a></p>
+              <a class="secondary" id="bauStationen" href="#selbst-bauen" hidden>Bau-Prompt für das Stationenpaket</a>
+            </article>
+          </div>
+          <p><strong>Mit einem Gratis-Chat nachbauen?</strong> Beginnen Sie mit einem Lernweg oder einer Station, prüfen Sie diese selbst und lassen Sie die KI erst danach die übrigen ergänzen.</p>
+        </details>
         <details id="stufenhilfe">
           <summary>Stufenhilfe ausprobieren: 52 − 28</summary>
           <p><strong>Aufgabe für das Kind:</strong> Lege 52 mit Zehnerstangen und Einerwürfeln. Nimm 28 weg. Wie kannst du anfangen, wenn nur zwei Einer daliegen?</p>
@@ -66,6 +85,10 @@
             <option value="hilfen">Karte mit gestuften Hilfen</option>
             <option value="selbst">Selbsteinschätzungsbogen mit Lernprompt</option>
             <option value="comic">Mathecomic mit Anschlussaufgabe</option>
+            <optgroup label="Umfangreichere Produkte">
+              <option value="lernpfad">Interaktiver Lernpfad mit mehreren Antwortwegen</option>
+              <option value="stationen">Druckbares Paket mit drei Stationen und Lehrkraftteil</option>
+            </optgroup>
             <option value="eigen">Eigenes Format</option>
           </select>
           <div id="bauIdeeFeld" hidden><label for="bauIdee">Ihre Formatidee</label>

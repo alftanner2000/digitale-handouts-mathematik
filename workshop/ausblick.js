@@ -22,6 +22,16 @@
       task: 'Entwirf eine druckbare Comicvorlage mit drei Bildern. Beschreibe je Bild knapp das zu Zeichnende und gib die fertigen Sprechblasen in kindgerechter Sprache an. Zeige einen nachvollziehbaren Denkweg; lass im letzten Bild etwas offen, das das Kind selbst erklärt. Ergänze eine neue Aufgabe ohne Comic. Eine bearbeitbare Textvorlage genügt; ein Bildgenerator ist nicht nötig.',
       digital: false
     },
+    lernpfad: {
+      name: 'einen interaktiven Lernpfad mit verknüpften Darstellungen',
+      task: 'Beginne mit einer Entscheidungsaufgabe, bei der das Kind seinen Denkweg erklären kann. Verzweige je nach konkreter Antwort: Bei einer unpassenden Antwort biete eine gezielte Rückfrage, eine veränderbare Darstellung und danach einen erneuten Versuch. Bei einer passenden Antwort frage nach einer Begründung und leite zur neuen Aufgabe. Bei „unsicher“ gib einen niedrigschwelligen Einstieg. Deute keinen Klick als gesicherte Diagnose. Wenn es um Brüche geht, verwende gleich lange Ganze, gleich große Teile innerhalb eines Streifens und beschrifte die Bruchwerte. Schließe mit Transfer ohne Hilfe und einem vom Kinderteil getrennten Lösungsteil ab. Spiele vor der Ausgabe jeden Pfad einschließlich Wiederholen und Neustart durch.',
+      digital: true
+    },
+    stationen: {
+      name: 'ein druckfertiges Paket mit drei aufeinander abgestimmten Lernstationen',
+      task: 'Alle drei Stationen fördern dieselbe Verstehensgrundlage: erst mit Material handeln, dann eine Darstellung lesen oder zeichnen, schließlich eine Aussage begründen und auf eine neue Aufgabe übertragen. Schreibe je Station einen Kinderauftrag, einen optionalen Hinweis und lasse Platz für die Bearbeitung. Gib der Lehrkraft auf getrennten Seiten die Lösungen, beobachtbare Hinweise und passende Wenn-dann-Rückfragen, ohne einem einzelnen Fehler eine feste Ursache zuzuschreiben. Prüfe Zahlenwerte, Bilder und Lösungen gegeneinander. Kinderseiten müssen auch beim Drucken frei von Lösungen bleiben.',
+      digital: false
+    },
     eigen: {
       name: 'ein eigenes Unterrichtsformat',
       task: 'Setze meine Formatidee als unmittelbar nutzbares Material um. Formuliere die Aufgabe für das Kind, eine Hilfe bei Bedarf und eine neue Aufgabe zum selbstständigen Ausprobieren. Passe Form, Umfang und Sprache der Idee an.',
@@ -36,21 +46,28 @@
   function buildPrompt(options = {}) {
     const key = Object.hasOwn(formats, options.format) ? options.format : 'quiz';
     const format = formats[key], klasse = clean(options.klasse), ziel = clean(options.ziel), idee = clean(options.idee);
-    const defaultPrimary = key === 'hilfen';
+    const defaultPrimary = key === 'hilfen' || key === 'stationen';
     const group = klasse || (ziel ? 'eine zum Lernziel passende Lernstufe (nenne deine Annahme)' : defaultPrimary ? 'Klasse 3' : 'Klasse 6');
     const goal = ziel || (klasse
       ? 'Schlage eine für diese Lernstufe passende mathematische Basiskompetenz und ein beobachtbares Lernziel vor. Verwende sie für das Material.'
-      : defaultPrimary ? 'Das Kind zeigt beim Subtrahieren mit Zehnerübergang, warum es einen Zehner gegen zehn Einer tauschen darf.'
+      : key === 'lernpfad' ? 'Das Kind erkennt, ob Brüche bei gleich großen Ganzen denselben Anteil bezeichnen, und begründet dies an gleich langen Streifen.'
+        : defaultPrimary ? 'Das Kind zeigt beim Subtrahieren mit Zehnerübergang, warum es einen Zehner gegen zehn Einer tauschen darf.'
         : 'Das Kind erklärt an einem Bruchstreifen, warum ½ und 3/6 gleich viel sind.');
     const task = key === 'eigen'
       ? (idee ? 'Meine Formatidee: ' + idee + '. ' : 'Wenn ich noch keine Formatidee genannt habe, frage kurz danach, bevor du das Material erstellst. ') + format.task
       : format.task;
+    const sample = !klasse && !ziel ? ({
+      lernpfad: 'Konkreter Musterfall: Stelle ⅔, 2/6, 4/6 und 5/6 gegenüber und biete auch „Noch keine Idee“ an. Das Kind soll die Anzahl markierter Sechstel verändern können. Transfer: ¾ in Zwölfteln ausdrücken und begründen.',
+      stationen: 'Konkreter Musterfall im Zahlenraum bis 100: 52 auf zwei Arten legen; 43 − 18 zeichnen; 64 − 27 mit 64 − 23 vergleichen. Transfer: 71 − 36 ohne Hilfe. Nutze Zehnerstangen und Einerwürfel oder Skizzen.'
+    }[key] || '') : '';
     return [
       'Erstelle für ' + group + ' ' + format.name + '.\nLernziel: ' + goal,
       task,
+      sample,
       'Das Kind denkt und handelt zuerst selbst. Hilfe und Lösung kommen erst nach dem eigenen Versuch. Ergänze eine kurze Transferaufgabe ohne Hilfe. Halte Aufgaben für Kinder und Lösungen bzw. Beobachtungshinweise für die Lehrkraft getrennt. Verwende ausschließlich fiktive Beispiele. Kontrolliere alle Rechnungen und die Passung der Darstellungen zum Lernziel.',
-      format.digital === null ? 'Wenn meine Idee digital ist: ' + htmlOutput + '\nWenn sie für Papier gedacht ist: ' + printOutput : format.digital ? htmlOutput : printOutput
-    ].join('\n\n');
+      key === 'stationen' ? 'Liefere eine vollständige eigenständige HTML-Druckvorlage mit einer Kinder-Druckansicht und einer getrennten Lehrkraft-Druckansicht, ohne externe Dateien oder Datenspeicherung. Wenn du keine Datei anhängen kannst, gib den vollständigen HTML-Code in einem Codeblock aus. Falls nur Text möglich ist, trenne die Seiten klar zum Kopieren in Word oder LibreOffice.'
+        : format.digital === null ? 'Wenn meine Idee digital ist: ' + htmlOutput + '\nWenn sie für Papier gedacht ist: ' + printOutput : format.digital ? htmlOutput : printOutput
+    ].filter(Boolean).join('\n\n');
   }
 
   function initialise(doc) {
@@ -83,9 +100,17 @@
       status.textContent = '';
     });
     reset.addEventListener('click', () => update(true));
+    for (const [id, key] of [['bauLernpfad','lernpfad'],['bauStationen','stationen']]) {
+      const link=byId(id);
+      link.hidden=false;
+      link.addEventListener('click', () => { format.value=key; update(); });
+    }
     byId('bauKopieren').addEventListener('click', () => window.Workshop.copy(prompt, status));
     const steps = byId('stufenhilfe');
-    function openSteps() { if (window.location.hash === '#stufenhilfe') steps.open = true; }
+    function openSteps() {
+      if (window.location.hash === '#stufenhilfe') steps.open = true;
+      if (window.location.hash === '#groessere-produkte') byId('groessere-produkte').open = true;
+    }
     doc.querySelector('a[href="#stufenhilfe"]').addEventListener('click', () => { steps.open = true; });
     window.addEventListener('hashchange', openSteps);
     openSteps();

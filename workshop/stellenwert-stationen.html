@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tauschen, ohne den Wert zu ändern · Drei Mathe-Stationen</title>
+  <style>
+    :root{font:100%/1.55 system-ui,sans-serif;color:#173847;background:#f3f7f7;--deep:#075857;--line:#a5bfbe;--paper:#fff}
+    *{box-sizing:border-box}body{margin:0}main,.wahl{width:min(54rem,calc(100% - 2rem));margin-inline:auto}main{padding-bottom:2rem}header{background:#103c44;color:white;padding:2rem max(1rem,calc((100vw - 54rem)/2))}
+    header p{max-width:66ch}h1,h2,h3{line-height:1.18;text-wrap:balance}h1{margin:.45rem 0;font-size:clamp(2rem,5.8vw,3.5rem);letter-spacing:-.045em}h2{font-size:1.65rem;margin:.2rem 0 .65rem}h3{font-size:1.18rem;margin:0 0 .4rem}.kicker{margin:0;font-size:.94rem;font-weight:700;letter-spacing:.04em}
+    a{color:var(--deep);text-underline-offset:.18em}.wahl{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;padding-block:1.25rem}.wahl label,button{border:1px solid var(--line);border-radius:.5rem;padding:.55rem .88rem;font:inherit;font-weight:650;cursor:pointer;background:white;color:#163f48}.wahl label{display:inline-flex;align-items:center;min-height:2.75rem}
+    .switch{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#kinder:checked~.wahl label[for=kinder],#lehrkraft:checked~.wahl label[for=lehrkraft]{background:var(--deep);color:white;border-color:var(--deep)}
+    #kinder:focus-visible~.wahl label[for=kinder],#lehrkraft:focus-visible~.wahl label[for=lehrkraft],:focus-visible{outline:3px solid #a45608;outline-offset:3px}
+    #kinder:checked~main .lehrblatt,#lehrkraft:checked~main .kinderblatt{display:none}
+    .toolbar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:0 0 1rem}.toolbar p{margin:0}.druck{background:#075857;color:#fff}.blattname{font-size:1.12rem;font-weight:700}
+    .karte{background:white;border:1px solid #c8dbda;border-radius:.8rem;padding:1.15rem 1.4rem;margin:.85rem 0}.marke{font-size:.9rem;color:var(--deep);font-weight:700;letter-spacing:.04em;margin:0 0 .35rem}.karte p{margin:.5rem 0}.hilfe{border-left:3px solid #ad7850;padding-left:.7rem;color:#394e55}.auftrag{font-weight:680}.zeilen{margin:.65rem 0 .2rem}.zeilen span{display:block;min-height:1.55rem;border-bottom:1px solid #aabdbf}.platz{border:1px dashed #89a2a2;min-height:3.85rem;border-radius:.4rem;margin:.65rem 0}
+    figure{margin:.75rem 0}.bild{display:block;max-width:100%;height:auto;width:22rem}.bild .stab,.bild .einer{fill:#d0e7e3;stroke:#174950;stroke-width:1.2}.bild .teilung{fill:none;stroke:#174950;stroke-width:1}.bild text{font:12px system-ui;fill:#15343d}figcaption{font-size:.94rem;color:#3e575e;margin-top:.25rem}
+    .rechnung{font-variant-numeric:tabular-nums;font-size:1.17rem;font-weight:650}.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:.65rem}.raster div{padding:.55rem .8rem;border:1px solid var(--line);border-radius:.4rem}
+    .lehrblatt .karte p{max-width:75ch}footer{margin:1rem 0}.sprung{position:absolute;left:.6rem;top:-8rem;background:white;padding:.6rem}.sprung:focus{top:.5rem}
+    @page{size:A4 portrait;margin:15mm}
+    @media print{
+      :root{font:11pt/1.35 system-ui,sans-serif;background:white;color:#152e35}body{background:white}.wahl,.toolbar,.sprung,header,footer,.nodruck{display:none!important}main{width:auto;margin:0;padding:0}.karte{box-shadow:none;border-color:#88999b;padding:4mm 5mm;margin:3mm 0;break-inside:avoid}.marke{font-size:9pt}.blattname{font-size:14pt;margin:0 0 3mm}.blattname::after{content:" · Mathematik · Klasse 3";font-weight:400;font-size:10pt}h2{font-size:17pt}h3{font-size:13pt}.bild{width:79mm}.zeilen span{height:8mm}.platz{min-height:19mm}.zweite-seite{break-before:page}.lehrblatt .karte{margin:2.5mm 0;padding:3mm 5mm}.lehrblatt p{margin:1.4mm 0}.lehrblatt h2{font-size:13pt}
+    }
+  </style>
+</head>
+<body>
+  <a class="sprung" href="#material">Zum Material</a>
+  <header><p class="kicker">Mathematik · Klasse 3 · Stellenwertverständnis</p><h1>Tauschen, ohne den Wert zu ändern</h1><p>Drei Stationen führen vom Legen übers Zeichnen zum Begründen. Das Material ist fertig zum Ausdrucken. Die Kinderkarten enthalten keine Lösungen.</p></header>
+  <input class="switch" type="radio" name="ansicht" id="kinder" checked><input class="switch" type="radio" name="ansicht" id="lehrkraft">
+  <div class="wahl"><label for="kinder">Kinderkarten</label><label for="lehrkraft">Lehrkraftblatt</label></div>
+  <main id="material">
+    <section class="kinderblatt" aria-label="Kinderkarten">
+      <div class="toolbar"><button class="druck" type="button" hidden>Kinderkarten drucken / als PDF sichern</button><p>Mit Stangen und Würfeln – oder mit Papier und Stift.</p></div>
+      <p class="blattname">Kinderkarten · Zehner tauschen</p>
+      <section class="karte"><p class="marke">Station 1 · Mit Material</p><h2>Wie kann 52 anders aussehen?</h2>
+        <figure><svg class="bild" role="img" aria-label="Links fünf Zehnerstangen, rechts zwei einzelne Einer." viewBox="0 0 270 81">
+          <defs><g id="stange"><rect class="stab" x="0" y="0" width="90" height="9"/><path class="teilung" d="M9 0v9m9-9v9m9-9v9m9-9v9m9-9v9m9-9v9m9-9v9m9-9v9m9-9v9"/></g></defs>
+          <g transform="translate(5 5)"><use href="#stange"/><use href="#stange" y="14"/><use href="#stange" y="28"/><use href="#stange" y="42"/><use href="#stange" y="56"/></g>
+          <rect class="einer" x="123" y="5" width="9" height="9"/><rect class="einer" x="137" y="5" width="9" height="9"/>
+        </svg><figcaption>Eine lange Stange ist ein Zehner. Ein kleines Kästchen ist ein Einer.</figcaption></figure>
+        <p><strong>Lege die 52 wie im Bild.</strong> Tausche genau eine Stange in einzelne Würfel. Wenn du kein Material hast, zeichne den Tausch.</p>
+        <p>Jetzt habe ich _____ Zehner und _____ Einer. <strong>Woran erkennst du, dass es immer noch 52 sind?</strong></p><div class="zeilen" aria-hidden="true"><span></span><span></span></div></section>
+      <section class="karte"><p class="marke">Station 2 · Mit Skizze</p><h2>43 − 18: Wie kannst du acht Einer wegnehmen?</h2>
+        <p>Zeichne die 43 mit Strichen für Zehner und Punkten für Einer. Tausche, wenn nötig. Streiche dann weg, was du abziehst.</p><div class="platz" aria-hidden="true"></div>
+        <p>Vor dem Wegstreichen: _____ Zehner und _____ Einer. &nbsp; Übrig: _____.</p><p class="hilfe">Falls du feststeckst: Welchen Strich könntest du anders zeichnen, ohne die Zahl zu ändern?</p></section>
+      <div class="zweite-seite">
+        <section class="karte"><p class="marke">Station 3 · Vergleichen und begründen</p><h2>Gleicher Start – gleicher Tausch?</h2>
+          <div class="raster"><div class="rechnung">A &nbsp; 64 − 27 = _____</div><div class="rechnung">B &nbsp; 64 − 23 = _____</div></div>
+          <p>Wenn du die Einer direkt wegnehmen möchtest: Bei welcher Aufgabe musst du einen Zehner tauschen? Bei welcher nicht? Markiere die Zahlen, die dir bei dieser Entscheidung helfen.</p><p><strong>Erkläre den Unterschied, bevor du rechnest.</strong> Du darfst zeichnen.</p><div class="zeilen" aria-hidden="true"><span></span><span></span></div></section>
+        <section class="karte"><p class="marke">Zum Schluss · Allein versuchen</p><h2>Neue Aufgabe: 71 − 36</h2><p>Rechne auf deinem Weg. Zeige oder erkläre anschließend, wie die 71 nach dem Tausch aussieht und warum dabei nichts verloren geht.</p><div class="platz" aria-hidden="true"></div><p class="rechnung">71 − 36 = _____</p><div class="zeilen" aria-hidden="true"><span></span><span></span></div></section>
+      </div>
+    </section>
+    <section class="lehrblatt" aria-label="Lehrkraftblatt">
+      <div class="toolbar"><button class="druck" type="button" hidden>Lehrkraftblatt drucken / als PDF sichern</button><p>Nur diese Ansicht wird gedruckt.</p></div>
+      <p class="blattname">Lehrkraftblatt · Lösungen und Gesprächsimpulse</p>
+      <section class="karte"><p class="marke">Ziel und Einsatz</p><h2>Die Darstellung ändert sich, der Wert bleibt.</h2><p>Beobachtbares Ziel: Das Kind stellt einen Zehner als zehn Einer dar und erklärt, weshalb die Zahl vor dem Wegnehmen gleich bleibt. Starten Sie bei Station 1, wenn der Tausch noch unklar ist; bei bekanntem Tausch reichen Station 2 oder 3 und die Transferaufgabe. Material: Zehnerstangen und Einerwürfel oder Papier.</p></section>
+      <section class="karte"><p class="marke">Station 1 · 52 anders legen</p><h2>5 Z + 2 E = 4 Z + 12 E</h2><p>40 + 12 sind ebenso 52 wie 50 + 2. Wenn das Kind zwölf Einer legt, die fünf Stangen aber behält: „Zeig mir, zu welcher Stange diese zehn Würfel vorher gehört haben. Liegt sie jetzt noch da?“</p></section>
+      <section class="karte"><p class="marke">Station 2 · Tausch und Subtraktion unterscheiden</p><h2>43 − 18 = 25</h2><p>4 Z + 3 E → 3 Z + 13 E; nach Wegnahme von 1 Z und 8 E bleiben 2 Z und 5 E. Wenn ein Kind schon beim Tausch sagt, es sei weniger geworden: „Was liegt direkt vor dem Wegstreichen da? Wie kannst du es nachprüfen?“</p></section>
+      <section class="karte"><p class="marke">Station 3 · Entscheidung begründen</p><h2>64 − 27 = 37; 64 − 23 = 41</h2><p>Beim direkten Wegnehmen reichen vier Einer nicht für sieben, aber für drei. Bei A wird aus 6 Z + 4 E zunächst 5 Z + 14 E. Wenn das Kind immer tauscht: „Bei welcher Aufgabe reichen die vier Einer schon? Ist Tauschen dort falsch oder nur unnötig?“ Andere korrekte Rechenwege gelten ebenfalls.</p></section>
+      <section class="karte"><p class="marke">Transfer · 71 − 36 = 35</p><h2>Woran wird Verständnis sichtbar?</h2><p>7 Z + 1 E = 6 Z + 11 E. Nach der Wegnahme bleiben 3 Z + 5 E. Erklärt das Kind auch am neuen Beispiel, woher die zehn zusätzlichen Einer kommen, spricht das für Verständnis. Ein richtiges Ergebnis allein lässt den Denkweg offen. Nachfrage: „Was hat sich beim Tauschen verändert, und was ist gleich geblieben?“</p></section>
+    </section>
+    <noscript><p class="nodruck">Zum Drucken zuerst die gewünschte Ansicht wählen und „Drucken“ im Browsermenü öffnen.</p></noscript>
+    <footer><a href="ausblick.html#beispiele">Zurück zu den Beispielen in Praxis 3 (online)</a></footer>
+  </main>
+  <script>
+    for(const button of document.querySelectorAll('.druck')){
+      button.hidden=false;
+      button.addEventListener('click',()=>window.print());
+    }
+  </script>
+</body>
+</html>

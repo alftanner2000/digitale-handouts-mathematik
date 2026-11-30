@@ -116,6 +116,29 @@ test('Die eigene Fassung bleibt bis zum bewussten Neuerstellen erhalten und wird
   assert.notEqual(el('bauPrompt').value,own);assert.match(el('bauPrompt').value,/Zahlenstrahl/);
 });
 
+test('Die umfangreicheren Beispiele öffnen offline, bieten den passenden Bau-Prompt und respektieren eigene Entwürfe',async()=>{
+  assert.equal(mount({hash:'#groessere-produkte'}).el('groessere-produkte').open,true);
+  for(const [id,key,file,example,format] of [
+    ['bauLernpfad','lernpfad','bruch-lernpfad.html',/⅔, 2\/6, 4\/6 und 5\/6/,/erneuten Versuch/],
+    ['bauStationen','stationen','stellenwert-stationen.html',/64 − 27 mit 64 − 23/,/Kinder-Druckansicht/]
+  ]) {
+    assert.ok(page.includes('href="'+file+'" download'));
+    const product=read(file);
+    assert.match(product,/<html\s+lang="de"/);
+    assert.doesNotMatch(product,/(?:src|href)="https?:|\bfetch\(|localStorage|<iframe/i);
+    const {el,set,copied}=mount();
+    assert.equal(el(id).hidden,false);
+    await el(id).fire('click');
+    assert.equal(el('bauFormat').value,key);
+    assert.match(el('bauPrompt').value,example);assert.match(el('bauPrompt').value,format);
+    await el('bauKopieren').fire('click');assert.equal(copied[0],el('bauPrompt').value);
+    await set('bauZiel','Den Aufbau des Tausenders erklären.');
+    assert.doesNotMatch(el('bauPrompt').value,example);
+    await set('bauPrompt','Mein eigener Entwurf');
+    await el(id).fire('click');assert.equal(el('bauPrompt').value,'Mein eigener Entwurf');assert.equal(el('bauUebernehmen').hidden,false);
+  }
+});
+
 test('Ohne Clipboard-Berechtigung bleibt der eigene Prompt kopierbar, auch von Hand',async()=>{
   for (const legacyCopy of [true,false]) {
     const {el,set,selected,copied}=mount({denyClipboard:true,legacyCopy});
