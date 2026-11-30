@@ -17,6 +17,17 @@
 !workshop/*.css
 !workshop/*.js
 !workshop/gleichheitszeichen-quelle.txt
+!vergleich-negative-zahlen/
+!vergleich-negative-zahlen/.gitattributes
+!vergleich-negative-zahlen/index.html
+!vergleich-negative-zahlen/auswertung.html
+!vergleich-negative-zahlen/vergleich.css
+!vergleich-negative-zahlen/vergleich.js
+!vergleich-negative-zahlen/daten.js
+!vergleich-negative-zahlen/ki-diagnosevergleich.pdf
+!vergleich-negative-zahlen/belege/
+!vergleich-negative-zahlen/belege/claude.png
+!vergleich-negative-zahlen/belege/perplexity.png
 !scripts/
 !scripts/**
 !docs/
