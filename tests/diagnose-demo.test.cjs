@@ -40,8 +40,21 @@ test('Die einzelne gespeicherte HTML-Datei braucht keine weiteren Dateien, melde
   assert.doesNotMatch(html, /\b(?:fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|indexedDB)\b/);
 });
 
-test('Praxis 2 bietet neben dem Editor einen Direkteinstieg und die HTML-Datei zum Herunterladen', () => {
-  const links = [...read('material.html').matchAll(/<a\b[^>]*\bhref=["'](?:\.\/)?diagnosebogen\.html(?:#[^"']*)?["'][^>]*>/gi)].map(m => m[0]);
+test('Praxis 2 zeigt den Bogen bei den Materialbeispielen und lässt den Einstieg auf den Arbeitsauftrag konzentriert', () => {
+  const page = read('material.html');
+  const intro = page.match(/<section\b[^>]*class="intro"[^>]*>([\s\S]*?)<\/section>/i)?.[1];
+  assert.ok(intro); assert.doesNotMatch(intro,/href=["'](?:\.\/)?diagnosebogen\.html/i);
+  const examples = page.match(/<section\b[^>]*id="materialbeispiele"[^>]*>([\s\S]*?)<\/section>/i)?.[1];
+  assert.ok(examples); assert.match(examples,/id="openMaterial"/,'Diagnosebogen und Beispielvorlage sollen beieinander stehen');
+  const links = [...examples.matchAll(/<a\b[^>]*\bhref=["'](?:\.\/)?diagnosebogen\.html(?:#[^"']*)?["'][^>]*>/gi)].map(m => m[0]);
   assert.ok(links.some(link => /diagnosebogen\.html#brueche["']/.test(link) && !/\sdownload\b/i.test(link)), 'Vorführlink zum Bruchfall fehlt');
   assert.ok(links.some(link => /\sdownload\b/i.test(link)), 'HTML-Download fehlt');
+});
+
+test('Praxis 3 nennt den fertigen Diagnosebogen direkt unter den vorbereiteten Beispielen', () => {
+  const start = read('ausblick.html').split(/<h2\b[^>]*id="beispiele"[^>]*>[\s\S]*?<\/h2>/i)[1];
+  assert.ok(start);
+  // Ein späteres Vorkommen allein im geschlossenen Pro-Prompt-Bereich reicht nicht.
+  const firstList = start.split(/<details\b|<\/section>/i)[0].match(/<ul\b(?![^>]*\bhidden\b)[^>]*>([\s\S]*?)<\/ul>/i)?.[1];
+  assert.ok(firstList); assert.match(firstList,/href=["'](?:\.\/)?diagnosebogen\.html#brueche["']/i);
 });
