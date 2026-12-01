@@ -10,7 +10,7 @@ test('Der gemeinsame Start führt nicht ins Altarchiv; eigene Sitzungsfälle sin
   const entry=read('workshop/index.html');
   assert.doesNotMatch(entry,/Meine früheren Fälle|href="\.\.\/index\.html#hypothesen"/);
   assert.match(entry,/<details id="sitzung" hidden>/);
-  assert.match(read('workshop/ausblick.html'),/href="\.\.\/index\.html#hypothesen"/);
+  assert.doesNotMatch(read('workshop/ausblick.html'),/href="\.\.\/index\.html#hypothesen"/);
 });
 test('Bestehende QR-Ziele öffnen genau die jeweilige neue Praxisphase',()=>{
   for(const [hash,dest] of [['','workshop/'],['#hypothesen','workshop/'],['#foerderbaustein','workshop/material.html'],['#bibliothek','workshop/ausblick.html']]){
