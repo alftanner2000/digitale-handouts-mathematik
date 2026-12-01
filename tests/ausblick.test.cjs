@@ -83,6 +83,17 @@ test('Praxis 3 zeigt fertige Formate und den eigenen Prompt schon beim ersten Au
   assert.equal(mount({hash:'#stufenhilfe'}).el('stufenhilfe').open,true);
 });
 
+test('Die frühere Toolbox ist ohne Aufklappen erreichbar: Werkzeuge und Promptbibliothek',()=>{
+  const toolbox=visibleMarkup(page).match(/<([\w-]+)\b[^>]*\bid="toolbox"[^>]*>([\s\S]*?)<\/\1>/i);
+  assert.ok(toolbox,'Der Toolbox-Einstieg muss sofort sichtbar sein.');
+  for(const dest of ['../tools.html','../index.html#bibliothek']){
+    assert.ok(toolbox[2].includes('href="'+dest+'"'),'Sichtbarer Toolbox-Link fehlt: '+dest);
+    const [file,anchor]=dest.split('#');
+    const target=read(file);
+    if(anchor)assert.ok(target.includes('id="'+anchor+'"'),'Sprungziel fehlt: '+dest);
+  }
+});
+
 test('Jedes angebotene Format liefert eine eigene Anleitung und behandelt das Lernziel konkret',async()=>{
   const {el,set}=mount();
   const formats={quiz:/Quiz/i,hilfen:/Stufen|Hinweis|gestuft/i,selbst:/Selbst|Ich kann/i,comic:/Comic/i,eigen:/Lerntandem/};
